@@ -37,12 +37,13 @@ const lessons = {
             const r = n.getBoundingClientRect();
             return { title: n.querySelector('h3').textContent, kind: n.parentElement.dataset.phoneReadingBoard, x: r.x, y: r.y + scrollY, width: r.width, height: r.height, text: n.innerText,
               tiny: [...n.querySelectorAll('p,li,h4')].filter(e => parseFloat(getComputedStyle(e).fontSize) < (e.tagName === 'H4' ? 20 : 16)).map(e => e.textContent),
-              overflow: [...n.querySelectorAll('*')].filter(e => !(e instanceof SVGElement) && e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent) };
+              overflow: [...n.querySelectorAll('*:not(.board-screen-reader-text)')].filter(e => !(e instanceof SVGElement) && e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent) };
           }));
           for (const board of boards) { assert.deepEqual(board.tiny, []); assert.deepEqual(board.overflow, []); assert.ok(board.x >= 0 && board.x + board.width <= width); }
           const accessibility = await page.locator('#main-content').ariaSnapshot();
           for (const board of boards) {
-            assert.equal(accessibility.split('\n').filter(line => line.includes('heading "' + board.title + '" [level=3]')).length, 1, board.title + ' announced once');
+            const spokenTitle = board.kind === 'itToCat' ? 'How AI connects the word ‘it’ to ‘cat’' : board.title;
+            assert.equal(accessibility.split('\n').filter(line => line.includes('heading "' + spokenTitle + '" [level=3]')).length, 1, board.title + ' announced once');
           }
           assert.equal(await page.locator('.phone-reading-desktop-source:visible').count(), 0);
           const geometry = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, overflow: [...document.querySelectorAll('body *')].filter(e => !(e instanceof SVGElement) && e.children.length === 0 && e.getBoundingClientRect().width && e.getBoundingClientRect().right > innerWidth + 1).map(e => ({ tag: e.tagName, text: e.textContent.slice(0, 100), right: e.getBoundingClientRect().right })) }));
@@ -73,6 +74,9 @@ const lessons = {
         await page.getByRole('button',{name:'Which skill I practice',exact:true}).first().click();assert.ok(await page.getByText('You can choose a skill you care about',{exact:false}).first().isVisible());
       } else {
         assert.deepEqual(await page.locator('[data-phone-reading-board="itToCat"] .phone-reading-mobile h4').allTextContents(),['The Sentence','Start','Layer 1','Layer 2','Repeat','Result']);
+        const spoken = await page.locator('[data-phone-reading-board="itToCat"]').ariaSnapshot();
+        assert.equal(spoken.split('The tired cat sat on the mat during the May rainstorm. It soon fell asleep.').length, 2);
+        assert.ok(spoken.includes('The numbers begin to capture the connection between “it” and “cat”.'));
         assert.deepEqual(await page.locator('[data-phone-reading-board="layersNumbers"] .phone-three-vector').allTextContents(),['[.42, −1.15, …]','[.51, −.87, …]','[.27, −1.21, …]','[.19, −1.12, …]']);
         assert.deepEqual(await page.locator('[data-phone-reading-board="itToCat"] .phone-three-vector').allTextContents(),['[.12, −.34, …]','[.18, −.22, …]','[.25, −.09, …]','[.41, .06, …]']);
         assert.deepEqual(await page.locator('.phone-three-layer p').allTextContents(),['Attention','Transformation']);

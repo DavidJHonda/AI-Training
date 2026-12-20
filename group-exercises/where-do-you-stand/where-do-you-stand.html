@@ -330,7 +330,7 @@
       <button class="fullscreen-button" id="fullscreen-button" type="button">Enter Full Screen</button>
     </header>
 
-    <section class="activity-card" id="scenario-view" data-phase="vote" aria-labelledby="scenario-title">
+    <section class="activity-card" id="scenario-view" data-phase="vote">
       <div class="scenario-panel">
         <div class="progress-line">
           <p class="progress-label" id="progress">Scenario 1 of 3</p>
@@ -350,12 +350,12 @@
         <div class="position"><span class="position-number">3</span><label class="position-label" for="count-depends">It depends</label><input class="position-input" id="count-depends" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" aria-label="It depends vote count" hidden></div>
       </div>
 
-      <section class="result-cards" id="result-cards" aria-labelledby="results-title" hidden>
-        <h3 class="sr-only" id="results-title" tabindex="-1">Group results</h3>
+      <section class="result-cards" id="result-cards" hidden>
+        <h3 class="sr-only" id="results-title" tabindex="-1" aria-describedby="results-summary">Group results</h3>
         <div class="result-card"><div class="result-card-top"><span class="position-number">1</span><span class="result-card-label">Crosses the line</span><strong class="result-count" id="result-crosses"></strong><span class="result-percent" id="percent-crosses"></span></div><span class="result-track" aria-hidden="true"><span class="result-fill" id="bar-crosses"></span></span></div>
         <div class="result-card"><div class="result-card-top"><span class="position-number">2</span><span class="result-card-label">Doesn’t cross it</span><strong class="result-count" id="result-doesnt"></strong><span class="result-percent" id="percent-doesnt"></span></div><span class="result-track" aria-hidden="true"><span class="result-fill" id="bar-doesnt"></span></span></div>
         <div class="result-card"><div class="result-card-top"><span class="position-number">3</span><span class="result-card-label">It depends</span><strong class="result-count" id="result-depends"></strong><span class="result-percent" id="percent-depends"></span></div><span class="result-track" aria-hidden="true"><span class="result-fill" id="bar-depends"></span></span></div>
-        <p class="sr-only" id="results-summary" aria-live="polite" aria-atomic="true"></p>
+        <p id="results-summary" hidden></p>
       </section>
 
       <section class="consideration" id="consideration" aria-labelledby="consideration-title" hidden>
@@ -378,7 +378,7 @@
       </div>
     </section>
 
-    <section class="finish-card" id="finish-view" aria-labelledby="finish-title">
+    <section class="finish-card" id="finish-view">
       <div class="finish-inner">
         <p class="eyebrow" style="justify-content:center">Exercise Complete</p>
         <h2 id="finish-title" tabindex="-1">One last thing</h2>
@@ -514,7 +514,9 @@
           document.getElementById("bar-" + id).style.width = (counts[index] / total * 100) + "%";
         });
         totalLabel.textContent = total + (total === 1 ? " vote" : " votes");
-        document.getElementById("results-summary").textContent = "Group results. " + labels.map(function(label, index) { return label + ": " + counts[index]; }).join(". ") + ". Total votes: " + total + ".";
+        document.getElementById("results-summary").textContent = labels.map(function(label, index) {
+          return label + ": " + counts[index] + (counts[index] === 1 ? " vote, " : " votes, ") + Math.round(counts[index] / total * 100) + "%";
+        }).join(". ") + ". Total votes: " + total + ".";
         setPhase("results");
         document.getElementById("results-title").focus();
       }

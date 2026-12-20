@@ -22,7 +22,8 @@ const lessons = {
       }, id);
       const page = await context.newPage(), errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      await page.goto(base + '/index.html', { waitUntil: 'networkidle' });
+      await page.goto(base + '/index.html', { waitUntil: 'domcontentloaded', timeout: 90000 });
+      await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor();
       const toggle = page.locator('.lesson-reading-toggle');
       if (await toggle.count() && await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
       await page.evaluate(async () => { await document.fonts.ready; for (const image of document.images) { image.loading = 'eager'; await image.decode().catch(() => {}); } });

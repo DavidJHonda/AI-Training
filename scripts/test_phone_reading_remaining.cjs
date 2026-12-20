@@ -119,11 +119,15 @@ const lessons={
     const mobile=width<=760||height<=500;
     assert.equal(await page.locator(selector+':visible').count(),mobile?count:0,id+' '+width);
     assert.equal(await page.locator(desktop+':visible').count(),mobile?0:count,id+' desktop branch '+width);
-    if(!mobile&&id!=='prediction')assert.equal(await page.locator(selector+' svg').count(),0,'Phone art stays unmounted on desktop');
+    if (!mobile && id !== 'prediction') {
+      // The CSS breakpoint changes before React unmounts the phone artwork.
+      await page.locator(selector+' svg').first().waitFor({state:'detached', timeout:3000});
+      assert.equal(await page.locator(selector+' svg').count(),0,'Phone art stays unmounted on desktop');
+    }
     if(mobile){
-     const data=await page.locator(selector).evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return {title:n.querySelector('h3').textContent,text:n.innerText,x:r.x,width:r.width,tiny:[...n.querySelectorAll('p,li,h4,dt,dd,th,td,blockquote')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<(e.tagName==='H4'?19:16)&&!e.classList.contains('answer-board-prompt')).map(e=>e.textContent),overflow:[...n.querySelectorAll('*')].filter(e=>!(e instanceof SVGElement)&&!e.matches('.phone-remaining-sheet-scroll')&&e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)}}));
+     const data=await page.locator(selector).evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return {title:n.querySelector('h2,h3').textContent,level:n.querySelector('h2,h3').tagName.slice(1),text:n.innerText,x:r.x,width:r.width,tiny:[...n.querySelectorAll('p,li,h4,dt,dd,th,td,blockquote')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<(e.tagName==='H4'?19:16)&&!e.classList.contains('answer-board-prompt')).map(e=>e.textContent),overflow:[...n.querySelectorAll('*:not(.board-screen-reader-text)')].filter(e=>!(e instanceof SVGElement)&&!e.matches('.phone-remaining-sheet-scroll')&&e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)}}));
      const snapshot=await page.locator('#main-content').ariaSnapshot();
-     for(const b of data){assert.deepEqual(b.tiny,[],id);assert.deepEqual(b.overflow,[],id);assert.ok(b.x>=0&&b.x+b.width<=width,id);assert.equal(snapshot.split('\n').filter(line=>line.includes('heading "'+b.title+'" [level=3]')).length,1,id+' heading announced once');}
+     for(const b of data){assert.deepEqual(b.tiny,[],id);assert.deepEqual(b.overflow,[],id);assert.ok(b.x>=0&&b.x+b.width<=width,id);assert.equal(snapshot.split('\n').filter(line=>line.includes('heading "'+b.title+'" [level='+b.level+']')).length,1,id+' heading announced once');}
      assert.equal(await page.locator('.phone-reading-desktop-source:visible').count(),0);
      records.push({id,width,height,boards:data,scrollWidth:await page.evaluate(()=>document.documentElement.scrollWidth)});
     }
@@ -150,9 +154,14 @@ const lessons={
    if(id==='choosemodel')for(const text of ['only two people know how to edit video.','Texas A&M in College Station versus UT Austin?','undergraduate research opportunities, admissions requirements, and costs. Show your sources.'])assert.ok((await page.locator('#main-content').innerText()).includes(text));
    if(id==='wherestheline')for(const text of ['DraftKings put the technology into use and continued developing it.','DraftKings chose not to put this predictive technology into use.','DraftKings disputes targeting customers based on losses.'])assert.ok((await page.locator('#main-content').innerText()).includes(text));
    if(id==='openerfinish') {
-    const poster=board('five-big-ideas');assert.equal(await poster.locator('li[aria-label="word, selected"] strong').innerText(),'word');assert.deepEqual(await poster.locator('h4').allTextContents(),['1AI predicts. It doesn’t think.','2Fluent isn’t the same as true.','3The more you know, the more it gives.','4You make the call.','5The better AI gets, the more you matter.']);
+    const poster=board('five-big-ideas');assert.equal(await poster.locator('li strong').first().innerText(),'word');assert.deepEqual(await poster.locator('h3').allTextContents(),['1AI predicts. It doesn’t think.','2Fluent isn’t the same as true.','3The more you know, the more it gives.','4You make the call.','5The better AI gets, the more you matter.']);
+    const speech=await poster.ariaSnapshot();
+    assert.match(speech,/The incorrect price, \$52, is crossed out. The correct final price is \$48/);
+    assert.equal(speech.split('$52').length-1,1);
+    assert.equal(await poster.locator('h3 + p.board-screen-reader-text').count(),3);
+    assert.equal(await poster.locator('li strong + .board-screen-reader-text').innerText(),', selected');
     for(const text of ['20% off a $60 hoodie.','$52.','$48','Now you’re smarter than the tool.'])assert.ok((await poster.innerText()).includes(text));
-    for(const name of ['Save image','Download PDF']){const link=page.getByRole('link',{name,exact:true});assert.equal(await link.count(),1);assert.ok((await link.getAttribute('href')).includes('five-big-ideas'));}
+    for(const name of ['Save image','Download PDF: Five Big Ideas to Take With You']){const link=page.getByRole('link',{name,exact:true});assert.equal(await link.count(),1);assert.ok((await link.getAttribute('href')).includes('five-big-ideas'));}
    }
    // Verify the complete lesson remains operable around the reflowed boards.
    const field=page.locator('#main-content textarea:visible,#main-content input[type="text"]:visible').first();

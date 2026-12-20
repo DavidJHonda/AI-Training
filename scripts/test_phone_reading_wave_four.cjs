@@ -32,12 +32,32 @@ const lessons = {
         const mobile = width <= 760 || height <= 500;
         assert.equal(await page.locator('.phone-reading-mobile:visible').count(), mobile ? kinds.length : 0);
         assert.equal(await page.locator('.phone-reading-desktop img:visible').count(), mobile ? 0 : kinds.length);
+        const spoken = await page.getByRole('main').ariaSnapshot();
+        if (id === 'tokens') {
+          assert.match(spoken, /Token 1, U N\. Token 2, B E L I E\. Token 3, V A B L E\./);
+          assert.match(spoken, /Token 2, space then heart\. Token 3, space then A I\./);
+          assert.match(spoken, /Token 2, colon slash slash\./);
+          assert.match(spoken, /B E L I E maps to token ID 32898/);
+        } else if (id === 'aiismath') {
+          assert.doesNotMatch(spoken, /math "|region "Heads|==/);
+          for (const [kind, result] of [['coinPossibilities','1 out of 4 = 25%'],['coinClue','1 out of 2 = 50%']]) {
+            const coin = await page.locator('[data-phone-reading-board="'+kind+'"]').ariaSnapshot();
+            assert.equal((coin.match(/Heads \+ Tails/g) || []).length, 1);
+            assert.match(coin, /Divide the number of ways to get two heads/);
+            assert.equal(coin.split(result).length, 2);
+          }
+        } else if (id === 'attention') {
+          const order = await page.locator('[data-phone-reading-board="positionOrder"]').ariaSnapshot();
+          assert.doesNotMatch(order, /DOGBITESMAN|MANBITESDOG|BITESDOGMAN/);
+          assert.match(order, /Dog bites man\.[\s\S]*Man bites dog\./);
+          assert.match(order, /Without Position Information[\s\S]*Three unordered words[\s\S]*Position Stamps Preserve Order[\s\S]*First, dog\. Second, bites\. Third, man\./);
+        }
         if (mobile) {
           const boards = await page.locator('.phone-reading-mobile').evaluateAll(nodes => nodes.map(n => {
             const r = n.getBoundingClientRect();
             return { title: n.querySelector('h3').textContent, kind: n.parentElement.dataset.phoneReadingBoard, x: r.x, y: r.y + scrollY, width: r.width, height: r.height, text: n.innerText,
               tiny: [...n.querySelectorAll('p,li,h4')].filter(e => parseFloat(getComputedStyle(e).fontSize) < (e.tagName === 'H4' ? 20 : 16)).map(e => e.textContent),
-              overflow: [...n.querySelectorAll('*')].filter(e => !(e instanceof SVGElement) && e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent) };
+              overflow: [...n.querySelectorAll('*:not(.board-screen-reader-text)')].filter(e => !(e instanceof SVGElement) && e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent) };
           }));
           for (const board of boards) { assert.deepEqual(board.tiny, []); assert.deepEqual(board.overflow, []); assert.ok(board.x >= 0 && board.x + board.width <= width); }
           const accessibility = await page.locator('#main-content').ariaSnapshot();

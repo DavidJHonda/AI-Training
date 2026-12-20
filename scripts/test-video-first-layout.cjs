@@ -27,6 +27,7 @@ function loadCourse(html) {
     setTimeout() {}, clearTimeout() {}, console,
   };
   vm.createContext(context);
+  vm.runInContext(fs.readFileSync(path.join(root, 'group-exercises/what-is-ai/photo-descriptions.js'), 'utf8'), context);
   vm.runInContext(fs.readFileSync(path.join(root, 'group-activities-data.js'), 'utf8'), context);
   const script = html.slice(html.indexOf('const {\n  useState'), html.lastIndexOf('</script>'));
   vm.runInContext(script, context);

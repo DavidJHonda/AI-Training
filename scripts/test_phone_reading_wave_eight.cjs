@@ -22,7 +22,8 @@ const lessons = {
       }, id);
       const page = await context.newPage(), errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      await page.goto(base + '/index.html', { waitUntil: 'networkidle' });
+      await page.goto(base + '/index.html', { waitUntil: 'domcontentloaded', timeout: 90000 });
+      await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor();
       const toggle = page.locator('.lesson-reading-toggle');
       if (await toggle.count() && await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
       await page.evaluate(async () => { await document.fonts.ready; for (const image of document.images) { image.loading = 'eager'; await image.decode().catch(() => {}); } });
@@ -106,10 +107,11 @@ const lessons = {
         const school=await page.locator('[data-phone-reading-board="integritySchool"] .phone-reading-mobile').innerText();for(const phrase of ['work you understand and created.','Check the policy and disclose your use.','when the assignment prohibits it.'])assert.ok(school.includes(phrase));
         assert.deepEqual(await page.locator('[data-phone-reading-board="integrityAllowed"] h4').allTextContents(),['1Understand It','2Show Your Process','3Explain AI’s Role']);
         const sharing=await page.locator('[data-phone-reading-board="integritySharing"] .phone-reading-mobile').innerText();for(const phrase of ['Keep it general whenever possible.','Include only what the answer truly needs.','other people’s private information.'])assert.ok(sharing.includes(phrase));
-        const photo=page.locator('[data-phone-reading-board="integrityPhoto"] .phone-reading-mobile');assert.deepEqual(await photo.locator('.phone-eight-photo-key li').allTextContents(),['1YOUR NAME','2YOUR SCHOOL AND CLASS','3YOUR LOCKER COMBINATION','4A PRESCRIPTION MEDICATION','5YOUR HOME ADDRESS','6A PRIVATE NOTIFICATION']);
+        const photo=page.locator('[data-phone-reading-board="integrityPhoto"] .phone-reading-mobile');assert.deepEqual(await photo.locator('.phone-eight-photo-key li').allTextContents(),['YOUR NAME','YOUR SCHOOL AND CLASS','YOUR LOCKER COMBINATION','A PRESCRIPTION MEDICATION','YOUR HOME ADDRESS','A PRIVATE NOTIFICATION']);
+        assert.deepEqual(await photo.locator('ol.phone-eight-photo-key li').evaluateAll(items=>items.map(item=>item.dataset.number)),['1','2','3','4','5','6'],'Let the ordered list supply the spoken numbering');
         assert.deepEqual(await photo.locator('.phone-eight-pin').allTextContents(),['1','2','3','4','5','6']);assert.ok(await photo.locator('.phone-eight-pin').evaluateAll(ns=>ns.every(n=>parseFloat(getComputedStyle(n).fontSize)>=16)));
         const tree=await photo.ariaSnapshot();assert.equal(tree.includes('Photographed homework with six numbered privacy exposures.'),true);assert.equal(tree.split('YOUR LOCKER COMBINATION').length-1,1);
-        const chunks=page.locator('.redact-chunk[role="button"]');assert.ok(await chunks.count()>10);for(let i=await chunks.count()-1;i>=0;i--)await chunks.nth(i).click();assert.ok((await page.locator('#main-content').innerText()).includes('Privacy becomes a habit.'));assert.equal(await page.getByText('Better Version',{exact:true}).count(),4);
+        const chunks=page.locator('button.redact-chunk');assert.ok(await chunks.count()>10);for(let i=await chunks.count()-1;i>=0;i--)await chunks.nth(i).click();assert.ok((await page.locator('#main-content').innerText()).includes('Privacy becomes a habit.'));assert.equal(await page.getByText('Better Version',{exact:true}).count(),4);
       }
       await page.emulateMedia({ media: 'print' });
       assert.equal(await page.locator('.phone-reading-mobile:visible').count(), 0);

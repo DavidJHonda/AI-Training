@@ -10,20 +10,28 @@ try{
  await page.goto((process.env.BASE_URL || 'http://127.0.0.1:8797')+'/index.html',{waitUntil:'domcontentloaded'});
  const toggle=page.locator('.lesson-reading-toggle');if(await toggle.getAttribute('aria-expanded')==='false')await toggle.click();
  await page.locator('.vary-board').first().waitFor();await page.evaluate(()=>document.fonts.ready);
- fs.mkdirSync('output/why-answers-vary-mobile',{recursive:true});
+ const output=process.env.SCREENSHOT_DIR || 'output/why-answers-vary-mobile';
+ fs.mkdirSync(output,{recursive:true});
  for(const width of [1280,761,760,390,320]){
   await page.setViewportSize({width,height:1000});
   for(const kind of ['overview','sampling','temperature']){
    const board=page.locator(`[data-vary-board="${kind}"]`);
+   if(kind!=='overview'){
+    const spoken=await board.ariaSnapshot();
+    assert.match(spoken,/blank. The next token has not been selected/);
+    assert.equal(spoken.split('Spot, 22%.').length-1,1,'One spoken label and value at starting odds');
+    assert.doesNotMatch(spoken,/group "next token not selected"/);
+   }
    assert.equal(await board.locator('.vary-board-mobile').isVisible(),width<=760);
    assert.equal(await board.locator('.vary-board-desktop').isVisible(),width>760);
-   const overflow=await board.evaluate(n=>[...n.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().width>0 && e.scrollWidth>e.clientWidth+1 && !(e instanceof SVGElement)).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,45),w:e.clientWidth,scroll:e.scrollWidth})));
+   const visibleLayout=board.locator(width<=760 ? '.vary-board-mobile' : '.vary-board-desktop');
+   const overflow=await visibleLayout.evaluate(n=>[...n.querySelectorAll('*:not(.board-screen-reader-text)')].filter(e=>e.getBoundingClientRect().width>0 && e.scrollWidth>e.clientWidth+1 && !(e instanceof SVGElement)).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,45),w:e.clientWidth,scroll:e.scrollWidth})));
    assert.deepEqual(overflow,[],`No clipped content: ${width}px ${kind}`);
    if(width<=760){
     const textSizes=await board.locator('.vary-board-mobile p, .vary-board-odds li').evaluateAll(nodes=>nodes.map(n=>parseFloat(getComputedStyle(n).fontSize)));
     assert.ok(textSizes.every(size=>size>=16),'Body text stays at least 16px');
    }
-   await board.screenshot({path:`output/why-answers-vary-mobile/${width}-${kind}.png`,style:'.no-print:has(> .sticky-inner) { visibility: hidden !important; }'});
+   await board.screenshot({path:`${output}/${width}-${kind}.png`,style:'.no-print:has(> .sticky-inner) { visibility: hidden !important; }'});
   }
  }
  const temperature=page.locator('[data-vary-board="temperature"] .vary-board-mobile');

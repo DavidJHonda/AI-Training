@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8765';
-const output = path.resolve(__dirname, '../output/vector-space-interactions');
+const output = process.env.SCREENSHOT_DIR || path.resolve(__dirname, '../output/vector-space-interactions');
 (async () => {
   const browser = await chromium.launch({channel:'chrome', headless:true});
   try {
@@ -17,7 +17,9 @@ const output = path.resolve(__dirname, '../output/vector-space-interactions');
       localStorage.setItem('llm-user-name', 'Preview');
       localStorage.setItem('llm-explorer-progress', JSON.stringify({activeSection:'vectorspace',visited:['vectorspace'],completed:[]}));
     });
-    await page.goto(base);
+    await page.goto(base + '/index.html');
+    const reading = page.locator('.lesson-reading-toggle');
+    if (await reading.getAttribute('aria-expanded') === 'false') await reading.press('Enter');
     await page.locator('.vs-map-demo').first().waitFor();
     await page.addStyleTag({content:'.sticky-lesson-bar{visibility:hidden!important}'});
     fs.mkdirSync(output,{recursive:true});
@@ -36,8 +38,10 @@ const output = path.resolve(__dirname, '../output/vector-space-interactions');
         assert.equal(await frame.getAttribute('data-step'),String(step));
         assert.equal(await demo.getByRole('button',{name:'Replay',exact:true}).count(),step===steps?1:0,'Replay appears only at completion');
         if(index===0 && step<=3) assert.deepEqual(await demo.locator('svg text').allTextContents().then(names=>names.filter(name=>['Dallas','Mountain View','New York City'].includes(name)).sort()),['Dallas','Mountain View','New York City'].slice(0,step).sort(),'Cities appear one at a time');
-        if(index===0 && step===1) assert.equal(await demo.locator('svg circle[fill="none"]').count(),0,'Answer waits for a separate reveal');
-        if(index===0 && step===5) assert.equal(await demo.locator('svg circle[fill="none"]').count(),1);
+        if(index===0 && step===1) assert.equal(await demo.locator('.vs-map-svg circle[fill="none"]').count(),0,'Answer waits for a separate reveal');
+        if(index===0 && step===5) assert.equal(await demo.locator('.vs-map-svg circle[fill="none"]').count(),1);
+        const snapshot = await demo.ariaSnapshot();
+        if (step === 1) assert.ok(snapshot.includes(index === 0 ? '32.78° N, 96.80° W' : '[9, 1, 10, 2, 3, 8, 1]'), 'Current map key is readable on desktop');
         if(index===1) {
           const names=['Coke','Pepsi','Hot coffee','Mystery A','Mystery B'];
           const revealed=names.filter((_,i)=>step>=[1,2,3,4,6][i]);
@@ -63,7 +67,7 @@ const output = path.resolve(__dirname, '../output/vector-space-interactions');
         await demo.screenshot({path:path.join(output,`mobile-${width}-${i}.png`)});
       }
     }
-    await page.goto(base+'/?print=lesson:vectorspace');
+    await page.goto(base+'/index.html?print=lesson:vectorspace');
     await page.locator('.vs-map-demo').first().waitFor();
     assert.deepEqual(await page.locator('.vs-map-frame').evaluateAll(nodes=>nodes.map(n=>n.dataset.step)),['7','7']);
     assert.equal(await page.locator('.guided-demo-controls').count(),0);

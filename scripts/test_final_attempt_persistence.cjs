@@ -103,6 +103,7 @@ function finalClient(clientStorage, confirmResult = true) {
       if (!(i in states)) states[i] = typeof initial === 'function' ? initial() : initial;
       return [states[i], value => { states[i] = typeof value === 'function' ? value(states[i]) : value; }];
     },
+    useRef(initial) { return context.useState(() => ({current: initial}))[0]; },
     useEffect() { cursor++; },
     useLocalStorage(key, initial) {
       const pair = context.useState(() => clientStorage.has(key) ? JSON.parse(clientStorage.get(key)) : initial);

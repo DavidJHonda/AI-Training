@@ -14,6 +14,7 @@ function mount(options, extraProps = {}) {
   const slots = [], answers = [];
   let cursor = 0, tree;
   const React = {
+    useId() { return 'quiz-' + cursor++; },
     createElement(type, props, ...children) {
       return { type, props: props || {}, children: children.flat(Infinity) };
     }

@@ -72,11 +72,14 @@ const output = path.resolve(__dirname, '../output/how-ai-answers-guided');
       assert.equal(await reply(),'You');
       assert.equal(await chart(),false);
       assert.equal(await next().isDisabled(),true);
+      assert.ok(await next().evaluate(el=>el === document.activeElement),'A temporary pause must keep keyboard focus');
+      await page.keyboard.press('Space');
       for(const text of ['You could','You could name','You could name him']) {
         await tick(700);
         assert.equal(await reply(),text,'Intermediate tokens appear individually');
       }
       assert.equal(await next().isEnabled(),true);
+      assert.ok(await next().evaluate(el=>el === document.activeElement),'Continue is reachable as soon as the animation ends');
       await check(2);
       assert.equal(await reply(),'You could name him','Dog names appear as soon as him is added');
       assert.deepEqual(await selection(),[]);

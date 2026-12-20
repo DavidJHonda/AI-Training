@@ -363,7 +363,7 @@ const settle = () => new Promise(resolve => setImmediate(resolve));
   assert.match(node(ui, n => n.props.role === 'alert').children[0], /star rating/);
   node(ui, n => n.props['aria-label'] === '4 out of 5').props.onClick();
   assert.equal(node(ui, n => n.type === 'ActivityButton' && n.children.includes('Submit my rating')).props.disabled, false);
-  assert.equal(node(ui, n => n.props.role === 'status').children[0], '4 out of 5');
+  assert.equal(node(ui, n => n.children.includes('4 out of 5')).props['aria-hidden'], true, 'The checked radio already speaks the rating');
   ui = client(); // Reload with the saved draft.
   assert.equal(node(ui, n => n.props['aria-label'] === '4 out of 5').props['aria-checked'], true);
   ui.setOffline(true);

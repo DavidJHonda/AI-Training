@@ -209,7 +209,7 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
   .board-screen-reader-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
   .phone-reading-mobile { display: none; }
   @media screen and (min-width: 761px) and (min-height: 501px), screen and (min-width: 761px) and (not (pointer: coarse)) {
-    .phone-reading-board > .phone-reading-mobile, .vary-board > .vary-board-mobile, .answer-lesson-board > .answer-lesson-board-mobile {
+    .phone-reading-board > .phone-reading-mobile, .vary-board > .vary-board-mobile, .answer-lesson-board > .answer-lesson-board-mobile, .phone-five-map > .phone-five-map-mobile {
       display: block; position: absolute; width: 0; height: 0; padding: 0; overflow: hidden; clip-path: inset(50%);
     }
   }
@@ -245,7 +245,7 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
 
   /* Only the new facts, conversations and worked example in phone batch two. */
   @media screen and (max-width: 760px), screen and (pointer: coarse) and (max-height: 500px) {
-    .phone-reading-fact { display: block; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+    .phone-reading-mobile .phone-reading-fact { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
     .phone-reading-fact strong { color: var(--phone-reading-accent, var(--ink)); }
     .phone-conversation-sheet { padding: 16px; border-radius: 12px; background: var(--card); }
     .phone-conversation-turn + .phone-conversation-turn { margin-top: 24px; }
@@ -342,7 +342,8 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
   /* Screen-only additions for the fifth phone-readability batch. */
   .phone-five-map, .phone-five-map-desktop { display: contents; }
   .phone-five-map-mobile { display: none; }
-  .embedding-club-entry, .embedding-club-field, .embedding-club-matches { display: contents; }
+  .embedding-club-entry, .embedding-club-field { display: contents; }
+  .embedding-club-matches:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
   .embedding-club-dimension { display: none; }
   @media screen and (max-width: 760px), screen and (pointer: coarse) and (max-height: 500px) {
     .phone-five-paragraph { display: block; margin-top: 16px; }
@@ -356,7 +357,6 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
     .embedding-club-dimension { display: block; min-width: 0; color: var(--ink); font-size: 16px; line-height: 1.5; }
     .embedding-club-field input { min-width: 0; min-height: 44px; }
     .embedding-club-matches { display: block; scroll-margin-top: 24px; }
-    .embedding-club-matches:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
     .embedding-club-matches > div { padding: 16px !important; }
     .embedding-club-matches .scenario-row-body { padding-left: 0 !important; }
     .embedding-club-matches .feedback-grid { grid-template-columns: minmax(0,1fr) !important; gap: 10px !important; }
@@ -433,7 +433,7 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
     .phone-eight-pin { position: absolute; transform: translate(-50%,-50%); width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border: 2px solid white; border-radius: 50%; background: #151515; color: white; font-size: 16px; font-weight: 800; line-height: 1; }
     .phone-eight-photo-key { display: grid; gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
     .phone-eight-photo-key li { display: flex; gap: 12px; align-items: baseline; }
-    .phone-eight-key-number { display: inline-flex; flex: none; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; background: #151515; color: white; font-size: 16px; font-weight: 800; }
+    .phone-eight-photo-key li::before { content: attr(data-number) / ""; display: inline-flex; flex: none; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; background: #151515; color: white; font-size: 16px; font-weight: 800; }
   }
 
   @media screen and (max-width: 760px), screen and (pointer: coarse) and (max-height: 500px) {
@@ -475,6 +475,9 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
     .phone-remaining-arrow { display: block; margin: 10px 0; color: var(--primaryDeep); text-align: center; font-size: 28px; line-height: 1.2; }
     .phone-remaining-flow { gap: 0; }
     .phone-remaining-condition { padding: 16px; border-radius: 10px; background: white; text-align: center; }
+    /* Keep the action as uninterrupted text for VoiceOver. */
+    .phone-remaining-then::before { content: '✓ ' / ''; }
+    .phone-remaining-else::before { content: '× ' / ''; }
     .phone-remaining-outcomes { display: grid; gap: 16px; margin: 16px 0 0 10px; padding-left: 25px; }
     .phone-remaining-outcomes > section { position: relative; overflow: visible; }
     .phone-remaining-outcomes > section::before { content: ''; position: absolute; left: -25px; top: 29.5px; width: 25px; border-top: 3px solid var(--primary); }
@@ -1470,6 +1473,10 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
 
   /* Video-first lessons. Reading remains available in print exports. */
   .lesson-video-expanded .lesson-video-heading{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;color:var(--ink);font-family:var(--sans)}
+  .video-transcript{margin-top:10px;font:15px/1.6 var(--sans);color:var(--ink)}
+  .video-transcript summary{cursor:pointer;color:var(--primary);font-weight:700;width:fit-content;padding:5px 0}
+  .video-transcript summary:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+  .video-transcript p{max-width:70ch;margin:12px 0}
   .lesson-video-heading strong{font-size:17px;font-weight:800}
   .lesson-video-heading span{font-size:14px;color:var(--inkMuted)}
   .lesson-reading{margin:0 0 28px}
@@ -1818,28 +1825,28 @@ const LESSON_VIDEOS = {
   whybother: { src: "course-assets/does-school-matter/does-school-matter.mp4?v=20261106v14", duration: "4 min", title: "Whether school still matters in the age of AI." },
   studying: { src: "course-assets/learn-with-ai/learn-with-ai.mp4?v=20261106ship15", duration: "4 min", title: "How to turn AI into a study tool that actually works.", cta: "Both end at the same LAB." },
   openerworkwith: { src: "course-assets/work-with-ai-opener/work-with-ai-opener.mp4?v=20261111ship17", duration: "2 min", title: "Same tool, different results. Here's how to get the good ones.", cta: "Watch the section introduction." },
-  aivscode: { src: "course-assets/ai-is-different/ai-is-different.mp4?v=20261102ship1", duration: "4 min", title: "Why AI works differently from every other app you use.", cta: "Both end at the same LAB." },
+  aivscode: { src: "course-assets/ai-is-different/ai-is-different.mp4?v=20261102ship1", visuals: "A handwritten Homecoming playlist has edits, including a line through “Shake It Off.” The table beside it organizes the song choices into rows.", duration: "4 min", title: "Why AI works differently from every other app you use.", cta: "Both end at the same LAB." },
   whatitdoesbest: { src: "course-assets/where-ai-works-best/where-ai-works-best.mp4?v=20261023v11", duration: "3 min", title: "The four kinds of work AI is actually built for." },
   modelselection: { src: "course-assets/your-home-base/your-home-base.mp4?v=20261107v10", duration: "3 min", title: "ChatGPT, Claude, Gemini: how to pick your home base." },
   questionsvaluable: { src: "course-assets/questions-matter/questions-matter.mp4?v=20260929ship9", duration: "4 min", title: "Why the question is the half that still belongs to you.", cta: "Both end at the same LAB." },
   prompting: { src: "course-assets/prompting-matters/prompting-matters.mp4?v=20261026ship12", duration: "3 min", title: "Prompting Matters", cta: "Both end at the same LAB." },
-  prompt: { src: "course-assets/context-matters/context-matters.mp4?v=20261102ship9", duration: "4 min", title: "Context Matters", cta: "Both end at the same LAB." },
+  prompt: { src: "course-assets/context-matters/context-matters.mp4?v=20261102ship9", visuals: "Arrows from the current chat, personalization and memory, and project materials all point into the same context window.", duration: "4 min", title: "Context Matters", cta: "Both end at the same LAB." },
   evaluating: { src: "course-assets/evaluation-matters/evaluation-matters.mp4?v=20261023ship12", duration: "4 min", title: "Evaluation Matters" },
-  critical: { src: "course-assets/critical-thinking/critical-thinking.mp4?v=20261124ship18", duration: "3:33", title: "What Critical Thinkers Ask" },
+  critical: { src: "course-assets/critical-thinking/critical-thinking.mp4?v=20261124ship18", duration: "3:33", title: "What Critical Thinkers Ask", visuals: "In the study diagram, 15 participants lead to 18 measurements per person. One result stands out in red. Testing many outcomes can make a chance result look like a discovery." },
   openerfoundations: { src: "course-assets/understand-ai-opener/understand-ai-opener.mp4?v=20261111ship22", duration: "1 min", title: "Not magic, not a person, not normal software.", cta: "Watch the section introduction." },
-  training: { src: "course-assets/how-ai-learns/how-ai-learns.mp4?v=20261107ship11", duration: "3 min", title: "Watch the machine get built: one loop, three phases." },
-  aiismath: { src: "course-assets/probability-and-prediction/probability-and-prediction.mp4?v=20261107ship13", duration: "3 min", title: "Two ideas from probability, plus the loop that makes language." },
+  training: { src: "course-assets/how-ai-learns/how-ai-learns.mp4?v=20261107ship11", visuals: "The training example puts the guess “cloud” next to the answer “jelly.” The loop feeds the error back into the model to adjust the weights.", duration: "3 min", title: "Watch the machine get built: one loop, three phases." },
+  aiismath: { src: "course-assets/probability-and-prediction/probability-and-prediction.mp4?v=20261107ship13", visuals: "Seeing heads on the first flip rules out both outcomes starting with tails. Two outcomes remain, heads then heads or heads then tails. The chance of two heads rises from one in four to one in two.", duration: "3 min", title: "Two ideas from probability, plus the loop that makes language." },
   tokens: { src: "course-assets/tokens/tokens.mp4?v=20261107ship1", duration: "3 min", title: "How your words become chunks the model can work with." },
-  embeddings: { src: "course-assets/embeddings/embeddings.mp4?v=20261109ship19", duration: "3 min", title: "How a token's meaning becomes a row of numbers." },
-  attention: { src: "course-assets/transformer/transformer.mp4?v=20261109ship-transformer-v17", duration: "4 min", title: "Reading everything at once — the T in ChatGPT." },
-  layers: { src: "course-assets/layers/layers.mp4?v=20261109ship-layers-v13", duration: "3 min", title: "Meaning builds up, layer by layer." },
-  vectorspace: { src: "course-assets/vector-space/vector-space.mp4?v=20261109ship-vector-space-v25", duration: "3 min", title: "Where a token's numbers finally land." },
-  prediction: { src: "course-assets/how-ai-answers/how-ai-answers.mp4?v=20261110ship1", duration: "4 min", title: "How the answer builds itself, one token at a time." },
-  inference: { src: "course-assets/why-answers-vary/why-answers-vary.mp4?v=20261110ship18", duration: "3 min", title: "How sampling and temperature shape the next token." },
-  openerprotect: { src: "course-assets/avoid-traps-opener/avoid-traps-opener.mp4?v=20261112ship15", duration: "2 min", title: "When AI fails, nothing looks broken. Learn to read the water.", cta: "Watch the section introduction." },
-  hallucination: { src: "course-assets/hallucination/hallucination.mp4?v=20261112ship-hallucination-v23", duration: "3 min", title: "Why AI can make up facts that sound true.", cta: "Both end at the same LAB." },
+  embeddings: { src: "course-assets/embeddings/embeddings.mp4?v=20261109ship19", visuals: "Coke and Pepsi line up on all six initial ratings. Adding a seventh rating, citrus, separates them. Coke scores 1 and Pepsi scores 10.", duration: "3 min", title: "How a token's meaning becomes a row of numbers." },
+  attention: { src: "course-assets/transformer/transformer.mp4?v=20261109ship-transformer-v17", visuals: "The same three words can say “dog bites man” or “man bites dog.” Position markers numbered 1, 2 and 3 preserve who bit whom.", duration: "4 min", title: "Reading everything at once — the T in ChatGPT." },
+  layers: { src: "course-assets/layers/layers.mp4?v=20261109ship-layers-v13", visuals: "An arc reaches back from “it” to “cat” across the intervening words. The cat is the one that fell asleep.", duration: "3 min", title: "Meaning builds up, layer by layer." },
+  vectorspace: { src: "course-assets/vector-space/vector-space.mp4?v=20261109ship-vector-space-v25", visuals: "On the drink map, Mystery A falls near Coke and Pepsi in the soft drink cluster. Mystery B falls closest to hot coffee in the coffee and tea cluster.", duration: "3 min", title: "Where a token's numbers finally land." },
+  prediction: { src: "course-assets/how-ai-answers/how-ai-answers.mp4?v=20261110ship1", visuals: "The reply branches into possible first tokens. “You” has an 18% chance, “A” has 14% and “Great” has 9%. All the other tokens together have 59%.", duration: "4 min", title: "How the answer builds itself, one token at a time." },
+  inference: { src: "course-assets/why-answers-vary/why-answers-vary.mp4?v=20261110ship18", visuals: "The bars for Spot show how temperature changes the odds. From a starting probability of 22%, Spot rises to 36% at low temperature and drops to 16% at high temperature.", duration: "3 min", title: "How sampling and temperature shape the next token." },
+  openerprotect: { src: "course-assets/avoid-traps-opener/avoid-traps-opener.mp4?v=20261112ship15", visuals: "A smooth stretch of water lies between breaking waves. That inviting gap is the rip current that can carry a swimmer away from shore.", duration: "2 min", title: "When AI fails, nothing looks broken. Learn to read the water.", cta: "Watch the section introduction." },
+  hallucination: { src: "course-assets/hallucination/hallucination.mp4?v=20261112ship-hallucination-v23", visuals: "The search for a convincing-looking study comes back with “0 Results Found.”", duration: "3 min", title: "Why AI can make up facts that sound true.", cta: "Both end at the same LAB." },
   trainingbias: { src: "course-assets/training-bias/training-bias.mp4?v=20261112ship-training-bias-v12", duration: "3 min", title: "Every fact checks out. The picture is still distorted.", cta: "Both end at the same LAB." },
-  documenttrap: { src: "course-assets/document-trap/document-trap.mp4?v=20261112ship10", duration: "3 min", title: "Uploaded doesn’t mean read." },
+  documenttrap: { src: "course-assets/document-trap/document-trap.mp4?v=20261112ship10", visuals: "The retrieval machine pulls out pages with the five-foul regular season rule. The six-foul tournament exception stays behind in the rulebook.", duration: "3 min", title: "Uploaded doesn’t mean read." },
   mindtrap: { src: "course-assets/trust-trap/trust-trap.mp4?v=20261113ship8", duration: "2 min", title: "Why it feels like somebody’s there." },
   flattery: { src: "course-assets/flattery-trap/flattery-trap.mp4?v=20261113ship21", duration: "4 min", title: "AI gives you praise, even when it shouldn’t.", cta: "Both end at the same LAB." },
   supporttrap: { src: "course-assets/support-trap/support-trap.mp4?v=20261113ship18", duration: "4 min", title: "Supportive words aren’t support." },
@@ -1848,7 +1855,7 @@ const LESSON_VIDEOS = {
   // `comingSoon` cards reserve the same position for the remaining productions.
   openerskills: { src: "course-assets/build-your-skills-opener/build-your-skills-opener.mp4?v=20261111ship15", duration: "1:40", title: "The Skills You Keep", cta: "Watch the section introduction." },
   choosemodel: { src: "course-assets/when-you-need-more/when-you-need-more.mp4?v=20261107ship9", duration: "3 min", title: "When You Need More" },
-  aitips: { src: "course-assets/beyond-the-first-answer/beyond-the-first-answer.mp4?v=20261109ship-beyond-v16", duration: "4 min", title: "Go Beyond the First Answer", cta: "Both end at the same LAB." },
+  aitips: { src: "course-assets/beyond-the-first-answer/beyond-the-first-answer.mp4?v=20261109ship-beyond-v16", visuals: "The chart subtracts $150 in costs from $300 in sales, leaving $150 in profit.", duration: "4 min", title: "Go Beyond the First Answer", cta: "Both end at the same LAB." },
   integrity: { src: "course-assets/honesty-and-privacy/honesty-and-privacy.mp4?v=20261023ship7", duration: "4 min", title: "Own the Work. Protect the Details." },
   wherestheline: { src: "course-assets/wheres-the-line/wheres-the-line.mp4?v=20261023ship5", duration: "3 min", title: "Deciding What AI Should Do" },
   peopleskills: { src: "course-assets/people-skills/people-skills.mp4?v=20261026ship10", duration: "2 min", title: "The Skills AI Cannot Replace", cta: "Both end at the same LAB." },
@@ -1862,13 +1869,13 @@ const LESSON_VIDEOS = {
   // while the nine final video cuts are produced and approved.
   openerrealworld: { src: "course-assets/navigate-the-future-opener/navigate-the-future-opener.mp4?v=20261111ship13", duration: "2 min", title: "Monsters, or open water? Nobody knows what’s coming.", cta: "Watch the section introduction." },
   whatpeoplesay: { src: "course-assets/loudest-voices/loudest-voices.mp4?v=20261116ship19", duration: "3 min", title: "Same field. Same evidence. Very different bets." },
-  paceofchange: { src: "course-assets/pace-of-change/pace-of-change.mp4?v=20261116ship14", duration: "4 min", title: "Faster every few months, and nobody knows where it stops." },
-  bigdownside: { src: "course-assets/big-downside/big-downside.mp4?v=20261118ship15", duration: "5 min", title: "Three ideas behind AI’s biggest risks." },
-  bigupside: { src: "course-assets/big-upside/big-upside.mp4?v=20261117recapcut", duration: "4 min", title: "The big upside is happening today." },
-  agents: { src: "course-assets/ai-agents/ai-agents.mp4?v=20261118ship9", duration: "3 min", title: "A chatbot answers. An agent acts. Your name rides along." },
+  paceofchange: { src: "course-assets/pace-of-change/pace-of-change.mp4?v=20261116ship14", visuals: "The earlier image gives a dog rabbit-like ears and an extra leg. The newer rendering corrects these features.", duration: "4 min", title: "Faster every few months, and nobody knows where it stops." },
+  bigdownside: { src: "course-assets/big-downside/big-downside.mp4?v=20261118ship15", visuals: "A short recording feeds a voice clone that makes a fake call. The illustration shows hanging up and calling back at a known number to check who called.", duration: "5 min", title: "Three ideas behind AI’s biggest risks." },
+  bigupside: { src: "course-assets/big-upside/big-upside.mp4?v=20261117recapcut", visuals: "A magnified area on a mammogram marks what AI flagged for a doctor to review. A flood map shows a route away from the river.", duration: "4 min", title: "The big upside is happening today." },
+  agents: { src: "course-assets/ai-agents/ai-agents.mp4?v=20261118ship9", visuals: "The diagram leads from Goal to Plan, Act and Check. If the check fails, the arrow loops back to Plan.", duration: "3 min", title: "A chatbot answers. An agent acts. Your name rides along." },
   workchanges: { src: "course-assets/work-changes/work-changes.mp4?v=20261120ship1", duration: "4 min", title: "Same job title, different Tuesday. The first pass is the starting line." },
   computecost: { src: "course-assets/where-ai-lives/where-ai-lives.mp4?v=20261119ship11", duration: "4 min", title: "The real machines behind every instant answer.", cta: "Be sure to answer the special bonus question!" },
-  unexpected: { src: "course-assets/where-will-ai-land/where-will-ai-land.mp4?v=20261117ship13", duration: "4 min", title: "What happens can be very different from what anyone expected." }
+  unexpected: { src: "course-assets/where-will-ai-land/where-will-ai-land.mp4?v=20261117ship13", visuals: "The reward diagram loops back to the start. People catch a live rat, clip the tail for payment and release the rat back into the city.", duration: "4 min", title: "What happens can be very different from what anyone expected." }
 };
 // Third line of the WatchOverview card: nudges the watcher toward the hands-on activity.
 // Per-video override via a `cta` field on the LESSON_VIDEOS entry (e.g. opener lessons
@@ -2047,7 +2054,7 @@ function SectionKicker(props) {
     ? { fontFamily: "var(--sans)", fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.10em", color: "var(--primary)", margin: "32px 0 5px 0" }
     : { fontFamily: "var(--sans)", fontSize: 18, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--primary)", margin: "32px 0 8px 0" };
   var style = props.style ? Object.assign({}, baseStyle, props.style) : baseStyle;
-  return /*#__PURE__*/React.createElement(Tag, { style: style }, props.children);
+  return /*#__PURE__*/React.createElement(Tag, { style: style, "aria-hidden": props.repeatedBoardTitle || undefined }, props.children);
 }
 function ShowcaseBox(props) {
   var outerStyle = props.accessibleOnly
@@ -2821,7 +2828,7 @@ function Takeaway(props) {
   var accent = props.accent || "var(--seeAccent)";
   var headlineBlock = /*#__PURE__*/React.createElement("div", null,
     /*#__PURE__*/React.createElement("div", { style: { fontFamily: "var(--sans)", fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.18em", color: accent, marginBottom: 10 } }, eyebrow),
-    /*#__PURE__*/React.createElement("div", { style: { fontFamily: "var(--sans)", fontSize: 24, color: "var(--ink)", fontWeight: 600, letterSpacing: "-0.015em", lineHeight: 1.15 } }, props.headline));
+    /*#__PURE__*/React.createElement("h3", { style: { margin: 0, fontFamily: "var(--sans)", fontSize: 24, color: "var(--ink)", fontWeight: 600, letterSpacing: "-0.015em", lineHeight: 1.15 } }, props.headline));
   var inner = props.body
     ? /*#__PURE__*/React.createElement("div", { className: "feedback-grid", style: { display: "grid", gridTemplateColumns: "1fr 2fr", gap: 36, alignItems: "start" } },
         headlineBlock,
@@ -2877,10 +2884,20 @@ function getPreviousSectionId(currentId) {
   return allSections[idx - 1];
 }
 
+function lessonDestination(id) {
+  var meta = SECTION_META[id];
+  if (!meta) return "";
+  var title = meta.title || meta.label;
+  if (title !== "Opener") return title;
+  var group = SECTION_GROUPS.find(function(g) { return g.sections.includes(id); });
+  return group ? group.label + " opener" : title;
+}
+
 function PreviousCard(props) {
   var hov = useState(false); var isHover = hov[0]; var setHover = hov[1];
   return React.createElement("button", {
     onClick: props.onClick,
+    "aria-label": "Previous Lesson " + (props.destination || props.label),
     onMouseEnter: function() { setHover(true); },
     onMouseLeave: function() { setHover(false); },
     style: {
@@ -2926,6 +2943,7 @@ function PreviousCard(props) {
 function NextCardUnlocked(props) {
   var hov = useState(false); var isHover = hov[0]; var setHover = hov[1];
   return React.createElement("button", {
+    "aria-label": props.destinationLabel,
     onClick: props.onClick,
     onMouseEnter: function() { setHover(true); },
     onMouseLeave: function() { setHover(false); },
@@ -2960,6 +2978,7 @@ function NextCardUnlocked(props) {
       }, props.label)
     ),
     React.createElement("div", {
+      "aria-hidden": true,
       style: {
         width: 32, height: 32, borderRadius: "50%",
         background: "var(--primary)",
@@ -2991,11 +3010,13 @@ function NextLessonGate(props) {
   var prevCard = prevId && prevMeta && onNavigate
     ? React.createElement(PreviousCard, {
         label: prevMeta.title || prevMeta.label,
+        destination: lessonDestination(prevId),
         onClick: function() { onNavigate(prevId); }
       })
     : React.createElement("div", { style: { flex: "0 1 340px" } });
 
   var nextCard = React.createElement(NextCardUnlocked, {
+    destinationLabel: activeSection === "forgroups" ? "Back to Start: Welcome" : undefined,
     kicker: isNav ? "Next Lesson" : "Mark as complete",
     label: isNav ? nextLabel : ("Next up: " + nextLabel),
     onClick: props.onClick
@@ -3104,6 +3125,50 @@ function WatchPill(props) {
 // Inline 16:9 video overview rendered below a lesson title when its WatchPill is open.
 // Reads a LESSON_VIDEOS entry: { src } plays a local/hosted mp4; { youtubeId } embeds
 // an unlisted YouTube video via the privacy-enhanced, distraction-suppressed player.
+function captionSource(video) {
+  return video.src.replace(/\.mp4(?=\?|$)/, ".en.vtt");
+}
+
+// Our VTT files use plain-text cues. Load the transcript only on request,
+// independently of playback and the student's closed-caption settings.
+function VideoTranscript(props) {
+  const E = React.createElement;
+  const [paragraphs, setParagraphs] = useState(null);
+  const [status, setStatus] = useState("");
+  async function loadTranscript(event) {
+    if (!event.currentTarget.open || paragraphs || status === "Loading transcript…") return;
+    setStatus("Loading transcript…");
+    try {
+      const response = await fetch(captionSource(props.video));
+      if (!response.ok) throw new Error("Missing captions");
+      const blocks = (await response.text()).trim().split(/\r?\n\r?\n/);
+      if (blocks.shift() !== "WEBVTT" || !blocks.length) throw new Error("Invalid captions");
+      const text = [];
+      let paragraph = "";
+      for (const block of blocks) {
+        const cue = block.split(/\r?\n/).slice(1).join(" ");
+        paragraph += (paragraph ? " " : "") + cue;
+        if (paragraph.length >= 220 && /[.!?][”"]?$/.test(cue)) {
+          text.push(paragraph);
+          paragraph = "";
+        }
+      }
+      if (paragraph) text.push(paragraph);
+      setParagraphs(text);
+      setStatus("");
+    } catch {
+      setStatus("Transcript unavailable. Close and reopen to try again.");
+    }
+  }
+  return E("details", { className: "video-transcript no-print", onToggle: loadTranscript },
+    E("summary", null, "Video transcript", E("span", { className: "welcome-opening-board-text" }, " — " + props.video.title)),
+    E("div", { role: "status" }, status),
+    paragraphs && E("div", null,
+      E("p", null, E("em", null, "Automatically transcribed. Some words may be inaccurate.")),
+      props.video.visuals && E("p", null, E("strong", null, "On screen. "), props.video.visuals),
+      paragraphs.map((line, index) => E("p", { key: index }, line))));
+}
+
 function WatchPlayer(props) {
   var E = React.createElement;
   var v = props.video;
@@ -3117,15 +3182,23 @@ function WatchPlayer(props) {
         style: { position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }
       })
     : E("video", { "aria-label": v.title || "Lesson video", tabIndex: 0, controls: true, autoPlay: !!v.autoplay, preload: "metadata", style: { position: "absolute", top: 0, left: 0, width: "100%", height: "100%", background: "#000" } },
-        E("source", { src: v.src, type: "video/mp4" }));
+        E("source", { src: v.src, type: "video/mp4" }),
+        E("track", { kind: "captions", label: "English (auto-generated)", srcLang: "en", src: captionSource(v) }));
   return E("div", { style: { marginBottom: 28 } },
     E("div", { style: { position: "relative", width: "100%", aspectRatio: "16 / 9", borderRadius: 12, overflow: "hidden", background: "#000" } }, player),
-    caption ? E("div", { style: { fontSize: 13, color: "var(--inkMuted)", lineHeight: 1.5, marginTop: 10, paddingLeft: 4 } }, caption) : null);
+    caption ? E("div", { style: { fontSize: 13, color: "var(--inkMuted)", lineHeight: 1.5, marginTop: 10, paddingLeft: 4 } }, caption) : null,
+    !v.youtubeId && !props.separateTranscript ? E(VideoTranscript, { key: v.src, video: v }) : null);
 }
 // Poster-format entry for a companion story video: a navy title bar, the lesson's
 // illustration as the poster with a large centered play button, and a single click
 // that swaps the poster for the inline player, already playing.
 function StoryPoster(props) {
+  // Keep the story readable before the student chooses to start playback.
+  return React.createElement("div", { className: "no-print", style: { marginBottom: 28 } },
+    React.createElement(StoryPlayer, props),
+    React.createElement(VideoTranscript, { video: Object.assign({ title: props.title }, props.video) }));
+}
+function StoryPlayer(props) {
   var E = React.createElement;
   var _o = useState(false), open = _o[0], setOpen = _o[1];
   var playerRef = useRef(null);
@@ -3142,11 +3215,11 @@ function StoryPoster(props) {
       style: { marginLeft: "auto", fontFamily: "var(--sans)", fontSize: 12, fontWeight: 800, color: "#ffd24a" }
     }, props.badge) : null);
   if (open) {
-    return E("div", { ref: playerRef, className: "no-print", style: { marginBottom: 28 } },
+    return E("div", { ref: playerRef, className: "no-print" },
       E("div", { className: "story-poster-frame", style: { marginBottom: 12 } }, bar),
-      E(WatchPlayer, { video: Object.assign({ autoplay: true, title: props.title }, props.video) }));
+      E(WatchPlayer, { separateTranscript: true, video: Object.assign({ autoplay: true, title: props.title }, props.video) }));
   }
-  return E("div", { className: "no-print", style: { marginBottom: 28 } },
+  return E("div", { className: "no-print" },
     E("button", {
       className: "story-poster",
       onClick: function() { setOpen(true); },
@@ -3243,8 +3316,10 @@ function ActivityButton(props) {
   return React.createElement("button", {
     type: props.type || "button",
     ref: props.buttonRef,
-    onClick: props.onClick,
-    disabled: props.disabled,
+    "aria-describedby": props["aria-describedby"],
+    onClick: props.disabled ? undefined : props.onClick,
+    disabled: props.disabled && !props.keepFocus,
+    "aria-disabled": props.disabled && props.keepFocus || undefined,
     style: style
   }, props.children);
 }
@@ -3305,6 +3380,7 @@ function FeedbackPill(props) {
 }
 
 function ScenarioRow(props) {
+  var promptId = React.useId();
   var isFirst = props.index === 1;
   var numeralOpacity = props.answered ? 1 : 0.6;
   var fbAccent = props.feedbackAccent || (props.correct ? "#1f9d5f" : "#d4334a");
@@ -3321,14 +3397,14 @@ function ScenarioRow(props) {
       React.createElement("div", {
         style: { fontFamily: "var(--serif)", fontWeight: 400, fontSize: 44, lineHeight: 1, color: "var(--tryAccent)", opacity: numeralOpacity, flexShrink: 0 }
       }, String(props.index).padStart(2, "0")),
-      React.createElement("div", { className: "activity-scenario-question", style: { flex: 1 } },
+      React.createElement("div", { className: "activity-scenario-question", id: promptId, style: { flex: 1 } },
         props.kicker ? React.createElement("div", {
           style: { fontSize: 11, fontWeight: 700, color: "var(--tryAccent)", textTransform: "uppercase", letterSpacing: "0.10em", marginBottom: 4 }
         }, props.kicker) : null,
         React.createElement("div", {
           style: { fontFamily: "var(--sans)", fontSize: 18, fontWeight: 400, color: "#0e0a1f", lineHeight: 1.4, maxWidth: "56ch" }
         }, props.prompt))),
-    React.createElement("div", { className: "scenario-row-body", style: { paddingLeft: 66 } },
+    React.createElement("div", { className: "scenario-row-body", role: "group", "aria-labelledby": promptId, style: { paddingLeft: 66 } },
       React.createElement("div", { style: { display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" } }, props.children)),
       React.createElement("div", { role: "status" }, props.answered ? React.createElement("div", { style: { marginTop: 18, borderTop: "1px dashed var(--tryRule)", paddingTop: 18, animation: "fadeIn 0.3s ease" } },
         React.createElement("div", { className: "feedback-grid", style: { display: "grid", gridTemplateColumns: "1fr 2fr", gap: 24, alignItems: "start" } },
@@ -3336,7 +3412,7 @@ function ScenarioRow(props) {
             React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 7, fontFamily: "var(--sans)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: fbAccent, marginBottom: 8 } },
               React.createElement("span", { style: { width: 7, height: 7, borderRadius: 999, background: fbAccent, display: "inline-block" } }),
               fbEyebrow),
-            React.createElement("div", { style: { fontFamily: "var(--sans)", fontSize: 22, fontWeight: 700, color: fbAccent, lineHeight: 1.2 } }, fbHeadline)),
+            React.createElement("div", { "aria-hidden": props.redundantHeadline || !props.headline || undefined, style: { fontFamily: "var(--sans)", fontSize: 22, fontWeight: 700, color: fbAccent, lineHeight: 1.2 } }, fbHeadline)),
           React.createElement("div", { style: { fontFamily: "var(--sans)", fontSize: 16, fontWeight: 400, lineHeight: 1.55, color: "#0e0a1f" } }, props.feedback))) : null));
 }
 
@@ -3529,6 +3605,7 @@ function ChoiceRadio(props) {
 // reveal feedback for the picked option. Owns its answer state; calls onComplete()
 // once when every scenario is answered; callers can use that callback for completion state.
 function ChoiceQuiz(props) {
+  var quizId = React.useId();
   var _a = useState({}); var answers = _a[0]; var setAnswers = _a[1];
   var scenarios = props.scenarios || [];
   var allAnswered = scenarios.length > 0 && Object.keys(answers).length >= scenarios.length;
@@ -3547,10 +3624,10 @@ function ChoiceQuiz(props) {
         var accent = vCorrect ? "#1f9d5f" : "#d4334a";
         var eyebrow = answered ? (picked.eyebrow || (picked.correct ? "Correct" : "Not quite")) : null;
         return React.createElement("div", { key: si, style: { paddingTop: si === 0 ? 0 : 18, marginTop: si === 0 ? 0 : 18, borderTop: si === 0 ? "none" : "1px solid var(--rule)" } },
-          React.createElement("div", { className: "choicequiz-question", style: { display: "flex", gap: 16, alignItems: "flex-start" } },
+          React.createElement("div", { className: "choicequiz-question", id: quizId + "-" + si, style: { display: "flex", gap: 16, alignItems: "flex-start" } },
             React.createElement("div", { style: { fontFamily: "var(--serif)", fontWeight: 400, fontSize: 30, lineHeight: 1, color: "var(--tryAccent)", flexShrink: 0 } }, String(si + 1).padStart(2, "0")),
             React.createElement("div", { style: { flex: 1, fontFamily: "var(--sans)", fontSize: 16, color: "#0e0a1f", lineHeight: 1.45 } }, sc.prompt)),
-          React.createElement("div", { className: "choicequiz-options", style: { display: "flex", flexDirection: props.stackOptions ? "column" : "row", gap: props.stackOptions ? 14 : 28, marginLeft: 46, marginTop: 14, flexWrap: "wrap" } },
+          React.createElement("div", { className: "choicequiz-options", role: "group", "aria-labelledby": quizId + "-" + si, style: { display: "flex", flexDirection: props.stackOptions ? "column" : "row", gap: props.stackOptions ? 14 : 28, marginLeft: 46, marginTop: 14, flexWrap: "wrap" } },
             opts.map(function(opt, oi) {
               return React.createElement(ChoiceRadio, { key: oi, label: opt.label, picked: viewing === oi, correct: opt.correct, onClick: function() { pick(si, oi); } });
             })),
@@ -3566,6 +3643,7 @@ function ChoiceQuiz(props) {
 }
 
 function QuizBlock(props) {
+  var questionId = React.useId();
   var _ps = useState(props.picked != null ? props.picked : null);
   var internalPicked = _ps[0]; var setInternalPicked = _ps[1];
   var picked = props.picked != null ? props.picked : internalPicked;
@@ -3653,7 +3731,7 @@ function QuizBlock(props) {
     // (48px numeral column + 18px gap) so they align with the item text, not the numeral.
     var extIndent = hasNumeral ? 66 : (props.optionsIndent != null ? props.optionsIndent : 66);
     var titleRow = (hasNumeral || props.statement) ? React.createElement("div", {
-      className: "activity-quiz-heading",
+      className: "activity-quiz-heading", id: questionId,
       style: { display: "flex", gap: 22, alignItems: "center", marginBottom: 18, paddingLeft: hasNumeral ? 0 : extIndent }
     },
       hasNumeral ? React.createElement("div", {
@@ -3665,6 +3743,7 @@ function QuizBlock(props) {
       }, props.statement)) : null;
 
     var optionsList = React.createElement("div", {
+      role: titleRow ? "group" : undefined, "aria-labelledby": titleRow ? questionId : undefined,
       className: "choicequiz-options" + (props.optionsCompact ? " activity-options-compact" : ""),
       style: props.optionsRow
         ? (props.optionsCompact
@@ -4698,7 +4777,22 @@ function CopyableLabPrompt(props) {
 }
 function LabOpenAction(props) {
   return React.createElement("div", { style: { marginTop: 12 } },
-    React.createElement(ActivityButton, { size: "lab", href: props.href, sampleAllowed: props.sampleAllowed }, props.label));
+    React.createElement(ActivityButton, { size: "lab", href: props.href, "aria-label": props.ariaLabel, sampleAllowed: props.sampleAllowed }, props.label));
+}
+function LabStepButton({ number, titleId, done, onToggle }) {
+  var [confirmation, setConfirmation] = useState("");
+  return React.createElement(React.Fragment, null,
+    React.createElement("button", {
+      "aria-pressed": done,
+      "aria-label": "Mark step " + number + (done ? " incomplete" : " complete"),
+      "aria-describedby": titleId,
+      onClick: function() {
+        onToggle();
+        setConfirmation("Step " + number + (done ? " marked incomplete." : " complete."));
+      },
+      style: { cursor: "pointer", padding: 0, width: 20, height: 20, flexShrink: 0, borderRadius: 6, marginTop: 1, border: "2px solid " + (done ? "var(--labAccent)" : "var(--inkFaint)"), background: done ? "var(--labAccent)" : "#fff", color: "#fff", fontSize: 13, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }
+    }, done ? "✓" : ""),
+    React.createElement("span", { className: "board-screen-reader-text", role: "status", "aria-atomic": true }, confirmation));
 }
 function LabStepList(props) {
   var E = React.createElement;
@@ -4711,15 +4805,10 @@ function LabStepList(props) {
         key: i,
         style: { display: "flex", alignItems: "flex-start", gap: 12, width: "100%", textAlign: "left", background: "#fff", border: "1px solid " + (done ? "var(--labAccent)" : "var(--rule)"), borderRadius: 12, padding: "14px 16px", fontFamily: "var(--sans)", boxShadow: "var(--shadowSoft)" }
       },
-        E("button", {
-          "aria-pressed": done,
-          "aria-label": "Mark step " + (i + 1) + (done ? " incomplete" : " complete"),
-          "aria-describedby": listId + "-" + i,
-          onClick: function() { props.onToggle(i); },
-          style: { cursor: "pointer", padding: 0, width: 20, height: 20, flexShrink: 0, borderRadius: 6, marginTop: 1, border: "2px solid " + (done ? "var(--labAccent)" : "var(--inkFaint)"), background: done ? "var(--labAccent)" : "#fff", color: "#fff", fontSize: 13, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }
-        }, done ? "✓" : ""),
+        E(LabStepButton, { number: i + 1, titleId: listId + "-" + i, done: done, onToggle: function() { props.onToggle(i); } }),
         E("div", { style: { flex: 1, minWidth: 0 } },
-          E("span", { id: listId + "-" + i, style: { display: "block", fontSize: BOX_CARD_TITLE, fontWeight: 800, color: "var(--ink)", marginBottom: 3 } }, (i + 1) + ". " + st.title),
+          E("span", { style: { display: "block", fontSize: BOX_CARD_TITLE, fontWeight: 800, color: "var(--ink)", marginBottom: 3 } },
+            (i + 1) + ". ", E("span", { id: listId + "-" + i }, st.title)),
           E("span", { style: { display: "block", fontSize: BOX_TEXT, color: "var(--inkSoft)", lineHeight: 1.55, fontWeight: 400 } }, st.body),
           st.open ? E(LabOpenAction, st.open) : null,
           st.content ? E("div", { style: { marginTop: 12 } }, st.content) : null,
@@ -4843,13 +4932,30 @@ function BayesianMindReaderTryIt(props) {
   if (maxP <= 0) maxP = 1;
   var conf = probs[guess - 1] || 0;
   var totalGuesses = guessesUsed + 1;
+  var guessText = finished
+    ? "Correct. " + guess + " in " + totalGuesses + (totalGuesses === 1 ? " guess." : " guesses.")
+    : "Guess " + totalGuesses + " is " + guess + ". About " + (100 * conf).toFixed(1) + "% sure.";
+  var guessHeading = useRef(null);
+  var wasFinished = useRef(finished);
+  useEffect(function() {
+    if (wasFinished.current !== finished) guessHeading.current.focus();
+    wasFinished.current = finished;
+  }, [finished]);
+  var likely = probs.reduce(function(ranges, probability, index) {
+    if (probability === maxP) {
+      var last = ranges[ranges.length - 1];
+      if (last && last.end === index) last.end++;
+      else ranges.push({start:index + 1, end:index + 1});
+    }
+    return ranges;
+  }, []).map(function(r) { return r.start === r.end ? r.start : r.start + " through " + r.end; });
 
   function actionBtn(label, kind, tone) {
     var border = tone === "up" ? "var(--green)" : tone === "down" ? "var(--red)" : "var(--ink)";
     var color = tone === "primary" ? "#fff" : tone === "up" ? "var(--green)" : "var(--red)";
     var bg = tone === "primary" ? "var(--ink)" : "var(--card)";
     return /*#__PURE__*/React.createElement("button", {
-      key: kind, onClick: kind === "correct" ? markCorrect : function () { applyHint(kind); },
+      key: kind, "aria-label": kind === "correct" ? "Correct!" : kind === "higher" ? "Higher" : "Lower", onClick: kind === "correct" ? markCorrect : function () { applyHint(kind); },
       style: { fontFamily: "var(--sans)", fontSize: 15, fontWeight: 700, cursor: "pointer", borderRadius: 12, padding: "13px 20px", border: "1.5px solid " + border, background: bg, color: color, display: "inline-flex", alignItems: "center", gap: 7 }
     }, label);
   }
@@ -4892,11 +4998,13 @@ function BayesianMindReaderTryIt(props) {
       ]
     },
       /*#__PURE__*/React.createElement(InnerCard, null,
-        hero,
-        controls,
+        React.createElement("div", { role: "heading", "aria-level": 3, tabIndex: -1, ref: guessHeading },
+          React.createElement("span", { className: "board-screen-reader-text", "aria-live": finished ? "off" : "polite", "aria-atomic": true }, guessText),
+          React.createElement("div", { "aria-hidden": true }, hero)),
+        React.createElement("div", { role: "group", "aria-label": finished ? "Play another round" : "Is your number higher than, equal to, or lower than " + guess + "?" }, controls),
         /*#__PURE__*/React.createElement("div", { style: { fontSize: 11, textTransform: "uppercase", letterSpacing: "1.6px", color: "var(--inkMuted)", fontWeight: 700, margin: "26px 0 12px" } }, "The probabilities"),
-        /*#__PURE__*/React.createElement("div", { style: { display: "flex", alignItems: "flex-end", gap: 1, height: 200 } }, bars),
-        /*#__PURE__*/React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", color: "var(--inkMuted)", fontSize: 12, marginTop: 10 } },
+        React.createElement("div", { role: "img", "aria-label": !guessesUsed && !finished ? "All 200 numbers are equally likely." : "Most likely: " + likely.join(", ") + ". Probability per number: about " + (100 * maxP).toFixed(2) + "%.", style: { display: "flex", alignItems: "flex-end", gap: 1, height: 200 } }, bars),
+        /*#__PURE__*/React.createElement("div", { "aria-hidden": true, style: { display: "flex", justifyContent: "space-between", alignItems: "center", color: "var(--inkMuted)", fontSize: 12, marginTop: 10 } },
           /*#__PURE__*/React.createElement("span", null, "1"),
           /*#__PURE__*/React.createElement("span", null, "200")))),
     finished ? /*#__PURE__*/React.createElement("div", { style: { marginTop: 18 } },
@@ -5267,7 +5375,7 @@ function PhoneReadingCards(props) {
             card.label && !board.labelAfterTitle ? E("p", { className: "phone-reading-label" }, card.label) : null,
             card.title ? E(board.cardTitleTag || "h4", null, board.ordered && !board.numbersAboveArt ? E("span", { className: "phone-reading-number", "aria-hidden": "true" }, i + 1) : null, card.title) : null,
             card.label && board.labelAfterTitle ? E("p", { className: "phone-reading-label" }, card.label) : null,
-            E("p", null, card.body),
+            React.isValidElement(card.body) && card.body.type === PhoneReadingFacts ? card.body : E("p", null, card.body),
             card.result ? E("div", { className: "phone-reading-example phone-reading-result" }, E("p", { className: "phone-reading-label" }, "Unexpected Result"), E("p", null, card.result)) : null,
             card.studyExample ? E("div", { className: "phone-reading-example" }, E("p", null, card.studyExample)) : null,
             card.include ? E("div", { className: "phone-reading-example" }, E("p", { className: "phone-reading-label" }, "Include"), E("ul", null, card.include.map(function(item) { return E("li", { key: item }, item); }))) : null,
@@ -5296,14 +5404,14 @@ function PhoneReadingBoard(props) {
   var E = React.createElement, board = PHONE_READING_BOARDS[props.kind];
   var note = board.note ? E("div", { className: "phone-reading-note" }, board.noteTitle ? E("h4", null, board.noteTitle) : null, E("p", null, board.note)) : null;
   return E(ReadingBoardLayout, props,
-      board.title ? E(board.titleTag || "h3", null, board.title) : null,
+      board.title ? E(board.titleTag || "h3", { "aria-label": board.spokenTitle }, board.title) : null,
       board.noteFirst ? note : null,
       props.children || E(PhoneReadingCards, { board: board, src: props.image.props.src }),
       board.equation ? E(React.Fragment, null,
         E("div", { className: "phone-reading-operator", role: "img", "aria-label": "leads to" }, "↓"),
         E("p", { className: "phone-reading-result" }, board.result)) : null,
       !board.noteFirst ? note : null,
-      board.takeaway ? E(BoardTakeaway, null, board.takeaway) : null,
+      board.takeaway ? E(BoardTakeaway, null, /\bIT\b/.test(board.takeaway) ? E(BoardSentence, {text:board.takeaway}, board.takeaway) : board.takeaway) : null,
       E("p", { className: "phone-reading-credit", "aria-hidden": true }, "besmarterthanthetool.com"));
 }
 
@@ -5311,9 +5419,10 @@ function PhoneReadingBoard(props) {
 // hidden historical transcripts are preserved with their desktop representation.
 function PhoneReadingFacts(props) {
   var E = React.createElement;
-  return E(React.Fragment, null, props.intro,
+  // Inline facts made Safari read the label as the end of the quoted answer.
+  return E(React.Fragment, null, E("p", null, props.intro),
     props.rows.map(function(row) {
-      return E("span", { key: row[0], className: "phone-reading-fact" },
+      return E("p", { key: row[0], className: "phone-reading-fact" },
         E("strong", null, row[0]), E("br"), row[1]);
     }));
 }
@@ -5518,7 +5627,7 @@ Object.assign(PHONE_READING_BOARDS, {
     ], takeaway: "Attention and transformation update the numbers at each layer."
   },
   itToCat: {
-    title: "How AI Connects ‘IT’ to ‘CAT’", width: 1600, height: 835,
+    title: "How AI Connects ‘IT’ to ‘CAT’", spokenTitle: "How AI connects the word ‘it’ to ‘cat’", width: 1600, height: 835,
     noteFirst: true, noteTitle: "The Sentence", note: React.createElement(PhoneThreeTokens, { text: "“The tired CAT sat on the mat during the May rainstorm. IT soon fell asleep.”" }),
     stages: [
       { title: "Start", vector: [".12", "−.34"], body: "IT could refer to different things. The starting numbers don’t tell us which one." },
@@ -5533,10 +5642,23 @@ function PhoneThreeArt(props) {
   return React.createElement("svg", { className: "phone-reading-art", viewBox: props.crop.join(" "), width: props.crop[2], height: props.crop[3], "aria-hidden": "true", focusable: "false" },
     React.createElement("image", { href: props.src, width: props.board.width, height: props.board.height }));
 }
+// Safari can join the text on either side of a highlighted token. Keep the
+// visual highlighting, and provide the same sentence as one text node.
+function BoardSentence(props) {
+  var spoken = props.text.replace("IT’s connection to CAT", "the connection between “it” and “cat”")
+    .replace("IT’s new position", "The new position of “it”")
+    .replace("IT’s updated numbers", "The updated numbers for “it”")
+    .replace(/\b(CAT|LIGHT|IT)\b/g, word => word.toLowerCase())
+    .replace(/(^|\. )it\b/g, "$1It");
+  return React.createElement(React.Fragment, null,
+    React.createElement("span", { className: "board-screen-reader-text" }, spoken),
+    React.createElement("span", { "aria-hidden": true }, props.children));
+}
 function PhoneThreeTokens(props) {
-  return props.text.split(/(\bIT\b|\bCAT\b)/).map(function(part, i) {
+  if (!/\b(IT|CAT)\b/.test(props.text)) return props.text;
+  return React.createElement(BoardSentence, props, props.text.split(/(\bIT\b|\bCAT\b)/).map(function(part, i) {
     return /^(IT|CAT)$/.test(part) ? React.createElement("strong", { key: i, className: "phone-three-token phone-three-token-" + part.toLowerCase() }, part) : part;
-  });
+  }));
 }
 function PhoneThreeSequence(props) {
   var E = React.createElement;
@@ -5630,7 +5752,7 @@ Object.assign(PHONE_READING_BOARDS, {
   positionOrder: { title: 'How a Transformer Keeps Words in Order', takeaway: 'Positional encoding tells the Transformer where every token belongs.' }
 });
 function PhoneFourEmphasis(props) {
-  return React.createElement(React.Fragment, null, props.text.split(/(LIGHT|IT|CAT|“Turn on”|“Empty”|thirsty cat|milk that the cat drank)/g).map(function(part, i) {
+  return React.createElement(BoardSentence, props, props.text.split(/(LIGHT|IT|CAT|“Turn on”|“Empty”|thirsty cat|milk that the cat drank)/g).map(function(part, i) {
     return /^(LIGHT|IT|CAT|“Turn on”|“Empty”|thirsty cat|milk that the cat drank)$/.test(part) ? React.createElement('strong', {key:i, className:'phone-four-emphasis'}, part) : part;
   }));
 }
@@ -5641,14 +5763,26 @@ function PhoneFourArt(props) {
 }
 function PhoneFourChips(props) {
   var E=React.createElement;
-  return E('div', {className:'phone-four-chips', role:'group', 'aria-label':props.label}, props.tokens.map(function(token,i) {
-    return E('span', {key:i, className:'phone-four-chip'}, token);
-  }));
+  // Adjacent spans run together in VoiceOver. Name the boundary of every
+  // token, including punctuation that a reader might normally skip.
+  var spoken = props.label === 'Tokens' ? props.tokens.map(function(token, i) {
+    return 'Token ' + (i + 1) + ', ' + spokenToken(token) + '.';
+  }).join(' ') : props.label + '.';
+  return E('div', {className:'phone-four-chips'},
+    E('span',{className:'board-screen-reader-text'},spoken),
+    props.tokens.map(function(token,i) {
+      return E('span', {key:i, className:'phone-four-chip','aria-hidden':true}, token);
+    }));
+}
+function spokenToken(token) {
+  var special = {'SP ♥':'space then heart', 'SP AI':'space then A I', '://':'colon slash slash', '.quick':'dot quick', '.com':'dot com'};
+  if (special[token]) return special[token];
+  return /^(un|belie|vable|PT|https|www|str|aining)$/.test(token) ? token.toUpperCase().split('').join(' ') : token;
 }
 function PhoneFourFraction(props) {
   var E=React.createElement;
-  return E('span', {className:'phone-four-fraction', role:'math', 'aria-label':props.top+' divided by '+props.bottom},
-    E('span', {'aria-hidden':'true'},props.top), E('span', {'aria-hidden':'true'},props.bottom));
+  return E('span', {className:'phone-four-fraction'},
+    E('span',null,props.top), E('span',null,props.bottom));
 }
 function PhoneFourCoinGrid(props) {
   var E=React.createElement;
@@ -5656,14 +5790,17 @@ function PhoneFourCoinGrid(props) {
   return E(React.Fragment,null,
     E('div',{className:'phone-four-outcomes'},outcomes.map(function(pair,i){
       var ruledOut=props.clue && i>1;
-      return E('section',{key:i,className:'phone-four-outcome'+(ruledOut?' is-ruled-out':''),'aria-label':pair.join(' + ')},
+      return E('div',{key:i,className:'phone-four-outcome'+(ruledOut?' is-ruled-out':'')},
         E('p',{className:'phone-four-outcome-title'},pair[0],E('span',null,' + '),pair[1]),
         E('div',{className:'phone-four-coins'},
           E(PhoneFourArt,{src:'course-assets/probability-and-prediction/probability-and-prediction-two-coins.jpg?v=20260914attribution1',crop:[[140,398,212,103],[511,398,212,103],[881,398,212,103],[1253,398,212,103]][i],height:1115}),
           ruledOut ? E('span',{className:'phone-four-cross','aria-hidden':'true'},'×') : null),
         E('p',{className:'phone-four-outcome-status'},i===0?'Both Heads':ruledOut?'Ruled Out':'Possible Outcome'));
     })),
-    E('div',{className:'phone-four-math phone-reading-card'},
+    // VoiceOver spoke the equals signs together and called each fraction
+    // "empty math". Read the relationship, then the existing numerical takeaway.
+    E('p',{className:'board-screen-reader-text'},'Divide the number of ways to get two heads by the total number of possible outcomes.'),
+    E('div',{className:'phone-four-math phone-reading-card','aria-hidden':true},
       E(PhoneFourFraction,{top:'Ways to get two heads',bottom:'Total possible outcomes'}),
       E('div',{className:'phone-four-equality'},E('span',null,'='),E(PhoneFourFraction,{top:'1',bottom:props.clue?'2':'4'}),E('span',null,'='),E('strong',null,props.clue?'50%':'25%'))));
 }
@@ -5672,16 +5809,20 @@ function FourthPhoneReadingBoard(props) {
   if(props.kind==='tokenIdentity')return E(PhoneReadingBoard,props);
   if(props.kind==='tokenExamples')child=E('ol',{className:'phone-four-examples',role:'list'},PHONE_FOUR_TOKEN_EXAMPLES.map(function(row,i){
     return E('li',{key:i,className:'phone-reading-card phone-reading-copy'},
-      E('h4',null,E('span',{className:'phone-four-example-number','aria-hidden':'true'},String(i+1).padStart(2,'0')),'“'+row[0]+'”'),
+      E('h4',{'aria-label':row[0].includes('♥')?row[0].replace('♥','heart'):undefined},E('span',{className:'phone-four-example-number','aria-hidden':'true'},String(i+1).padStart(2,'0')),'“'+row[0]+'”'),
       E('span',{className:'phone-four-down','aria-hidden':'true'},'↓'), E(PhoneFourChips,{tokens:row[1],label:'Tokens'}),E('p',null,row[2]));
   }));
   if(props.kind==='tokenSend')child=E('ol',{className:'phone-four-flow',role:'list'},[
     ['Start With Text','You type a question or message.'],['Split Into Tokens','A program called a tokenizer breaks the text into reusable chunks.'],['Look Up Token IDs','The tokenizer finds each chunk’s number in its vocabulary.']
   ].map(function(row,i){return E('li',{key:i},E('section',{className:'phone-reading-card phone-reading-copy'},
-    i===0?E('p',{className:'phone-four-message'},'unbelievable'):i===1?E(PhoneFourChips,{tokens:['un','belie','vable'],label:'Tokens'}):E('div',{className:'phone-four-mappings'},[['un','359'],['belie','32898'],['vable','24694']].map(function(pair){return E('p',{key:pair[0]},E('strong',null,pair[0]),E('span',{'aria-label':'maps to'},'↓'),pair[1]);})),
+    i===0?E('p',{className:'phone-four-message'},'unbelievable'):i===1?E(PhoneFourChips,{tokens:['un','belie','vable'],label:'Tokens'}):E('div',{className:'phone-four-mappings'},[['un','359'],['belie','32898'],['vable','24694']].map(function(pair){
+      return E(React.Fragment,{key:pair[0]},
+        E('span',{className:'board-screen-reader-text'},spokenToken(pair[0])+' maps to token ID '+pair[1]+'. '),
+        E('p',{'aria-hidden':true},E('strong',null,pair[0]),E('span',null,'↓'),pair[1]));
+    })),
     E('h4',null,E('span',{className:'phone-reading-number',style:{background:'var(--primaryDeep)'},'aria-hidden':'true'},i+1),row[0]),E('p',null,row[1])),i<2?E('span',{className:'phone-four-down','aria-hidden':'true'},'↓'):null);
   }));
-  if(props.kind==='standardProbability')child=E('div',{className:'phone-reading-card phone-four-math'},E(PhoneFourFraction,{top:'Ways to get the result',bottom:'Total possible outcomes'}),E('div',{className:'phone-four-equality'},'=',E('strong',null,'PROBABILITY')));
+  if(props.kind==='standardProbability')child=E('div',{className:'phone-reading-card phone-four-math','aria-hidden':true},E(PhoneFourFraction,{top:'Ways to get the result',bottom:'Total possible outcomes'}),E('div',{className:'phone-four-equality'},'=',E('strong',null,'PROBABILITY')));
   if(props.kind==='coinPossibilities'||props.kind==='coinClue')child=E(PhoneFourCoinGrid,{clue:props.kind==='coinClue'});
   if(props.kind==='nextWord')child=E('div',{className:'phone-reading-card phone-reading-copy'},E('h4',null,'AI’s Reply So Far'),E('p',{className:'phone-four-message'},'You could name him ____'),E('p',{className:'phone-four-subhead'},'A Few Possible Next Words'),E('div',{className:'phone-four-next-words'},[['Spot','22%'],['Max','17%'],['Buddy','14%']].map(function(row){return E('p',{key:row[0]},E('strong',null,row[0]),row[1]);})),E('p',null,'Illustrative probabilities. Other possible next words make up the remaining 47%.'));
   if(props.kind==='contextProblems'||props.kind==='resolvedMeaning')child=E('div',{className:'phone-reading-stack'},PHONE_FOUR_CONTEXT.map(function(card){
@@ -5694,7 +5835,8 @@ function FourthPhoneReadingBoard(props) {
   if(props.kind==='earlierReading'||props.kind==='transformerReading'){
     var earlier=props.kind==='earlierReading';
     child=E('div',{className:'phone-reading-card phone-reading-copy'},!earlier?E('p',{className:'phone-four-subhead'},'The Complete Message Arrives Together'):null,
-      E(earlier?'ol':'div',{className:'phone-four-sentence'+(earlier?' is-sequential':' is-together'),role:earlier?'list':'group','aria-label':earlier?'Reading in word order':'The complete message'},PHONE_FOUR_SENTENCE.split(' ').map(function(word,i,words){
+      !earlier?E('span',{className:'board-screen-reader-text'},PHONE_FOUR_SENTENCE.replace('IT soon','It soon')):null,
+      E(earlier?'ol':'div',{className:'phone-four-sentence'+(earlier?' is-sequential':' is-together'),role:earlier?'list':undefined,'aria-label':earlier?'Reading in word order':undefined,'aria-hidden':!earlier||undefined},PHONE_FOUR_SENTENCE.split(' ').map(function(word,i,words){
         var value=earlier?word:word.toUpperCase();
         return E(earlier?'li':'span',{key:i},E('span',{className:'phone-four-chip'+(/^(CAT|IT)$/.test(value)?' is-focus':'')},value),earlier&&i<words.length-1?E('span',{className:'phone-four-word-arrow','aria-hidden':'true'},'→'):null);
       })));
@@ -5705,8 +5847,16 @@ function FourthPhoneReadingBoard(props) {
   if(props.kind==='positionOrder')child=E(React.Fragment,null,
     E('div',{className:'phone-reading-card phone-reading-copy'},E(PhoneFourChips,{tokens:['DOG','BITES','MAN'],label:'Dog bites man'}),E(PhoneFourChips,{tokens:['MAN','BITES','DOG'],label:'Man bites dog'}),E('p',null,'The same three tokens can describe two different events.')),
     E('div',{className:'phone-reading-stack phone-four-position'},
-      E('section',{className:'phone-reading-card phone-reading-copy'},E('div',{className:'phone-four-scattered',role:'group','aria-label':'BITES, DOG, MAN without positions'},E('strong',null,'BITES'),E('strong',null,'DOG'),E('span',{'aria-hidden':'true'},'?　?　?'),E('strong',null,'MAN')),E('h4',null,'Without Position Information'),E('p',null,'Without positions, the model has the words but cannot tell which came first.')),
-      E('section',{className:'phone-reading-card phone-reading-copy'},E('div',{className:'phone-four-position-stamps'},['DOG','BITES','MAN'].map(function(word,i){return E('p',{key:word},E('span',null,i+1),E('strong',null,word));})),E('h4',null,'Position Stamps Preserve Order'),E('p',null,'Positional encoding helps the model keep track of each token’s place.'))));
+      E('section',{className:'phone-reading-card phone-reading-copy'},
+        E('div',{className:'phone-four-scattered','aria-hidden':true},E('strong',null,'BITES'),E('strong',null,'DOG'),E('span',null,'?　?　?'),E('strong',null,'MAN')),
+        E('h4',null,'Without Position Information'),
+        E('p',{className:'board-screen-reader-text'},'Three unordered words. Bites, dog, man.'),
+        E('p',null,'Without positions, the model has the words but cannot tell which came first.')),
+      E('section',{className:'phone-reading-card phone-reading-copy'},
+        E('div',{className:'phone-four-position-stamps','aria-hidden':true},['DOG','BITES','MAN'].map(function(word,i){return E('p',{key:word},E('span',null,i+1),E('strong',null,word));})),
+        E('h4',null,'Position Stamps Preserve Order'),
+        E('p',{className:'board-screen-reader-text'},'First, dog. Second, bites. Third, man.'),
+        E('p',null,'Positional encoding helps the model keep track of each token’s place.'))));
   return E(PhoneReadingBoard,props,child);
 }
 
@@ -5740,7 +5890,7 @@ Object.assign(PHONE_READING_BOARDS, {
   ]},
   studentIdentity: {title:'An ID Identifies You. It Doesn’t Describe You.'},
   tasteAndAI: {title:'From Taste Ratings to AI Embeddings',takeaway:'Both use a row of numbers to describe something.'},
-  contextPosition: {title:'How Context Changes IT’s Position',takeaway:'IT’s new position reflects its connection to CAT in this sentence.'}
+  contextPosition: {title:'How Context Changes IT’s Position',spokenTitle:'How context changes the position of the word “it”',takeaway:'IT’s new position reflects its connection to CAT in this sentence.'}
 });
 var PHONE_FIVE_TASTE_ROWS = [
   ['What gets a row','Three drinks','Every token in the model’s vocabulary'],
@@ -5790,8 +5940,8 @@ function PhoneFiveMap(props) {
       E('circle',{cx:item.anchor[0],cy:item.anchor[1],r:12*units,fill:'var(--card)',stroke:'var(--primaryDeep)',strokeWidth:1.5,vectorEffect:'non-scaling-stroke'}),
       E('text',{x:item.anchor[0],y:item.anchor[1],dy:'.35em',textAnchor:'middle',fontSize:16*units,fontWeight:800,fill:'var(--primaryDeep)'},i+1));
   });
-  var phone=React.cloneElement(stripText(original),{className:'phone-five-map-svg',role:'img','aria-label':VECTOR_MAP_SEQUENCES[props.kind].captions[props.step]},stripText(original).props.children,keyMarkers);
-  return E('div',{className:'phone-five-map'},E('div',{className:'phone-five-map-desktop'},original),
+  var phone=React.cloneElement(stripText(original),{className:'phone-five-map-svg','aria-hidden':true},stripText(original).props.children,keyMarkers);
+  return E('div',{className:'phone-five-map'},E('div',{className:'phone-five-map-desktop','aria-hidden':true},original),
     E('div',{className:'phone-five-map-mobile',ref:box},
       props.kind==='drinks'?E('div',{className:'phone-five-map-regions'},E('p',null,'Soft drinks'),E('p',null,'Coffee and tea')):null,
       phone,E('ol',{className:'phone-five-map-key',role:'list'},defs.map(function(item,i){return props.step>=item.at?E('li',{key:item.name},E('span',{className:'phone-five-map-key-number','aria-hidden':'true'},i+1),E('div',null,E('h4',null,item.name),E('p',{className:'phone-five-vector'},item.coordinates))):null;}))));
@@ -6002,7 +6152,7 @@ function EighthPhoneReadingBoard(props) {
       E('div',{className:'phone-eight-photo',role:'img','aria-label':'Photographed homework with six numbered privacy exposures.'},
         E(PhoneFourArt,{src:src,crop:board.photo,width:board.width,height:board.height}),
         board.labels.map(function(label,i){return E('span',{key:label.title,className:'phone-eight-pin','aria-hidden':'true',style:{left:(label.at[0]-board.photo[0])/board.photo[2]*100+'%',top:(label.at[1]-board.photo[1])/board.photo[3]*100+'%'}},i+1);})),
-      E('ol',{className:'phone-eight-photo-key',role:'list'},board.labels.map(function(label,i){return E('li',{key:label.title},E('span',{className:'phone-eight-key-number'},i+1),label.title);})));
+      E('ol',{className:'phone-eight-photo-key',role:'list'},board.labels.map(function(label,i){return E('li',{key:label.title,'data-number':i+1},label.title);})));
   } else content=E(React.Fragment,null,board.hero?E(PhoneFourArt,{src:src,crop:board.hero,width:board.width,height:board.height}):null,E(PhoneReadingCards,{board:board,src:src}));
 
   return E(PhoneReadingBoard, props, content);
@@ -6149,7 +6299,7 @@ var REMAINING_PHONE_BOARDS = {
   "learn-with-ai-four-moves": {"title": "Your Four Moves for Gemini Notebook","width": 1600,"height": 1378,"rowStep": 622,"cards": [{"title": "One Subject per Notebook","body": "Mixing subjects is like asking, “Quiz me on history, but make some of the questions about math.”","accent": "#4f2fc4","art": [40,128,744,339]},{"title": "Give It the Full Picture","body": "Add your notes, slides, videos, and anything else you need to learn.","accent": "#1652f0","art": [817,128,744,339]},{"title": "Quiz Yourself Blind","body": "Tell Gemini Notebook: “Generate a 10-question quiz from these sources only. Don’t show the answers yet. Wait for mine, then grade me.”","accent": "#0e8f86","art": [40,750,744,339]},{"title": "Trace It Back","body": "If something is unclear, click the citation. It takes you back to the original material.","accent": "#a9760c","art": [817,750,744,339]}]},
   "work-with-ai-opener-same-tool": {"title": "Same Tool. Different Results.","width": 1600,"height": 1150,"scene": [40,128,1520,855],"sceneAlt": "Two students use identical phones to photograph the same sandwich. One takes a blurry picture; the other carefully frames a crisp shot.","takeaway": "AI does not replace your thinking. It multiplies it."},
   "understand-ai-opener-under-hood": {"title": "Under the Hood","width": 1600,"height": 1308,"scene": [40,128,1520,1013],"sceneAlt": "Two students examine AI-inspired machinery beneath a car’s open hood.","takeaway": "Knowing how it works helps you Be Smarter Than the Tool."},
-  "avoid-traps-opener-read-the-water": {"title": "Read the Water","width": 1387,"height": 1134,"scene": [34,110,1319,872],"sceneAlt": "A student points to a calm channel between breaking waves. Another recognizes the rip current and signals her to stop. A sign reads Read the Water.","takeaway": "The safest move is to notice the current before it pulls you in."},
+  "avoid-traps-opener-read-the-water": {"title": "Read the Water","width": 1387,"height": 1134,"scene": [34,110,1319,872],"sceneAlt": "A student points to a calm channel between breaking waves. Another recognizes the rip current and signals her to stop. A beach sign carries the heading.","takeaway": "The safest move is to notice the current before it pulls you in."},
   "where-ai-works-best-built-this-course": {"title": "AI Helped Us Build This Course","width": 1600,"height": 1150,"scene": [40,128,1520,855],"sceneAlt": "Two students revise a lesson draft graded C-minus beside course code graded A-plus.","takeaway": "Same AI. Different jobs. Different results.","facts": [["CODE","A+"],["LESSON DRAFT","C−"]]},
   "your-home-base-home-base": {"title": "Pick a Home Base. Learn It Deeply.","width": 1600,"height": 1150,"scene": [40,128,1520,855],"sceneAlt": "Two students stand at the center ChatGPT desk, with Claude on the left and Gemini on the right.","takeaway": "The skills transfer. The app is where you practice them.","sceneLabels": ["CLAUDE","CHATGPT","GEMINI"]},
   "people-skills-why-people-matter": {"title": "Your Next Move","width": 1600,"height": 1200,"scene": [34,119,1532,913],"sceneAlt": "A student invites Maya to finish sharing her idea while they work together.","takeaway": "Show her that what she has to say matters.","quote": "Maya, we didn’t hear the rest of your idea. Do you want to finish?"},
@@ -6169,7 +6319,7 @@ var REMAINING_PHONE_BOARDS = {
   "curiosity-ai-habits": {"title": "Be AI Curious","width": 1600,"height": 1379,"rowStep": 622,"cards": [{"title": "Use AI Regularly","body": "Use it beyond school. Regular use helps you notice when the tool changes or gains new abilities.","accent": "#4f2fc4","art": [40,128,744,339]},{"title": "Check What Changed","body": "Look for update notices, new buttons, model names, or a What’s New page. Check occasionally, not constantly.","accent": "#1652f0","art": [817,128,744,339]},{"title": "Follow One Reliable Source","body": "Choose one trustworthy newsletter, video channel, educator, or official product page. One good source is enough.","accent": "#0e8f86","art": [40,750,744,339]},{"title": "Compare with Others","body": "Ask friends, teachers, or AI club members what they’ve tried recently. Different people notice different things.","accent": "#a9760c","art": [817,750,744,339]}]},
   "whats-next-careers": {"title": "How AI Might Change Careers","width": 1600,"height": 981,"cards": [{"title": "Teacher","facts": [["AI MAY HELP","Draft lessons, create practice activities, and help review student work."],["PEOPLE STILL OWN","Know the student, build motivation, adapt in the moment, and create a classroom community."]],"accent": "#4f2fc4","art": [40,128,485,273]},{"title": "Electrician","facts": [["AI MAY HELP","Read manuals, suggest possible causes, and help plan the work."],["PEOPLE STILL OWN","Work safely in the real world, diagnose what is actually happening, and adapt on site."]],"accent": "#1652f0","art": [558,128,485,273]},{"title": "Graphic Designer","facts": [["AI MAY HELP","Generate drafts, variations, and possible directions quickly."],["PEOPLE STILL OWN","Choose the purpose, understand the audience, apply taste, and direct the final result."]],"accent": "#0e8f86","art": [1075,128,485,273]}]},
   "whats-next-actions": {"title": "Moves to Make","width": 1600,"height": 1379,"rowStep": 622,"cards": [{"title": "Learn from People in the Field","accent": "#4f2fc4","art": [40,128,744,339]},{"title": "Build Real Depth","accent": "#1652f0","art": [817,128,744,339]},{"title": "Make Something Real","accent": "#0e8f86","art": [40,750,744,339]},{"title": "Step into Responsibility","accent": "#a9760c","art": [817,750,744,339]}]},
-  "five-big-ideas": {"title": "Five Big Ideas to Take With You","width": 1600,"height": 2400,"ordered": true,"takeaway": "Now you’re smarter than the tool.","cards": [{"title": "AI predicts. It doesn’t think.","art": [0,220,1000,355],"facts": [["The model predicts the next",React.createElement("ul",null,React.createElement("li",{"aria-label":"word, selected"},React.createElement("strong",{style:{color:"#1652f0"}},"word")),React.createElement("li",null,"answer"),React.createElement("li",null,"idea"))]],"accent": "#4f2fc4"},{"title": "Fluent isn’t the same as true.","art": [710,570,890,320],"discount": true,"accent": "#1652f0"},{"title": "The more you know, the more it gives.","art": [0,890,1600,410],"artAlt": "The students use a reference book, calculations, and a sketch to improve a solar-model suggestion.","accent": "#0e8f86"},{"title": "You make the call.","art": [700,1300,900,280],"artAlt": "A student circles one of three project designs and points to the chosen solar model.","accent": "#a9760c"},{"title": "The better AI gets, the more you matter.","art": [0,1600,1600,480],"artAlt": "The students build and test the chosen solar model together.","accent": "#0f7a4a"}]}
+  "five-big-ideas": {"titleTag":"h2","cardTitleTag":"h3","title": "Five Big Ideas to Take With You","width": 1600,"height": 2400,"ordered": true,"takeaway": "Now you’re smarter than the tool.","cards": [{"title": "AI predicts. It doesn’t think.","art": [0,220,1000,355],"facts": [["The model predicts the next",React.createElement("ul",null,React.createElement("li",null,React.createElement("strong",{style:{color:"#1652f0"}},"word"),React.createElement("span",{className:"board-screen-reader-text"},", selected")),React.createElement("li",null,"answer"),React.createElement("li",null,"idea"))]],"accent": "#4f2fc4"},{"title": "Fluent isn’t the same as true.","art": [710,570,890,320],"discount": true,"accent": "#1652f0"},{"title": "The more you know, the more it gives.","art": [0,890,1600,410],"artAlt": "The students use a reference book, calculations, and a sketch to improve a solar-model suggestion.","accent": "#0e8f86"},{"title": "You make the call.","art": [700,1300,900,280],"artAlt": "A student circles one of three project designs and points to the chosen solar model.","accent": "#a9760c"},{"title": "The better AI gets, the more you matter.","art": [0,1600,1600,480],"artAlt": "The students build and test the chosen solar model together.","accent": "#0f7a4a"}]}
 };
 // Remaining phone boards: canonical wording and artwork, with desktop nodes kept intact.
 function RemainingPhoneArt(props) {
@@ -6190,10 +6340,11 @@ function RemainingPhoneCards(props) {
   return E(ordered?'ol':'div',{className:'phone-reading-stack'+(board.flow?' phone-remaining-flow':''),role:ordered?'list':undefined},board.cards.map(function(card,i){
     return E(ordered?'li':'section',{key:i,className:board.flow?'phone-remaining-stage':'phone-reading-card',style:{'--phone-reading-accent':card.accent}},
       E(board.flow?'section':React.Fragment,board.flow?{className:'phone-reading-card'}:null,
-        card.art?E(RemainingPhoneArt,{src:props.src,board:board,crop:card.art,alt:card.artAlt}):null,
+        card.art?E(RemainingPhoneArt,{src:props.src,board:board,crop:card.art}):null,
         E('div',{className:'phone-reading-copy'},
           card.label?E('p',{className:'phone-reading-label'},card.label):null,
-          card.token?E('p',{className:'phone-remaining-context'},i?card.title.slice(0,-board.cards[i-1].token.length):card.title,i?E('strong',null,board.cards[i-1].token):null):E('h4',null,board.ordered?E('span',{className:'phone-reading-number','aria-hidden':'true'},i+1):null,card.title),
+          card.token?E('p',{className:'phone-remaining-context'},i?card.title.slice(0,-board.cards[i-1].token.length):card.title,i?E('strong',null,board.cards[i-1].token):null):E(board.cardTitleTag || 'h4',null,board.ordered?E('span',{className:'phone-reading-number','aria-hidden':'true'},i+1):null,card.title),
+          card.artAlt?E('p',{className:'board-screen-reader-text'},card.artAlt):null,
           card.bodyLabel?E('p',{className:'phone-reading-label'},card.bodyLabel):null,
           card.body?E('p',null,card.body):null,
           card.token?E('p',{className:'phone-remaining-prediction'},E('span',{role:'img','aria-label':'next predicted word'},'→ '),E('strong',null,card.token)):null,
@@ -6201,7 +6352,9 @@ function RemainingPhoneCards(props) {
           card.pair?E(RemainingPhoneFacts,{rows:card.pair.map(function(text,j){return[board.pairLabels[j],text];})}):null,
           card.facts?E(RemainingPhoneFacts,{rows:card.facts,ordered:board.title==='Ask the Desk. Ask AI.'}):null,
           card.examples?E(RemainingPhoneFacts,{rows:[['EXAMPLES',card.examples]]}):null,
-          card.discount?E('div',{className:'phone-remaining-discount'},E('p',null,'20% off a $60 hoodie.'),E('p',null,'Final price: ',E('del',null,'$52.'),' ',E('strong',null,'$48'))):null,
+          card.discount?E('div',{className:'phone-remaining-discount'},E('p',null,'20% off a $60 hoodie.'),E('p',null,
+            E('span',{className:'board-screen-reader-text'},'The incorrect price, $52, is crossed out. The correct final price is $48.'),
+            E('span',{'aria-hidden':true},'Final price: ',E('del',null,'$52.'),' ',E('strong',null,'$48')))):null,
           card.band?E('p',{className:'phone-remaining-band'},card.band):null)),
       board.flow&&i<board.cards.length-1?E('span',{className:'phone-remaining-arrow','aria-hidden':'true'},'↓'):null);
   }));
@@ -6211,10 +6364,10 @@ function RemainingPhoneBranch() {
   return E('div',{className:'phone-remaining-branch'},
     E('p',{className:'phone-remaining-condition'},'User enters password'),
     E('span',{className:'phone-remaining-arrow','aria-hidden':'true'},'↓'),
-    E('p',{className:'phone-remaining-condition'},E('strong',null,'IF'),' the password matches'),
+    E('p',{className:'phone-remaining-condition'},E('span',{className:'board-screen-reader-text'},'If the password matches'),E('span',{'aria-hidden':true},E('strong',null,'IF'),' the password matches')),
     E('div',{className:'phone-remaining-outcomes','aria-label':'Alternative outcomes'},
-      E('section',{className:'phone-reading-card'},E('div',{className:'phone-reading-copy'},E('h4',null,'THEN'),E('p',null,'✓ open the app'))),
-      E('section',{className:'phone-reading-card'},E('div',{className:'phone-reading-copy'},E('h4',null,'ELSE'),E('p',null,'× show message'),E('p',{className:'phone-remaining-band'},'“Password doesn’t match. Please try again.”')))));
+      E('section',{className:'phone-reading-card'},E('div',{className:'phone-reading-copy'},E('h4',null,'THEN'),E('p',{className:'phone-remaining-then'},'open the app'))),
+      E('section',{className:'phone-reading-card'},E('div',{className:'phone-reading-copy'},E('h4',null,'ELSE'),E('p',{className:'phone-remaining-else'},'show message'),E('p',{className:'phone-remaining-band'},'“Password doesn’t match. Please try again.”')))));
 }
 function RemainingPhonePlaylist(props) {
   var E=React.createElement;
@@ -6252,7 +6405,7 @@ function RemainingPhoneReadingBoard(props) {
   var art=function(crop,alt){return E(RemainingPhoneArt,{src:src,board:board,crop:crop,alt:alt});};
   var note=board.note?E('aside',{className:'phone-reading-note'},E('h4',null,board.noteTitle),E('p',null,board.note)):null;
   return E(ReadingBoardLayout, { kind: kind, image: props.image, desktopDescription: props.desktopDescription, extraClass: " phone-remaining-board" },
-      E('h3',null,board.title),
+      E(board.titleTag || 'h3',null,board.title),
         board.subtitle?E('p',{className:'phone-remaining-subtitle'},board.subtitle):null,
         board.noteFirst?note:null,
         board.scene?E('div',{className:'phone-remaining-scene'},art(board.scene,board.sceneAlt)):null,
@@ -6480,6 +6633,13 @@ function AIMultiplierTryIt(props) {
       var eff = stage.querySelector("#aim-effort");
       var wrap = eff.parentNode;
       var cd = stage.querySelector("#aim-cd");
+      var prompt = stage.querySelector(".aim-h");
+      prompt.setAttribute("role", "heading");
+      prompt.setAttribute("aria-level", "3");
+      prompt.tabIndex = -1;
+      prompt.setAttribute("aria-label", "Round " + round + ". Get ready.");
+      prompt.focus();
+      eff.setAttribute("aria-label", "Your effort. Press Space repeatedly. " + DURATION + " seconds.");
 
       function tap(ev) {
         taps++; score = taps * mult; progEl.textContent = score;
@@ -6520,8 +6680,19 @@ function AIMultiplierTryIt(props) {
         '<div class="aim-h">Round 1 done.</div>' +
         '<div class="aim-strip">You racked up <b>' + state.r1 + ' pts</b> on your own. Now play the exact same round with AI switched on: same button, same 12 seconds.</div>' +
         '<div class="aim-center"><button class="aim-btn-dark" id="aim-r2btn">Round 2: AI has your back</button></div>';
-      stage.querySelector("#aim-r2btn").focus();
+      var nextRound = stage.querySelector("#aim-r2btn");
+      nextRound.setAttribute("aria-label", "Round 2: AI has your back. Round 1 score: " + state.r1 + " points. Each tap now counts " + state.goal.mult + " times.");
+      nextRound.focus();
       stage.querySelector("#aim-r2btn").addEventListener("click", function () { runRound(2); });
+    }
+
+    function focusResults() {
+      var title = stage.querySelector(".aim-h");
+      title.tabIndex = -1;
+      title.setAttribute("role", "heading");
+      title.setAttribute("aria-level", "3");
+      title.setAttribute("aria-label", "The results. Round 1: " + state.r1 + " points. Round 2: " + state.r2 + " points.");
+      title.focus();
     }
 
     function results() {
@@ -6536,9 +6707,8 @@ function AIMultiplierTryIt(props) {
           '<div class="aim-verdict">' + state.goal.mult + '× zero is still zero.</div>' +
           '<p class="aim-rbody">AI is the best multiplier ever built, but it&rsquo;s waiting on you to give it something to multiply. <b>It never tapped the button for you.</b></p>' +
           '<button class="aim-btn-outline" id="aim-retry">Try another goal</button>';
-        stage.querySelector(".aim-h").tabIndex = -1;
-      stage.querySelector(".aim-h").focus();
-      stage.querySelector("#aim-retry").addEventListener("click", function () { state = { goal: null, r1: 0, r2: 0 }; renderPick(); });
+      focusResults();
+      stage.querySelector("#aim-retry").addEventListener("click", function () { state = { goal: null, r1: 0, r2: 0 }; renderPick(); stage.querySelector(".aim-goal").focus(); });
         return;
       }
       body = ratio >= 1
@@ -6557,9 +6727,8 @@ function AIMultiplierTryIt(props) {
         stage.querySelector("#aim-f1").style.width = (state.r1 / max * 100) + "%";
         stage.querySelector("#aim-f2").style.width = (state.r2 / max * 100) + "%";
       });
-      stage.querySelector(".aim-h").tabIndex = -1;
-      stage.querySelector(".aim-h").focus();
-      stage.querySelector("#aim-retry").addEventListener("click", function () { state = { goal: null, r1: 0, r2: 0 }; renderPick(); });
+      focusResults();
+      stage.querySelector("#aim-retry").addEventListener("click", function () { state = { goal: null, r1: 0, r2: 0 }; renderPick(); stage.querySelector(".aim-goal").focus(); });
     }
 
     renderPick();
@@ -6743,7 +6912,7 @@ function DoesAIThinkSection(props) {
     E(BodyP, null,
       "The Chinese Room illustrates a distinction: producing an answer and understanding it aren’t necessarily the same thing. An LLM doesn’t follow a literal rulebook. It uses patterns learned during training to predict its response."),
 
-    E(SectionKicker, null, "Real Text. Wrong Meaning."),
+    E(SectionKicker, { repeatedBoardTitle: true }, "Real Text. Wrong Meaning."),
     E(BodyP, null,
       "This actually happened. When searchers asked Google “how do I keep cheese from sliding off my pizza,” the AI suggested mixing about one-eighth of a cup of non-toxic glue into the sauce."),
     E(BodyP, null,
@@ -6997,7 +7166,7 @@ function MessyNotesLab() {
   var _a = useLocalStorage("ai-different-messy-notes-lab-v7", {}), checked = _a[0], setChecked = _a[1];
   var STEPS = [
     { title: "Skim the notes", body: "Select Open Notes to skim the three-page PDF in another tab. Notice the handwriting, arrows, jokes, and crossed-out ideas. Return to this tab when you’re ready.",
-      content: E(ActivityButton, { size: "lab", href: "packets/ai-replaces-school.pdf", "aria-label": "Open Notes: AI Replaces School (PDF, opens in a new tab)" }, "Open Notes") },
+      content: E(ActivityButton, { size: "lab", href: "packets/ai-replaces-school.pdf?v=tagged1", "aria-label": "Open Notes: AI Replaces School (PDF, opens in a new tab)" }, "Open Notes") },
     { title: "Download the notes", body: "Select Download Notes to save all three pages as one image.",
       content: E(DownloadMessyNotes) },
     { title: "Open ChatGPT", body: "Select Open ChatGPT, sign in if needed, and start a new chat.",
@@ -7091,6 +7260,8 @@ function TransformerClaimsTryIt(props) {
   ];
   var _a = useState({}), answers = _a[0], setAnswers = _a[1];
   var _b = useState(false), showQ = _b[0], setShowQ = _b[1];
+  const questionsHeading = useRef(null);
+  useEffect(function() { if (showQ) questionsHeading.current.focus(); }, [showQ]);
   var answeredCount = Object.keys(answers).length;
   useEffect(function() { if (answeredCount >= CLAIMS.length && props.onComplete) props.onComplete(); }, [answeredCount]);
   return /*#__PURE__*/React.createElement(InteractiveBox, {
@@ -7101,23 +7272,23 @@ function TransformerClaimsTryIt(props) {
       /*#__PURE__*/React.createElement("strong", null, "Spoiler alert: every claim is false."),
       " The fun is seeing how wrong it gets."),
     instructions: [
-      "Watch the short video and listen for its seven claims.",
-      React.createElement("span", null, "Select ", React.createElement("strong", null, "Show Questions"), " when the video ends."),
+      "Watch the short video or read its transcript. Look for seven claims.",
+      React.createElement("span", null, "Select ", React.createElement("strong", null, "Show Questions"), " when you’re ready."),
       React.createElement("span", null, "Mark each claim ", React.createElement("strong", null, "True"), " or ", React.createElement("strong", null, "False"), ".")
     ]
   },
-    /*#__PURE__*/React.createElement(WatchPlayer, { video: { src: "course-assets/ai-brain-break/ai-brain-break.mp4?v=20260918ship2", caption: "" } }),
+    /*#__PURE__*/React.createElement(WatchPlayer, { video: { title: "AI Brain Break", src: "course-assets/ai-brain-break/ai-brain-break.mp4?v=20260918ship2", caption: "", visuals: "The cartoons illustrate deliberately false claims. A chart compares one coin for a brief prompt with 360 for a complex one. A running server’s intelligence graph climbs, then plummets as it falls asleep. The final illustration shows red sauce pouring onto a computer chip." } }),
     !showQ ? /*#__PURE__*/React.createElement("button", {
       onClick: function() { setShowQ(true); },
       style: { display: "block", margin: "0 auto", padding: "12px 28px", borderRadius: 8, background: "#0e0a1f", color: "#fff", border: "none", cursor: "pointer", fontSize: 15, fontWeight: 700 }
     }, "Show Questions") : null,
-    showQ ? /*#__PURE__*/React.createElement("h3", { style: { fontFamily: "var(--sans)", fontSize: 22, fontWeight: 700, color: "var(--ink)", lineHeight: 1.25, margin: "0 0 14px 0" } }, "Which claims are true?") : null,
+    showQ ? /*#__PURE__*/React.createElement("h3", { ref: questionsHeading, tabIndex: -1, style: { fontFamily: "var(--sans)", fontSize: 22, fontWeight: 700, color: "var(--ink)", lineHeight: 1.25, margin: "0 0 14px 0" } }, "Which claims are true?") : null,
     showQ ? /*#__PURE__*/React.createElement(InnerCard, { style: { display: "flex", flexDirection: "column" } },
       CLAIMS.map(function(c, i) {
         var picked = answers[i];
         var answered = picked !== undefined;
         var correct = answered && picked === String(c.answer);
-        return /*#__PURE__*/React.createElement(ScenarioRow, { key: i, index: i + 1, prompt: c.claim, answered: answered, correct: correct, feedback: answered ? ((correct ? "Right. " : "Not quite. ") + c.explain) : null },
+        return /*#__PURE__*/React.createElement(ScenarioRow, { key: i, index: i + 1, prompt: c.claim, answered: answered, correct: correct, feedback: answered ? c.explain : null },
           [["true", "True"], ["false", "False"]].map(function(opt) {
             return /*#__PURE__*/React.createElement(FeedbackPill, { key: opt[0], answered: answered, isCorrect: opt[0] === String(c.answer), isPicked: picked === opt[0], label: opt[1],
               onClick: function() { setAnswers(function(p) { var u = Object.assign({}, p); u[i] = opt[0]; return u; }); } });
@@ -7275,7 +7446,8 @@ function BTAItem(props) {
         E("span", { style: { fontFamily: "var(--mono)", fontSize: "0.85em", fontWeight: 800, color: "var(--primaryDeep)", background: "#6e51ff1f", padding: "2px 7px", borderRadius: 5 } }, item.q[1]),
         item.q[2]),
 
-      E("div", { className: "bta-sent" + (answered ? " bta-done" : ""), ref: boxRef },
+      E("div", { className: "bta-sent" + (answered ? " bta-done" : ""), ref: boxRef,
+        role: "group", "aria-label": (item.q.join("") + " " + words.join(" ")).replace(/\bIT\b/g, "it") },
         E(BTAArc, { boxRef: boxRef, wordRefs: wordRefs, from: item.target, to: arcTo, redrawKey: swapped ? "b" : "a" }),
         words.map(function (w, wi) {
           var cls = "bta-w";
@@ -7289,6 +7461,7 @@ function BTAItem(props) {
               type: "button",
               className: cls,
               "aria-pressed": pick === wi, "aria-disabled": answered,
+              tabIndex: answered ? -1 : 0,
               "aria-label": wi === item.target ? w + ", marked word" : undefined,
               ref: function (el) { wordRefs.current[wi] = el; },
               onClick: function () {
@@ -7307,7 +7480,7 @@ function BTAItem(props) {
 
       answered ? E("div", { style: { marginTop: 14, fontSize: 15.5, lineHeight: 1.6 } },
         E("span", { style: { fontWeight: 800, marginRight: 6, color: isRight ? "var(--green)" : "var(--red)" } },
-          isRight ? "Right." : "Not quite."),
+          isRight ? "Right. " : "Not quite. "),
         E("span", { style: { color: "var(--inkSoft)" } }, feedback)) : null),
 
       // The swap only appears once the first reading is committed, so the student
@@ -7578,9 +7751,9 @@ function TrainingBiasSection(props) {
             key: i,
             style: { display: "flex", alignItems: "flex-start", gap: 12, width: "100%", textAlign: "left", background: "#fff", border: "1px solid " + (done ? "var(--labAccent)" : "var(--rule)"), borderRadius: 12, padding: "14px 16px", fontFamily: "var(--sans)", boxShadow: "var(--shadowSoft)" }
           },
-            /*#__PURE__*/React.createElement("button", { "aria-pressed": done, "aria-describedby": "bias-step-" + i, "aria-label": "Mark step " + (i + 1) + (done ? " incomplete" : " complete"), onClick: function() { setLabChecked(function(prev) { var next = Object.assign({}, prev); next[i] = !prev[i]; return next; }); }, style: { cursor: "pointer", padding: 0, width: 20, height: 20, flexShrink: 0, borderRadius: 6, marginTop: 1, border: "2px solid " + (done ? "var(--labAccent)" : "var(--inkFaint)"), background: done ? "var(--labAccent)" : "#fff", color: "#fff", fontSize: 13, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" } }, done ? "✓" : ""),
+            React.createElement(LabStepButton, { number: i + 1, done: done, titleId: "bias-step-" + i, onToggle: function() { setLabChecked(function(prev) { var next = Object.assign({}, prev); next[i] = !prev[i]; return next; }); } }),
             /*#__PURE__*/React.createElement("div", { style: { flex: 1, minWidth: 0 } },
-              /*#__PURE__*/React.createElement("span", { id: "bias-step-" + i, style: { display: "block", fontSize: BOX_CARD_TITLE, fontWeight: 800, color: "var(--ink)", marginBottom: 3 } }, (i + 1) + ". " + st.title),
+              /*#__PURE__*/React.createElement("span", { style: { display: "block", fontSize: BOX_CARD_TITLE, fontWeight: 800, color: "var(--ink)", marginBottom: 3 } }, (i + 1) + ". ", React.createElement("span", {id: "bias-step-" + i}, st.title)),
               /*#__PURE__*/React.createElement("span", { style: { display: "block", fontSize: BOX_TEXT, color: "var(--inkSoft)", lineHeight: 1.55, fontWeight: 400 } },
                 st.body),
               st.open ? React.createElement(LabOpenAction, st.open) : null,
@@ -7721,7 +7894,7 @@ function TrainingKitchenHelper(props) {
       "A simplified training simulation using prepared answers. No real AI model is being trained."),
     !ready ? E("div", null,
       E("div", { style: smallLabel }, "YOUR CHOICES · " + (state.round + 1) + " OF 3"),
-      E("h4", {
+      E("h3", {
         id: "training-kitchen-question", ref: questionRef, tabIndex: -1,
         style: { fontSize: 21, fontWeight: 700, lineHeight: 1.35, color: "var(--ink)", margin: "0 0 18px" }
       }, round.question),
@@ -7736,9 +7909,9 @@ function TrainingKitchenHelper(props) {
           border: "2px solid " + (picked ? "var(--tryAccent)" : "transparent")
         } },
           E("div", { style: Object.assign({}, smallLabel, { color: "var(--inkSoft)" }) }, "ANSWER " + letter),
-          E("p", { style: Object.assign({}, bodyStyle, { flex: 1, marginBottom: 20 }) }, option.text),
+          E("p", { id: "kitchen-option-" + letter, style: Object.assign({}, bodyStyle, { flex: 1, marginBottom: 20 }) }, option.text),
           E("button", {
-            type: "button", "aria-pressed": picked, onClick: function() { choose(index); },
+            type: "button", "aria-pressed": picked, "aria-describedby": "kitchen-option-" + letter, onClick: function() { choose(index); },
             style: Object.assign({}, buttonStyle, {
               background: picked ? "var(--tryAccent)" : "#fff", color: picked ? "#fff" : "var(--ink)",
               border: "1.5px solid " + (picked ? "var(--tryAccent)" : "var(--rule)")
@@ -7752,7 +7925,7 @@ function TrainingKitchenHelper(props) {
           selected === null ? "Choose the answer you prefer." : "Choice saved. You can change it before moving on.")))
     : E("div", null,
       E("div", { style: smallLabel }, "TRY YOUR KITCHEN HELPER · " + testedCount + " OF 2 QUESTIONS ASKED"),
-      E("h4", {
+      E("h3", {
         ref: questionRef, tabIndex: -1,
         style: { fontSize: 21, fontWeight: 700, lineHeight: 1.35, color: "var(--ink)", margin: "0 0 10px" }
       }, "Your helper is ready"),
@@ -7790,7 +7963,7 @@ function TrainingKitchenHelper(props) {
       testedCount > 0 ? E("div", {
         role: "status", style: { borderTop: "1px solid var(--tryRule)", paddingTop: 20, marginTop: 22 }
       },
-        E("h4", { style: { fontSize: 20, margin: "0 0 10px", color: "var(--ink)" } }, "Your feedback shaped the answers"),
+        E("h3", { style: { fontSize: 20, margin: "0 0 10px", color: "var(--ink)" } }, "Your feedback shaped the answers"),
         E("p", { style: bodyStyle },
           "You chose " + styleLabel + " in " + profile.count + " of 3 rounds. Your feedback made that kind of answer more likely."),
         E("p", { className: "activity-support-copy", style: { fontSize: 14, lineHeight: 1.5, color: "var(--inkSoft)", margin: "10px 0 0" } },
@@ -7907,7 +8080,7 @@ function TokenTrueFalseTryIt(props) {
         } }, isSparkle ? "\u2728" : "\u2602\ufe0f");
       })) , document.body) : null;
   function chunkChips(r) {
-    return E("div", { style: { display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 } },
+    return E("div", { "aria-hidden":true, style: { display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 } },
       r.chunks.map(function(c, ci) {
         return E("span", { key: ci, style: { display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 2 } },
           E("span", { style: { background: "#262b34", color: "#fff", borderRadius: 8, padding: "5px 10px", fontFamily: "var(--mono)", fontSize: 14, fontWeight: 700, whiteSpace: "pre" } }, c[0]),
@@ -7936,7 +8109,13 @@ function TokenTrueFalseTryIt(props) {
           answered: answered,
           correct: correct,
           headline: answered ? (correct ? "Right." : r.answer + " tokens.") : null,
-          feedback: answered ? E("div", null, chunkChips(r), E("span", null, r.explain)) : null
+          redundantHeadline: correct || /^(One|Two|Three|Four|Six|Eleven) tokens?/.test(r.explain),
+          feedback: answered ? E("div", null, chunkChips(r), E("span", null, r.explain),
+            E("span", {className:"board-screen-reader-text"}, " " + r.chunks.map(function(pair, index) {
+              var piece = pair[0].trim();
+              var name = piece === "❤" ? "heart" : piece === "\ufe0f" ? "emoji styling mark" : piece;
+              return "Token " + (index+1) + ", " + (pair[0].startsWith(" ") ? "space then " : "") + name + ", ID " + pair[1] + ".";
+            }).join(" "))) : null
         }, r.options.map(function(opt) {
           return E(FeedbackPill, {
             key: opt,
@@ -8116,7 +8295,7 @@ function EmbeddingsSection(props) {
   var _cl = useState(false), clubLocked = _cl[0], setClubLocked = _cl[1];
   var clubMatchRef = useRef(null);
   useEffect(function() {
-    if (clubLocked && clubMatchRef.current && window.matchMedia("screen and (max-width: 760px), screen and (pointer: coarse) and (max-height: 500px)").matches) {
+    if (clubLocked && clubMatchRef.current) {
       clubMatchRef.current.focus({preventScroll:true});
       clubMatchRef.current.scrollIntoView({block:"start"});
     }
@@ -8255,7 +8434,7 @@ function EmbeddingsSection(props) {
     style: { width: "100%", maxWidth: 880, aspectRatio: "1600 / 1176", margin: "8px auto 24px", borderRadius: 16, overflow: "hidden" }
   }, E("img", {
     src: "course-assets/embeddings/embeddings-student-id.jpg?v=20260921cast1",
-    alt: "An ID Identifies You. It Doesn’t Describe You. Four students at a cafeteria table wear lanyard badges numbered 1024, 2048, 3072, and 4096. The standing student slips french fries into his shirt pocket.",
+    alt: "Four students at a cafeteria table wear lanyard badges numbered 1024, 2048, 3072, and 4096. The standing student slips french fries into his shirt pocket.",
     style: { display: "block", width: "100%" }
   }))}),
   E(SectionKicker, null, "How Numbers Can Represent Meaning"),
@@ -8394,7 +8573,7 @@ function Game2048Demo() {
     // ---- engine ----
     var grid, disappearing = [], tileEls = {};
     var score = 0, best = 0, idSeq = 1;
-    var won = false, keepGoing = false, over = false, busy = false;
+    var won = false, keepGoing = false, over = false, busy = false, moveTimer;
 
     function emptyGrid() { var g = []; for (var r = 0; r < SIZE; r++) { g.push([]); for (var c = 0; c < SIZE; c++) g[r].push(null); } return g; }
     function emptyCells() { var list = []; for (var r = 0; r < SIZE; r++) for (var c = 0; c < SIZE; c++) if (!grid[r][c]) list.push({ r: r, c: c }); return list; }
@@ -8404,6 +8583,7 @@ function Game2048Demo() {
       grid[pick.r][pick.c] = { id: idSeq++, value: Math.random() < 0.9 ? 2 : 4, r: pick.r, c: pick.c, isNew: true, animated: false, justMerged: false, popped: true };
     }
     function newGame() {
+      clearTimeout(moveTimer); busy = false;
       grid = emptyGrid(); disappearing = []; tilesEl.innerHTML = ""; tileEls = {};
       score = 0; won = false; keepGoing = false; over = false; idSeq = 1;
       spawn(); spawn(); hideOverlay(); updateScore(0); render(); describeBoard("New game.");
@@ -8449,7 +8629,7 @@ function Game2048Demo() {
       }
       if (!moved) { describeBoard("No tiles moved."); return; }
       busy = true; render(); updateScore(gained);
-      setTimeout(function () {
+      moveTimer = setTimeout(function () {
         disappearing.forEach(function (t) { var e = tileEls[t.id]; if (e) { tilesEl.removeChild(e); delete tileEls[t.id]; } });
         disappearing = []; spawn(); render(); busy = false; checkState();
         describeBoard(over ? "Game over." : won && !keepGoing ? "You win." : "Moved " + ["up", "right", "down", "left"][dir] + ".");
@@ -8505,9 +8685,10 @@ function Game2048Demo() {
       if (gained > 0) { gainEl.textContent = "+" + gained; gainEl.style.animation = "none"; void gainEl.offsetWidth; gainEl.style.animation = "g2048FloatUp 0.6s ease-out"; }
       else { gainEl.textContent = ""; }
     }
+    function restartFromOverlay() { newGame(); boardEl.focus(); }
     function mkBtn(label, fn) { var b = el("button", "g2048-btn", label); b.type = "button"; b.addEventListener("click", fn); return b; }
-    function showWin() { overlayEl.className = "g2048-overlay win show"; overlayMsg.textContent = "You win! 🎉"; overlayBtns.innerHTML = ""; overlayBtns.appendChild(mkBtn("Keep going", function () { keepGoing = true; hideOverlay(); boardEl.focus(); })); overlayBtns.appendChild(mkBtn("New game", newGame)); }
-    function showOver() { overlayEl.className = "g2048-overlay show"; overlayMsg.textContent = "Game over"; overlayBtns.innerHTML = ""; overlayBtns.appendChild(mkBtn("Try again", newGame)); }
+    function showWin() { overlayEl.className = "g2048-overlay win show"; overlayMsg.textContent = "You win! 🎉"; overlayBtns.innerHTML = ""; overlayBtns.appendChild(mkBtn("Keep going", function () { keepGoing = true; hideOverlay(); boardEl.focus(); })); overlayBtns.appendChild(mkBtn("New game", restartFromOverlay)); }
+    function showOver() { overlayEl.className = "g2048-overlay show"; overlayMsg.textContent = "Game over"; overlayBtns.innerHTML = ""; overlayBtns.appendChild(mkBtn("Try again", restartFromOverlay)); }
     function hideOverlay() { overlayEl.className = "g2048-overlay"; }
 
     var KEYMAP = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3, w: 0, d: 1, s: 2, a: 3, W: 0, D: 1, S: 2, A: 3 };
@@ -8528,7 +8709,7 @@ function Game2048Demo() {
     newBtn.addEventListener("click", newGame);
 
     newGame();
-    return function () { boardEl.removeEventListener("keydown", onKey); };
+    return function () { clearTimeout(moveTimer); boardEl.removeEventListener("keydown", onKey); };
   }, []);
 
   return E("div", { style: { marginBottom: 20 } },
@@ -8619,7 +8800,7 @@ function GuidedDemoControls(props) {
       E("svg", {viewBox:"0 0 24 24","aria-hidden":"true",fill:"none"},
         E("circle", {cx:12,cy:12,r:10,stroke:"currentColor",strokeWidth:2}),
         E("path", {d:"M7 12l3 3 7-7",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round"})), "Complete")
-      : E(ActivityButton, {buttonRef:actionRef,onClick:props.onAdvance,disabled:props.disabled,style:{minHeight:44}}, props.actionLabel || "See It"),
+      : E(ActivityButton, {buttonRef:actionRef,onClick:props.onAdvance,disabled:props.disabled,keepFocus:true,style:{minHeight:44}}, props.actionLabel || "See It"),
     done ? E(ActivityButton, {buttonRef:replayRef,onClick:props.onReplay,style:{minHeight:44,background:"var(--primaryFaint)",color:"var(--primaryDeep)"}}, "Replay") : null,
     props.onPlay ? E(ActivityButton, {onClick:props.onPlay}, "Play sequence") : null),
     E("div", {className:"guided-demo-controls guided-demo-control-measure","aria-hidden":"true",inert:""},
@@ -8789,7 +8970,7 @@ function VectorMapDemo(props) {
 function VectorContextIllustration() {
   return React.createElement(FifthPhoneReadingBoard, {kind:"contextPosition",image:React.createElement("img", {
     src: "course-assets/vector-space/vector-space-meaning-map.jpg?v=20260914attribution1",
-    alt: "How Context Changes IT’s Position. IT’s starting numbers [.12, −.34, …] change to [.41, .06, …] as the layers update them. A path shows its starting position and its updated position near CAT on a meaning map with object, weather, and animal neighborhoods. IT remains a separate token; its new position reflects its connection to CAT in this sentence.",
+    alt: "The starting numbers for “it” [.12, −.34, …] change to [.41, .06, …] as the layers update them. A path shows its starting position and its updated position near “cat” on a meaning map with object, weather, and animal neighborhoods. “It” remains a separate token.",
     style: { display: "block", width: "100%", maxWidth: 880, margin: "8px auto 24px", borderRadius: 16 }
   })});
 }
@@ -8830,17 +9011,18 @@ function VectorSpaceSection(props) {
       "AI uses this idea on a much larger scale. Its embeddings have thousands of dimensions, with values learned during training. We can’t picture a map with thousands of dimensions, but the core idea is the same. After the layers update a token’s vector, it doesn’t need to match another vector exactly. Its position in vector space helps represent its meaning."),
     E(SectionKicker, null, "When the Numbers Change"),
     E(BodyP, null,
-      "In Layers, we followed IT’s changing numbers. Let’s see what those changes look like in vector space."),
+      E(BoardSentence, {text:"In Layers, we followed the changing numbers for “it”. Let’s see what those changes look like in vector space."},
+        "In Layers, we followed IT’s changing numbers. Let’s see what those changes look like in vector space.")),
     E("div", { style: { background: "#fff", border: "1px solid #d8cff2", borderLeft: "4px solid #4f2fc4", borderRadius: 12, padding: "16px 20px", margin: "8px 0 24px" } },
       E("div", { style: { color: "#4f2fc4", fontSize: 13, fontWeight: 800, marginBottom: 10 } }, "THE SENTENCE"),
       E(BodyP, { marginBottom: 0, style: { marginTop: 0, lineHeight: 2.3 } },
-        "“The tired ",
+        E(BoardSentence, {text:PHONE_FOUR_SENTENCE}, "“The tired ",
         E("strong", { style: { display: "inline-flex", alignItems: "center", justifyContent: "center", width: "2.5em", height: "2.5em", borderRadius: "50%", background: "#0e8f86", color: "#fff", fontSize: "0.9em", lineHeight: 1, verticalAlign: "middle" } }, "CAT"),
         " sat on the mat during the May rainstorm. ",
         E("strong", { style: { display: "inline-flex", alignItems: "center", justifyContent: "center", width: "2.2em", height: "1.55em", borderRadius: "0.4em", background: "#1652f0", color: "#fff", lineHeight: 1, verticalAlign: "middle" } }, "IT"),
-        " soon fell asleep.”")),
+        " soon fell asleep.”"))),
     E(BodyP, null,
-      "On its own, ",
+      E(BoardSentence, {text:"On its own, “it” could refer to many things. The layers update the numbers for “it” to carry information about its connection to “cat”. Changing those numbers also changes its position in vector space."}, "On its own, ",
       E("strong", { style: { display: "inline-flex", alignItems: "center", justifyContent: "center", width: "2.2em", height: "1.55em", borderRadius: "0.4em", background: "#1652f0", color: "#fff", fontSize: "0.82em", lineHeight: 1, verticalAlign: "middle" } }, "IT"),
       " could refer to many things. The layers update ",
       E("span", { style: { whiteSpace: "nowrap" } },
@@ -8850,7 +9032,7 @@ function VectorSpaceSection(props) {
       E("strong", { style: { display: "inline-flex", alignItems: "center", justifyContent: "center", width: "2.4em", height: "2.4em", borderRadius: "50%", background: "#0e8f86", color: "#fff", fontSize: "0.68em", lineHeight: 1, verticalAlign: "middle" } }, "CAT"),
       ". Changing those numbers also changes its position in ",
       E("strong", null, "vector space"),
-      "."),
+      ".")),
     E(VectorContextIllustration, null),
     closeBoard("vectorspace")),
     E(Build2048Lab, null),
@@ -9051,12 +9233,12 @@ function PredictionLoopTryIt(props) {
         E("p",{className:"club-builder-prompt"},"Your club has a name."),
         E("p",null,"Build another name to see how the same starting question can lead to a different answer."),
         E("div",{className:"club-builder-actions"},
-          E(ActivityButton,{buttonRef:restartRef,onClick:buildAnother},"Build another name"))):null,
+          E(ActivityButton,{buttonRef:restartRef,onClick:buildAnother,"aria-describedby":"club-name-answer"},"Build another name"))):null,
       previousName?E(React.Fragment,null,
         E("span",{className:"answer-build-speaker"},"Previous name"),
         E("p",{className:"club-builder-previous"},previousName)):null,
       E("span",{className:"answer-build-speaker"},"Answer"),
-      E("div",{className:"club-builder-answer","aria-live":"polite","aria-atomic":"true"},
+      E("div",{id:"club-name-answer",className:"club-builder-answer","aria-live":done?"off":"polite","aria-atomic":"true"},
         Array.from({length:5},function(_,i){return E(React.Fragment,{key:i},i?" ":null,
           i<tokens.length?E("span",{className:i===tokens.length-1?"club-builder-new":undefined},tokens[i]):
             E("span",{className:"club-builder-slot"+(i===tokens.length?" is-next":""),"aria-hidden":"true"}));}))),
@@ -9173,7 +9355,7 @@ function TemperatureScene(props) {
   var columnOrder = [1,0,2]; // Low, starting, high; reveal the baseline first.
   return E("div", {className:"temperature-scene", "data-step":step},
     E("p", {className:"temperature-reply"}, E("span", {className:"temperature-reply-label"}, "Answer so far"),
-      "You could name him ", E("span", {className:"temperature-open-token", "aria-label":"next token not selected"}, "___")),
+      "You could name him ", E(NextTokenBlank,{className:"temperature-open-token"}, "___")),
     E("table", {className:"temperature-table", role:"table", "aria-label":"Next-token probabilities at different temperatures"},
       E("thead", null, E("tr", null, E("th", {scope:"col"}, "Token"), columnOrder.map(function(i) {
         return E("th", {key:labels[i],scope:"col",className:"temperature-column-"+i}, labels[i]);
@@ -9200,12 +9382,18 @@ function TemperatureDemo() {
 }
 
 // Keep the authored desktop/video boards; reflow their teaching content on phones.
+function NextTokenBlank(props) {
+  return React.createElement(React.Fragment,null,
+    React.createElement("span",{className:props.className,"aria-hidden":true},props.children),
+    React.createElement("span",{className:"board-screen-reader-text"},"blank. The next token has not been selected."));
+}
 function VaryBoardOdds(props) {
   var E=React.createElement;
-  return E("ul",{className:"vary-board-odds"},TEMPERATURE_DATA.map(function(row){
+  return E("ul",{className:"vary-board-odds",role:"list"},TEMPERATURE_DATA.map(function(row){
     var value=row.odds[props.column];
     return E("li",{key:row.name},
-      E("span",null,row.name),E("strong",null,value+"%"),
+      E("span",{className:"board-screen-reader-text"},row.name+", "+value+"%."),
+      E("span",{"aria-hidden":true},row.name),E("strong",{"aria-hidden":true},value+"%"),
       E("span",{className:"vary-board-bar","aria-hidden":"true"},
         E("span",{style:{width:(value/props.max*100)+"%"}})));
   }));
@@ -9251,7 +9439,7 @@ function VaryLessonBoard(props) {
     E("img",{className:"vary-board-desktop",src:props.src,alt:props.alt,"aria-hidden":true}),
     E("div",{className:"vary-board-mobile"},
       E("h3",null,title),
-      kind!=="overview"?E("p",{className:"vary-board-prompt"},"You could name him ",E("span",{className:"vary-board-blank","aria-label":"next token not selected"},"?")):null,
+      kind!=="overview"?E("p",{className:"vary-board-prompt"},"You could name him ",E(NextTokenBlank,{className:"vary-board-blank"},"?")):null,
       content));
 }
 
@@ -9487,7 +9675,7 @@ function DocumentChatSection(props) {
       E("strong", null, "Document Trap is thinking ‘uploaded’ means ‘fully read.’")),
     React.createElement(SeventhPhoneReadingBoard, {kind:"documentIncomplete",image:E("img", {
       src: "course-assets/document-trap/document-trap-uploaded.jpg?v=20260921batch4",
-      alt: "An Incomplete Answer. A retrieval machine selects a few pages from a long basketball rulebook while the six-foul tournament exception is left out. Uploading a file doesn’t mean AI has read it all.",
+      alt: "A retrieval machine selects a few pages from a long basketball rulebook while the six-foul tournament exception is left out.",
       style: { display: "block", width: "100%", maxWidth: 880, margin: "8px auto 24px", borderRadius: 12 }
     })}),
     E(SectionKicker, null, "How AI Searches a Long Document"),
@@ -10186,7 +10374,7 @@ function DinoGameDemo() {
     var speed = 4.4, score = 0, hi = 0, nextGap = 0, last = 0, raf = 0;
     function reset() { obstacles = []; dino.y = groundY; dino.vy = 0; speed = 4.4; score = 0; nextGap = 0; }
     function jump() {
-      if (state === "waiting") state = "run";
+      if (state === "waiting") { state = "run"; statusRef.current.textContent = "Jumping."; }
       if (state === "run") { if (dino.y >= groundY - 0.5) dino.vy = -11.4; }
       else { if (state === "over") reset(); state = "run"; statusRef.current.textContent = "Running."; }
     }
@@ -10562,7 +10750,7 @@ function OpenerProtectSection(props) {
       "AI is the same. It has its rip currents, and recognizing them is the real skill. This section teaches you to read the water.",
       /*#__PURE__*/React.createElement(RemainingPhoneReadingBoard, {image:React.createElement("img", {
         src: "course-assets/avoid-traps-opener/avoid-traps-opener-read-the-water.jpg?v=20260921batch3",
-        alt: "A short-haired female student in green hockey jersey 4 points toward a deceptively calm channel between breaking waves while a South Asian female student in jersey 96 recognizes the rip current and signals her to stop. A weathered sign reads Read the Water.",
+        alt: "A short-haired female student in green hockey jersey 4 points toward a deceptively calm channel between breaking waves while a South Asian female student in jersey 96 recognizes the rip current and signals her to stop. A weathered sign carries the heading.",
         style: { display: "block", width: "100%", maxWidth: 880, margin: "20px auto", borderRadius: 12 }
       })})
     ],
@@ -10795,7 +10983,7 @@ function PromptingSection(props) {
     style: { background: "#fbfaf7", border: "1px solid #d8d2c4", borderRadius: 10, padding: "22px 24px", color: "var(--ink)", boxShadow: "0 6px 18px rgba(54, 45, 30, 0.08)" }
   },
     React.createElement("div", { style: { marginBottom: 8, color: "var(--labAccent)", fontSize: 11, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase" } }, "Essay"),
-    React.createElement("h4", { style: { margin: "0 0 16px", fontFamily: "Georgia, serif", fontSize: 22, lineHeight: 1.25, color: "var(--ink)" } }, essayParts[0]),
+    React.createElement("h3", { style: { margin: "0 0 16px", fontFamily: "Georgia, serif", fontSize: 22, lineHeight: 1.25, color: "var(--ink)" } }, essayParts[0]),
     essayParts.slice(1).map(function(paragraph, index) {
       return React.createElement("p", { key: index, className: "activity-support-copy", style: { margin: index === essayParts.length - 2 ? 0 : "0 0 13px", fontFamily: "Georgia, serif", fontSize: 15, lineHeight: 1.65, color: "var(--inkSoft)" } }, paragraph);
     }));
@@ -10860,7 +11048,7 @@ function PromptingSection(props) {
   var labCheckedCount = LAB_STEPS.reduce(function(n, _s, i) { return n + (labChecked[i] ? 1 : 0); }, 0);
   return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(LessonHeader, { sectionId: "prompting" }),
     React.createElement(LessonReading, { sectionId: "prompting" }, /*#__PURE__*/React.createElement(BodyP, null, "In Questions Matter you learned what makes a question good, and that the skill is older than computers. When Socrates asked his famous questions, he aimed every one of them at a person."), /*#__PURE__*/React.createElement(BodyP, null, "A person meets your question halfway. Your teacher already knows what class you\u2019re in. Your friend knows what happened last weekend. With AI, don’t assume it knows those details or will ask for them."), /*#__PURE__*/React.createElement(BodyP, null, "So asking AI good questions requires another skill: giving it the information and instructions it needs. That’s prompting. A clear prompt helps AI understand the job and give you a better answer."),
-  /*#__PURE__*/React.createElement(SectionKicker, null, "Four Moves for Better Prompts"),
+  /*#__PURE__*/React.createElement(SectionKicker, { repeatedBoardTitle: true }, "Four Moves for Better Prompts"),
   /*#__PURE__*/React.createElement(BodyP, null, "Packaging your question for AI comes down to four moves. There are entire classes on writing prompts, and here\u2019s the secret: you don\u2019t need one. You\u2019re not training to be a prompt engineer. You\u2019re learning to ", /*#__PURE__*/React.createElement("strong", null, "Be Smarter Than the Tool"), "."),
   /*#__PURE__*/React.createElement(PhoneReadingBoard, { kind: "moves12", image: React.createElement("img", {
     src: "course-assets/prompting-matters/prompting-matters-four-moves.jpg?v=20260916spacing1",
@@ -10913,9 +11101,9 @@ function FocusedGuidedLearningLab() {
   var [focusedChecked, setFocusedChecked] = useLocalStorage("llm-lab01-steps-v3", {});
   var [guidedChecked, setGuidedChecked] = useLocalStorage("llm-lab-learning-coach-steps-v2", {});
   var FOCUSED_STEPS = [
-    { title: "Skim the packet", body: "Select Open Packet to read the Start Smarter packet in a new tab. It contains the seven learning lessons from the first part of the course. Skim it so you know what you’re handing over, then return to this tab.", open: { href: "packets/start-smarter.pdf?v=20261106type1", label: "Open Packet" } },
+    { title: "Skim the packet", body: "Select Open Packet to read the Start Smarter packet in a new tab. It contains the seven learning lessons from the first part of the course. Skim it so you know what you’re handing over, then return to this tab.", open: { href: "packets/start-smarter.pdf?v=tagged1", label: "Open Packet", ariaLabel: "Open Packet: Start Smarter (PDF, opens in a new tab)" } },
     { title: "Download the packet", body: "Select Download Packet to save start-smarter.pdf. You’ll upload this file to Gemini Notebook.",
-      content: E(ActivityButton, { size: "lab", href: "packets/start-smarter.pdf?v=20261106type1", download: "start-smarter.pdf" }, "Download Packet") },
+      content: E(ActivityButton, { size: "lab", href: "packets/start-smarter.pdf?v=tagged1", download: "start-smarter.pdf", "aria-label": "Download Packet: Start Smarter (PDF)" }, "Download Packet") },
     { title: "Open Gemini Notebook", body: "Select Open Gemini Notebook and sign in with your Google account.", open: { href: "https://notebook.google.com", label: "Open Gemini Notebook" } },
     { title: "Create the course notebook", body: [
       "Click ",
@@ -11318,7 +11506,7 @@ function CreativeThinkingSection(props) {
       "Think about the last time someone told you, “Good idea!” It feels good to hear those words."),
     /*#__PURE__*/React.createElement(BodyP, null,
       "Why did they say it to you? You probably saw something they missed, connected things in a new way, or found a better way to move forward. That is creative thinking. It’s the ability to see a problem differently, question the obvious approach, and find an angle other people missed."),
-    /*#__PURE__*/React.createElement(SectionKicker, null, "WHO THINKS CREATIVELY?"),
+    /*#__PURE__*/React.createElement(SectionKicker, { repeatedBoardTitle: true }, "WHO THINKS CREATIVELY?"),
     /*#__PURE__*/React.createElement(BodyP, null,
       "It’s not just “creative-type” people like artists, writers, and musicians. It’s anyone who solves problems or imagines a better way. Think Steve Jobs. He helped build Apple by seeing that computers could be simpler, more personal, and easier to use. He wasn’t an artist, writer or musician. He saw a possibility other people had missed."),
     /*#__PURE__*/React.createElement(RemainingPhoneReadingBoard, {image:React.createElement("img", {
@@ -12353,9 +12541,9 @@ function FlatteryTrapSection(props) {
             key: i,
             style: { display: "flex", alignItems: "flex-start", gap: 12, width: "100%", textAlign: "left", background: "#fff", border: "1px solid " + (done ? "var(--labAccent)" : "var(--rule)"), borderRadius: 12, padding: "14px 16px", fontFamily: "var(--sans)", boxShadow: "var(--shadowSoft)" }
           },
-            /*#__PURE__*/React.createElement("button", { "aria-pressed": done, "aria-describedby": "flattery-step-" + i, "aria-label": "Mark step " + (i + 1) + (done ? " incomplete" : " complete"), onClick: function() { setLabChecked(function(prev) { var next = Object.assign({}, prev); next[i] = !prev[i]; return next; }); }, style: { cursor: "pointer", padding: 0, width: 20, height: 20, flexShrink: 0, borderRadius: 6, marginTop: 1, border: "2px solid " + (done ? "var(--labAccent)" : "var(--inkFaint)"), background: done ? "var(--labAccent)" : "#fff", color: "#fff", fontSize: 13, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" } }, done ? "✓" : ""),
+            React.createElement(LabStepButton, { number: i + 1, done: done, titleId: "flattery-step-" + i, onToggle: function() { setLabChecked(function(prev) { var next = Object.assign({}, prev); next[i] = !prev[i]; return next; }); } }),
             /*#__PURE__*/React.createElement("div", { style: { flex: 1, minWidth: 0 } },
-              /*#__PURE__*/React.createElement("span", { id: "flattery-step-" + i, style: { display: "block", fontSize: BOX_CARD_TITLE, fontWeight: 800, color: "var(--ink)", marginBottom: 3 } }, (i + 1) + ". " + st.title),
+              /*#__PURE__*/React.createElement("span", { style: { display: "block", fontSize: BOX_CARD_TITLE, fontWeight: 800, color: "var(--ink)", marginBottom: 3 } }, (i + 1) + ". ", React.createElement("span", {id: "flattery-step-" + i}, st.title)),
               /*#__PURE__*/React.createElement("span", { style: { display: "block", fontSize: BOX_TEXT, color: "var(--inkSoft)", lineHeight: 1.55, fontWeight: 400 } },
                 st.body),
 
@@ -13522,8 +13710,10 @@ function FinalOptionPill(props) {
     }, props.badge),
     /*#__PURE__*/React.createElement("span", { key: "l", style: { flex: 1 } }, props.label),
     tail ? /*#__PURE__*/React.createElement("span", {
-      key: "t", style: { color: border, fontWeight: 800, fontSize: 16, flexShrink: 0 }
-    }, tail) : null
+      key: "t", "aria-hidden": true, style: { color: border, fontWeight: 800, fontSize: 16, flexShrink: 0 }
+    }, tail) : null,
+    props.mark ? React.createElement("span", { key: "result", className: "board-screen-reader-text" },
+      props.mark === "wrong" ? "Your answer. Incorrect." : (props.selected ? "Your answer. Correct." : "Correct answer.")) : null
   ];
   var style = {
     display: "flex", alignItems: "center", gap: 12, padding: "13px 16px",
@@ -13551,6 +13741,16 @@ function TheFinalQuiz(props) {
   var _confirmIncomplete = useState(false), confirmIncomplete = _confirmIncomplete[0], setConfirmIncomplete = _confirmIncomplete[1];
   var _rec = useLocalStorage("final-exam", { bestScore: null, attempts: 0, certName: null, certFirstName: null, certLastName: null, completionDate: null });
   var record = _rec[0] || {}, setRecord = _rec[1];
+  var previousPhase = useRef(phase);
+  useEffect(function() {
+    if (phase !== previousPhase.current) {
+      previousPhase.current = phase;
+      var heading = document.getElementById("final-phase-heading");
+      if (heading) heading.focus();
+    } else if (confirmIncomplete) {
+      document.querySelector(".final-quiz [role=alert] button").focus();
+    }
+  }, [phase, confirmIncomplete]);
 
   // A passing score completes the lesson immediately, without a certificate name
   // or an extra navigation click. A later failed retry preserves the best score.
@@ -13713,9 +13913,9 @@ function TheFinalQuiz(props) {
     var savedAnswerCount = savedAttempt ? Object.keys(savedAttempt.answers).length : 0;
     return band([
       kicker("THE FINAL", null),
-      E("div", {
+      E("h2", {
         key: "h",
-        style: { fontFamily: "var(--serif)", fontSize: "clamp(26px, 4.5vw, 34px)", lineHeight: 1.18, letterSpacing: "-0.02em", color: "var(--ink)", marginBottom: 8 }
+        style: { marginTop: 0, fontWeight: 400, fontFamily: "var(--serif)", fontSize: "clamp(26px, 4.5vw, 34px)", lineHeight: 1.18, letterSpacing: "-0.02em", color: "var(--ink)", marginBottom: 8 }
       }, "Twenty-five questions. No clock."),
       E("p", {
         key: "i",
@@ -13769,7 +13969,7 @@ function TheFinalQuiz(props) {
         style: { marginBottom: 18 }
       },
         kicker("THE FINAL", null),
-        E("div", { style: { fontFamily: "var(--sans)", fontSize: 15, fontWeight: 700, color: "var(--ink)" } },
+        E("h2", { id: "final-phase-heading", tabIndex: -1, style: { margin: 0, fontFamily: "var(--sans)", fontSize: 15, fontWeight: 700, color: "var(--ink)" } },
           "Answered " + answeredCount + " of " + questions.length)),
       E("p", {
         key: "nt",
@@ -13783,7 +13983,7 @@ function TheFinalQuiz(props) {
           return E("div", { key: q.id, id: "final-question-" + q.id, style: { paddingTop: qi === 0 ? 0 : 18, marginTop: qi === 0 ? 0 : 18, borderTop: qi === 0 ? "none" : "1px solid var(--rule)" } },
             E("div", { className: "final-question-heading", style: { display: "flex", gap: 16, alignItems: "flex-start" } },
               E("div", { style: { fontFamily: "var(--serif)", fontWeight: 400, fontSize: 30, lineHeight: 1, color: "var(--tryAccent)", flexShrink: 0 } }, String(qi + 1).padStart(2, "0")),
-              E("div", { id: "final-question-label-" + q.id, style: { flex: 1, fontFamily: "var(--sans)", fontSize: 16, color: "#0e0a1f", lineHeight: 1.45 } }, q.q)),
+              E("h3", { id: "final-question-label-" + q.id, style: { flex: 1, fontWeight: 400, margin: 0, fontFamily: "var(--sans)", fontSize: 16, color: "#0e0a1f", lineHeight: 1.45 } }, q.q)),
             // True/false rows lay their two options side by side, matching the
             // horizontal radios of the standard TRY IT Q&A.
             E("div", { className: "final-question-options", role: "radiogroup", "aria-labelledby": "final-question-label-" + q.id, style: q.options.length === 2
@@ -13891,9 +14091,9 @@ function TheFinalQuiz(props) {
   };
   return band([
     kicker(passed ? "THE FINAL · PASSED" : "THE FINAL · RESULT", passed ? "var(--green)" : null),
-    E("div", { key: "sc", style: { display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: 14, marginBottom: 10 } },
-      E("div", { style: { fontFamily: "var(--serif)", fontSize: "clamp(40px, 8vw, 56px)", lineHeight: 1, letterSpacing: "-0.02em", color: passed ? "var(--green)" : "var(--ink)" } }, res.pct + "%"),
-      E("div", { style: { fontFamily: "var(--sans)", fontSize: 17, fontWeight: 700, color: "var(--inkSoft)" } }, res.correct + " of " + res.total + " correct")),
+    E("h2", { key: "sc", id: "final-phase-heading", tabIndex: -1, style: { marginTop: 0, fontWeight: 400, display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: 14, marginBottom: 10 } },
+      E("span", { style: { fontFamily: "var(--serif)", fontSize: "clamp(40px, 8vw, 56px)", lineHeight: 1, letterSpacing: "-0.02em", color: passed ? "var(--green)" : "var(--ink)" } }, res.pct + "%"),
+      E("span", { style: { fontFamily: "var(--sans)", fontSize: 17, fontWeight: 700, color: "var(--inkSoft)" } }, res.correct + " of " + res.total + " correct")),
     E("div", {
       key: "hl",
       style: { fontFamily: "var(--serif)", fontSize: "clamp(24px, 4.5vw, 32px)", lineHeight: 1.18, letterSpacing: "-0.02em", color: "var(--ink)", marginBottom: 8 }
@@ -13929,8 +14129,8 @@ function TheFinalQuiz(props) {
     },
       reviewFilterButton("missed", "Missed questions (" + missedCount + ")", missedCount === 0),
       reviewFilterButton("all", "All questions (" + questions.length + ")", false)),
-    E("div", {
-      key: "rk", id: "final-missed-review", tabIndex: -1,
+    E("h2", {
+      key: "rk", id: "final-missed-review", tabIndex: -1, "aria-live": "polite", "aria-atomic": true,
       style: { fontFamily: "var(--sans)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.14em", color: "var(--primary)", margin: "0 0 12px" }
     }, reviewFilter === "missed" && missedCount ? "MISSED QUESTIONS, EXPLAINED" : "EVERY QUESTION, EXPLAINED"),
     E("div", { key: "rv", style: { display: "flex", flexDirection: "column", gap: 12 } },
@@ -13948,7 +14148,7 @@ function TheFinalQuiz(props) {
           E("div", { style: { display: "flex", gap: 16, alignItems: "flex-start", marginBottom: 12 } },
             E("div", { style: { fontFamily: "var(--serif)", fontSize: 28, lineHeight: 1, color: got ? "var(--green)" : "var(--red)", flexShrink: 0 } }, String(qi + 1).padStart(2, "0")),
             E("div", { style: { flex: 1 } },
-              E("div", { style: { fontFamily: "var(--sans)", fontSize: 16, color: "var(--ink)", lineHeight: 1.45, marginBottom: 6 } }, q.q),
+              E("h3", { style: { fontFamily: "var(--sans)", fontSize: 16, fontWeight: 400, color: "var(--ink)", lineHeight: 1.45, margin: "0 0 6px" } }, q.q),
               E("div", {
                 style: { display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "var(--sans)", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: got ? "var(--green)" : "var(--red)" }
               },
@@ -13957,7 +14157,7 @@ function TheFinalQuiz(props) {
           E("div", { style: { display: "flex", flexDirection: "column", gap: 8 } },
             q.options.map(function(opt, oi) {
               var mark = oi === q.correct ? "correct" : (picked === oi ? "wrong" : null);
-              return E(FinalOptionPill, { key: oi, badge: FINAL_BADGES[oi], label: opt, mark: mark });
+              return E(FinalOptionPill, { key: oi, badge: FINAL_BADGES[oi], label: opt, mark: mark, selected: picked === oi });
             })),
           E("div", { style: { marginTop: 14, borderTop: "1px solid var(--rule)", paddingTop: 12 } },
             E("div", { className: "final-review-explanation", style: { fontFamily: "var(--sans)", fontSize: 15, color: "var(--ink)", lineHeight: 1.55, marginBottom: 8 } }, q.explain),
@@ -14050,9 +14250,10 @@ function FiveBigIdeasKeepsake() {
         }, downloadState.busy === "image" ? "Saving image…" : "Save image"),
         E("span", { "aria-hidden": "true", style: { color: "var(--inkMuted)" } }, "·"),
         E("a", {
-          href: "packets/five-big-ideas.pdf?v=20260921batch7",
+          href: "packets/five-big-ideas.pdf?v=tagged1",
           download: "Five Big Ideas to Take With You.pdf",
-          onClick: function(event) { downloadFile(event, "packets/five-big-ideas.pdf?v=20260921batch7", "Five Big Ideas to Take With You.pdf", "pdf"); },
+          "aria-label": "Download PDF: Five Big Ideas to Take With You",
+          onClick: function(event) { downloadFile(event, "packets/five-big-ideas.pdf?v=tagged1", "Five Big Ideas to Take With You.pdf", "pdf"); },
           "aria-busy": downloadState.busy === "pdf" ? "true" : undefined,
           style: downloadStyle
         }, downloadState.busy === "pdf" ? "Downloading PDF…" : "Download PDF")),
@@ -14083,7 +14284,6 @@ function CourseToolkit(props) {
     "description": "A practical checklist for deciding whether an AI answer is ready to use.",
     "lesson": "evaluating",
     "base": "packets/evaluation-matters-guide",
-    "version": "20261027guides",
     "format": "One-page guide"
   },
   {
@@ -14098,7 +14298,6 @@ function CourseToolkit(props) {
     "description": "Four prompting moves, a worked example, and an outline you can reuse.",
     "lesson": "prompting",
     "base": "packets/prompting-matters-guide",
-    "version": "20261027guides",
     "format": "One-page guide"
   },
   {
@@ -14106,7 +14305,6 @@ function CourseToolkit(props) {
     "description": "What to share, what to keep out, and what to do if you already shared it.",
     "lesson": "integrity",
     "base": "packets/honesty-and-privacy-sharing-guide",
-    "version": "20261027guides",
     "format": "One-page guide"
   },
   {
@@ -14134,13 +14332,14 @@ function CourseToolkit(props) {
   }
   return E("ul", { className: "course-toolkit-list" }, items.map(function(item) {
     var keepsake = item.format === "Illustrated keepsake";
+    var lessonName = SECTION_META[item.lesson].title || SECTION_META[item.lesson].label;
     return E("li", { key: item.base, className: "course-toolkit-row" },
       resourceIcon(keepsake),
       E("div", { className: "course-toolkit-copy" },
-        E("div", { className: "course-toolkit-title" }, E("h3", null, E("button", { type: "button", className: "course-toolkit-lesson", onClick: function() { props.onNavigate(item.lesson); }, "aria-label": "Revisit lesson for " + item.title }, item.title)), keepsake ? E("span", { className: "course-toolkit-badge" }, "Keepsake") : null),
+        E("div", { className: "course-toolkit-title" }, E("h3", null, E("button", { type: "button", className: "course-toolkit-lesson", onClick: function() { props.onNavigate(item.lesson); }, "aria-label": item.title === lessonName ? "Revisit " + lessonName : item.title + " — revisit " + lessonName }, item.title)), keepsake ? E("span", { className: "course-toolkit-badge" }, "Keepsake") : null),
         E("p", null, item.description)),
       E("div", { className: "course-toolkit-actions" },
-        E("a", { href: item.base + ".pdf" + (item.version ? "?v=" + item.version : keepsake ? "?v=20260921batch7" : ""), target: "_blank", rel: "noopener noreferrer", "aria-label": "Open PDF: " + item.title + " (opens in a new tab)" }, "Open PDF")));
+        E("a", { href: item.base + ".pdf?v=tagged1", target: "_blank", rel: "noopener noreferrer", "aria-label": "Open PDF: " + item.title + " (opens in a new tab)" }, "Open PDF")));
   }));
 }
 
@@ -14509,7 +14708,7 @@ function ReviewsSection(props) {
                   }, E("svg", { width: 42, height: 42, viewBox: "0 0 24 24", "aria-hidden": true, focusable: "false", fill: "currentColor", stroke: "currentColor", strokeWidth: 0, strokeLinejoin: "round" },
                     E("path", { d: "M12 3l2.78 5.63L21 9.54l-4.5 4.38 1.06 6.19L12 17.19l-5.56 2.92 1.06-6.19L3 9.54l6.22-.91L12 3z" })));
                 })),
-              E("div", { role: "status", "aria-live": "polite", style: { color: "var(--inkMuted)", fontFamily: "var(--sans)", fontSize: 16, fontWeight: 700 } }, hasRating ? Number(draft.usefulnessRating) + " out of 5" : "Pick a rating"))),
+              E("div", { "aria-hidden": hasRating || undefined, style: { color: "var(--inkMuted)", fontFamily: "var(--sans)", fontSize: 16, fontWeight: 700 } }, hasRating ? Number(draft.usefulnessRating) + " out of 5" : "Pick a rating"))),
             textField("testimonial", "What would you tell another student about this course?", "One or two sentences is plenty."),
             hasTestimonial ? E("label", { htmlFor: "review-public-name", style: { display: "block", marginBottom: 26 } },
               questionLabel("Your first name or nickname"),
@@ -15019,6 +15218,12 @@ function DoublingGameTryIt() {
     ]
   },
     E("div", { className: "doubling-game", "data-step": step, "data-playing": playing ? "true" : "false" },
+      // The animation ticks faster than speech. Announce stops, not queued frames.
+      E("span", { className:"board-screen-reader-text", role:"status", "aria-atomic":true },
+        !started ? "" : playing ? "Playing. Press Space to pause."
+        : step === 0 ? "Guesses locked. Continue to 2027."
+        : date + ". " + format(total) + " cheeseburgers. " +
+          (done ? "Finished. Play again." : reached ? "Continue to " + nextTarget.year + "." : "Paused. Press Space to resume.")),
       E(InnerCard, null,
         E("div", { className: "doubling-layout" },
         E("form", { onSubmit: start, noValidate: true },
@@ -15043,7 +15248,7 @@ function DoublingGameTryIt() {
                     setErrors(function(previous) { return previous.map(function(old, i) { return i === index ? "" : old; }); });
                   } }),
                 errors[index] ? E("p", { className: "doubling-error", id: "doubling-error-" + m.year }, errors[index]) : null,
-                revealed || current ? E("div", { className: revealed ? "doubling-answer" : "doubling-live", role: current ? "status" : undefined, "aria-live": current ? "polite" : undefined, "aria-atomic": current ? true : undefined },
+                revealed || current ? E("div", { className: revealed ? "doubling-answer" : "doubling-live" },
                   revealed ? null : E("div", { className: "doubling-date" }, date),
                   E("div", { className: "doubling-count" },
                     E("strong", { className: "doubling-total" }, format(revealed ? answer : total)),
@@ -15095,7 +15300,7 @@ function PaceOfChangeSection(props) {
       E("p", null, "The strongest AI models help people write code for the next models.")),
     E(BodyP, null,
       "Slow down and read that third one again. AI is already helping people build better AI."),
-    E(SectionKicker, null, "Three Future Ideas"),
+    E(SectionKicker, { repeatedBoardTitle: true }, "Three Future Ideas"),
     E(BodyP, null,
       "What does the future of AI look like? Here are three ideas the AI companies are working on."),
     React.createElement(NinthPhoneReadingBoard, {kind:"paceFuture",image:E("img", {
@@ -15421,9 +15626,9 @@ function WorkChangesSection(props) {
             key: i,
             style: { display: "flex", alignItems: "flex-start", gap: 12, width: "100%", textAlign: "left", background: "#fff", border: "1px solid " + (done ? "var(--labAccent)" : "var(--rule)"), borderRadius: 12, padding: "14px 16px", fontFamily: "var(--sans)", boxShadow: "var(--shadowSoft)" }
           },
-            E("button", { "aria-pressed": done, "aria-describedby": "reviews-step-" + i, "aria-label": "Mark step " + (i + 1) + (done ? " incomplete" : " complete"), onClick: function() { setLabChecked(function(prev) { var next = Object.assign({}, prev); next[checkKey] = !prev[checkKey]; return next; }); }, style: { cursor: "pointer", padding: 0, width: 20, height: 20, flexShrink: 0, borderRadius: 6, marginTop: 1, border: "2px solid " + (done ? "var(--labAccent)" : "var(--inkFaint)"), background: done ? "var(--labAccent)" : "#fff", color: "#fff", fontSize: 13, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" } }, done ? "✓" : ""),
+            React.createElement(LabStepButton, { number: i + 1, done: done, titleId: "reviews-step-" + i, onToggle: function() { setLabChecked(function(prev) { var next = Object.assign({}, prev); next[checkKey] = !prev[checkKey]; return next; }); } }),
             E("div", { style: { flex: 1, minWidth: 0 } },
-              E("span", { id: "reviews-step-" + i, style: { display: "block", fontSize: BOX_CARD_TITLE, fontWeight: 800, color: "var(--ink)", marginBottom: 3 } }, (i + 1) + ". " + st.title),
+              E("span", { style: { display: "block", fontSize: BOX_CARD_TITLE, fontWeight: 800, color: "var(--ink)", marginBottom: 3 } }, (i + 1) + ". ", React.createElement("span", {id: "reviews-step-" + i}, st.title)),
               E("span", { style: { display: "block", fontSize: BOX_TEXT, color: "var(--inkSoft)", lineHeight: 1.55, fontWeight: 400 } }, st.body),
               st.open ? React.createElement(LabOpenAction, st.open) : null,
               st.prompt ? E(CopyableLabPrompt, { text: st.prompt }) : null));
@@ -15955,7 +16160,7 @@ function RatQuizTryIt(props) {
         eyebrow: "Optional video", title: "The Hanoi Rat Story", duration: "4:28",
         image: "course-assets/where-will-ai-land/rat-story/hanoi-street.jpg",
         alt: "Play The Hanoi Rat Story (optional video, 4 minutes 28 seconds)",
-        video: { src: "course-assets/where-will-ai-land/rat-story/rat-story.mp4?v=20261007edit1", caption: "Made with Gemini Notebook; edited with original illustrations." }
+        video: { src: "course-assets/where-will-ai-land/rat-story/rat-story.mp4?v=20261007edit1", visuals: "The diagrams contrast the quiet streets above with the growing rat population below. A pile of tails represents the reward people earned. A bar shows that the number of living rats rose above its 1902 baseline. The final slide says to watch what people do with the technology.", caption: "Made with Gemini Notebook; edited with original illustrations." }
       }),
       /*#__PURE__*/React.createElement(BodyP, { marginBottom: 0 }, "That’s why predicting AI’s effects takes more than understanding the technology. We also have to watch what people do with it.")));
 }
@@ -16127,7 +16332,7 @@ function MobileCourseNav(props) {
   };
   var stepButton = function(id, direction) {
     var disabled = !id;
-    var destination = id ? lessonName(id) : "";
+    var destination = id ? lessonDestination(id) : "";
     return E("button", {
       type: "button",
       className: "mobile-nav-step",
@@ -16209,13 +16414,15 @@ function StickyLessonBar(props) {
     return E("button", {
       onClick: function() { go(id); },
       disabled: disabled,
-      "aria-label": isNext ? "Next lesson" : "Previous lesson",
+      "aria-label": (isNext ? "Next lesson" : "Previous lesson") + (id ? ": " + lessonDestination(id) : ""),
       style: { display: "inline-flex", alignItems: "center", gap: 5, padding: "7px 12px", borderRadius: 999, border: "1px solid var(--rule)", background: "#fff", color: disabled ? "var(--inkFaint)" : "var(--ink)", fontFamily: "var(--sans)", fontSize: 12.5, fontWeight: 700, cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.5 : 1, whiteSpace: "nowrap" }
     }, isNext ? [word, arrow] : [arrow, word]);
   };
 
   return E("div", {
     className: "no-print sticky-lesson-bar" + (visible ? " sticky-lesson-bar--visible" : ""),
+    inert: visible ? undefined : "",
+    "aria-hidden": visible ? undefined : true,
     style: { position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, background: "#fff", borderBottom: "1px solid var(--rule)", boxShadow: visible ? "0 4px 16px -8px rgba(14,10,31,.22)" : "none", transform: visible ? "translateY(0)" : "translateY(-100%)", transition: "transform 220ms ease", pointerEvents: visible ? "auto" : "none" }
   },
     E("div", { className: "sticky-inner", style: { maxWidth: 1080, margin: "0 auto", padding: "8px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 } },
@@ -16778,7 +16985,7 @@ function LLMExplorer() {
             /*#__PURE__*/React.createElement("a", { href: introductionUrl, target: "_blank", rel: "noopener", className: "course-home-logo", "aria-label": "Course Home (opens in a new tab)" },
               /*#__PURE__*/React.createElement("img", { className: "course-logo-mark", src: "icons/logo-mark-white-cropped.png", alt: "AI Leadership Society", height: 96 })),
             /*#__PURE__*/React.createElement("div", { className: "course-title-lockup" },
-              /*#__PURE__*/React.createElement("h1", { className: "course-title-main" }, "Be Smarter ", /*#__PURE__*/React.createElement("span", { className: "title-em" }, "Than the Tool")),
+              /*#__PURE__*/React.createElement("p", { className: "course-title-main" }, "Be Smarter ", /*#__PURE__*/React.createElement("span", { className: "title-em" }, "Than the Tool")),
               /*#__PURE__*/React.createElement("div", { className: "course-title-subtitle" }, COURSE_SUBTITLE)
             )
           ),

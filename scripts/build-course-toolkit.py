@@ -14,6 +14,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import ImageReader
 from pypdf import PdfReader
+from tag_packets import tag_packet
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 INK='#0e0a1f'; BODY='#3a3550'
@@ -133,7 +134,9 @@ def build():
   out=ROOT/'packets'/(g['file']+'.pdf');out.parent.mkdir(parents=True,exist_ok=True)
   c=canvas.Canvas(str(out),pagesize=(612,792));c.setTitle(g['title']);c.setAuthor("Nate O'Brien and Luke O'Brien");c.setSubject('Be Smarter Than the Tool | Your AI Toolkit')
   editorial(c,g)
-  c.showPage();c.save();reader=PdfReader(out);assert len(reader.pages)==1;assert g['title'] in reader.pages[0].extract_text()
+  c.showPage();c.save()
+  tag_packet(out)
+  reader=PdfReader(out);assert len(reader.pages)==1;assert g['title'] in reader.pages[0].extract_text()
   rel=str(out.relative_to(ROOT))
   entry={'new':rel,'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'bytes':out.stat().st_size,'reference_files':['index.html'],'generator':'scripts/build-course-toolkit.py','purpose':'One-page course toolkit PDF reference.','pages':1}
   manifest['generated_assets']=[x for x in manifest['generated_assets'] if x.get('new')!=rel]+[entry]

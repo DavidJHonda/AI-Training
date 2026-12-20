@@ -19,7 +19,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // whole thing evaluates in one Runtime.evaluate call.
 const EXTRACT = `(function () {
   var root = document.querySelector(".course-packet--content-only") || document.body;
-  var SKIP = ".interactive-box--try,.interactive-box--lab,.lesson-mechanics,.no-print,nav,button,script,style";
+  var SKIP = ".interactive-box--try,.interactive-box--lab,.lesson-mechanics,.phone-reading-mobile,.answer-lesson-board-mobile,.vary-board-mobile,.no-print,nav,button,script,style";
   function skippable(el) { return el.matches && el.matches(SKIP); }
   function inline(node) {
     var t = "";

@@ -154,7 +154,8 @@ async function fits(page) {
         if(id==='vectorspace') {
           assert.ok(await page.locator('.g2048-score .val').first().evaluate(n=>parseFloat(getComputedStyle(n).fontSize)>=24),'Preserve large game scores');
           const before=await page.locator('.g2048-scoreval').innerText();
-          await page.locator('.g2048').getByRole('button',{name:'→',exact:true}).tap();
+          await page.locator('.g2048').getByRole('button',{name:'Move tiles right',exact:true}).tap();
+          await page.locator('.g2048').getByRole('status').filter({hasText:/Moved right|No tiles moved/}).waitFor({state:'attached'});
           assert.ok(await page.locator('.g2048-howto li').evaluateAll(xs=>xs.every(n=>parseFloat(getComputedStyle(n).fontSize)>=16)));
           assert.ok(before.length>0);
         }

@@ -22,7 +22,8 @@ const lessons = {
       }, id);
       const page = await context.newPage(), errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      await page.goto(base + '/index.html', { waitUntil: 'networkidle' });
+      await page.goto(base + '/index.html', { waitUntil: 'domcontentloaded', timeout: 90000 });
+      await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor();
       const toggle = page.locator('.lesson-reading-toggle');
       if (await toggle.count() && await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
       await page.evaluate(async () => { await document.fonts.ready; for (const image of document.images) { image.loading = 'eager'; await image.decode().catch(() => {}); } });
@@ -37,12 +38,13 @@ const lessons = {
             const r = n.getBoundingClientRect();
             return { title: n.querySelector('h3').textContent, kind: n.parentElement.dataset.phoneReadingBoard, x: r.x, y: r.y + scrollY, width: r.width, height: r.height, text: n.innerText,
               tiny: [...n.querySelectorAll('p,li,h4')].filter(e => parseFloat(getComputedStyle(e).fontSize) < (e.tagName === 'H4' ? 20 : 16)).map(e => e.textContent),
-              overflow: [...n.querySelectorAll('*')].filter(e => !(e instanceof SVGElement) && e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent) };
+              overflow: [...n.querySelectorAll('*:not(.board-screen-reader-text)')].filter(e => !(e instanceof SVGElement) && e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent) };
           }));
           for (const board of boards) { assert.deepEqual(board.tiny, []); assert.deepEqual(board.overflow, []); assert.ok(board.x >= 0 && board.x + board.width <= width); }
           const accessibility = await page.locator('#main-content').ariaSnapshot();
           for (const board of boards) {
-            assert.equal(accessibility.split('\n').filter(line => line.includes('heading "' + board.title + '" [level=3]')).length, 1, board.title + ' announced once');
+            const spokenTitle = board.kind === 'contextPosition' ? 'How context changes the position of the word “it”' : board.title;
+            assert.equal(accessibility.split('\n').filter(line => line.includes('heading "' + spokenTitle + '" [level=3]')).length, 1, board.title + ' announced once');
           }
           assert.equal(await page.locator('.phone-reading-desktop-source:visible').count(), 0);
           const geometry = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, overflow: [...document.querySelectorAll('body *')].filter(e => !(e instanceof SVGElement) && e.children.length === 0 && e.getBoundingClientRect().width && e.getBoundingClientRect().right > innerWidth + 1).map(e => ({ tag: e.tagName, text: e.textContent.slice(0, 100), right: e.getBoundingClientRect().right })) }));
@@ -70,7 +72,7 @@ const lessons = {
           await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
           assert.equal(await activity.getByRole('textbox').count(),15);
           assert.deepEqual(await activity.locator('.embedding-club-dimension:visible').allTextContents(),[...dims,...dims,...dims]);
-          const issues=await activity.evaluate(n=>[...n.querySelectorAll('*')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.tagName));
+          const issues=await activity.evaluate(n=>[...n.querySelectorAll('*:not(.board-screen-reader-text)')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.tagName));
           assert.deepEqual(issues,[],'Activity fits at '+width);
           const fields=await activity.locator('input').evaluateAll(ns=>ns.map(n=>({font:parseFloat(getComputedStyle(n).fontSize),height:n.getBoundingClientRect().height})));
           for(const field of fields){assert.ok(field.font>=16);assert.ok(field.height>=44);}
@@ -93,7 +95,7 @@ const lessons = {
         assert.ok((await activity.innerText()).includes('The numbers carried the meaning.'));
         for(const width of [320,390,430,844]){
           await page.setViewportSize({width,height:width===844?390:850});
-          assert.equal(await activity.evaluate(n=>[...n.querySelectorAll('*')].some(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1)),false,'Completed activity fits at '+width);
+          assert.equal(await activity.evaluate(n=>[...n.querySelectorAll('*:not(.board-screen-reader-text)')].some(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1)),false,'Completed activity fits at '+width);
         }
         for(const width of [320,390,430,844]) {
           await page.setViewportSize({width,height:width===844?390:850});
@@ -116,7 +118,8 @@ const lessons = {
         const contextBoard=page.locator('[data-phone-reading-board="contextPosition"] .phone-reading-mobile');
         assert.equal(await contextBoard.locator('.phone-reading-card').count(),0);
         assert.equal(await contextBoard.getByRole('img').count(),1);
-        assert.equal(await contextBoard.locator('.phone-reading-takeaway').innerText(),'IT’s new position reflects its connection to CAT in this sentence.');
+        assert.match(await contextBoard.ariaSnapshot(), /The new position of “it” reflects its connection to cat in this sentence/);
+        assert.equal(await contextBoard.locator('.phone-reading-takeaway [aria-hidden]').innerText(),'IT’s new position reflects its connection to CAT in this sentence.');
         for(const width of [320,390,430,844]) {
           await page.setViewportSize({width,height:width===844?390:850});
           await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));

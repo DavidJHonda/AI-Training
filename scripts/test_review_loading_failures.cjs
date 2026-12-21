@@ -60,7 +60,7 @@ function serverFixture(count = 45) {
   return {
     rows, state,
     get(cursor) { return JSON.parse(context.doGet({parameter: {action: 'public_reviews', ...(cursor ? {cursor} : {})}})); },
-    post(overrides = {}) { return context.doPost({postData: {contents: JSON.stringify({eventType: 'review', reviewId: 'test-review', studentId: 'private-student', usefulnessRating: 4, testimonial: 'New review', quotePermission: 'first_name', quoteFirstName: 'Nick', ...overrides})}}); }
+    post(overrides = {}) { return context.doPost({postData: {contents: JSON.stringify({eventType: 'review', reviewId: 'test-review', studentId: 'private-student', usefulnessRating: 4, testimonial: 'New review', publishReview: true, quotePermission: 'first_name', quoteFirstName: 'Nick', ...overrides})}}); }
   };
 }
 

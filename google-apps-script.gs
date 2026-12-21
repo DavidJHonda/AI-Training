@@ -3,11 +3,9 @@
 // The first spreadsheet tab remains the enrollment sheet. New sheets use:
 // Timestamp | First Name | Student ID | Country.
 // Existing enrollment layouts are read by header, including the old "Certificate?"
-// heading for Student ID. After deploying this version, run migrateEnrollmentSheet
-// once to back up the enrollment sheet and remove Last Name, Email, City and State.
-// Reviews remain in their existing separate tab. Course Completions keeps the
-// certificate first/last name and tracking fields. Run migrateCompletionSheet once
-// to back up that tab and replace its City/State columns with Country.
+// heading for Student ID. No migration is needed for the privacy update.
+// Keep all historical rows. New completions leave Last Name blank and use
+// the registration nickname. See docs/student-privacy-deployment.md.
 
 var NOTIFICATION_EMAIL = "besmarterthanthetool@gmail.com";
 var COMPLETIONS_SHEET_NAME = "Course Completions";
@@ -270,6 +268,7 @@ function doGet(e) {
   var diagnostic = { stage: "request", startedAt: Date.now() };
   try {
     var params = e && e.parameter ? e.parameter : {};
+    if (params.action === "privacy_status") return textResponse_("privacy-ready");
     if (params.action === "feedback_status") return textResponse_("feedback-ready");
     if (params.action === "contact_status") return textResponse_("contact-ready");
     if (params.action !== "public_reviews") throw new Error("Unknown action");
@@ -508,13 +507,13 @@ function recordEnrollment_(data) {
     lock.releaseLock();
   }
 
-  var lines = [firstName];
+  var lines = ["First name: " + firstName];
   if (country) lines.push("Country: " + country);
-  if (studentId) lines.push("Student ID: " + studentId);
+  lines.push("Registered: " + values[0].toLocaleString());
 
   MailApp.sendEmail(
     NOTIFICATION_EMAIL,
-    "New course signup: " + firstName,
+    "New course enrollment",
     lines.join("\n")
   );
 }
@@ -558,7 +557,7 @@ function getEnrollmentSheet_() {
   return layout;
 }
 
-// Run from the Apps Script editor only AFTER deploying the new web app version.
+// Historical migration only. Do not run for the privacy update.
 // It is not called by doGet/doPost. A full backup is created before removing columns.
 function migrateEnrollmentSheet() {
   var lock = LockService.getScriptLock();
@@ -590,78 +589,63 @@ function migrateEnrollmentSheet() {
   }
 }
 
+// Older tabs send the certificate name in both name fields. For those tabs
+// use the enrollment nickname, never the certificate text.
+function enrollmentNickname_(studentId) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var count = sheet.getLastRow() - 1;
+  if (count < 1) return "Student";
+  var layout = enrollmentLayout_(sheet);
+  var match = sheet.getRange(2, layout.studentIdColumn, count, 1)
+    .createTextFinder(studentId).matchEntireCell(true).findNext();
+  return match ? clean_(sheet.getRange(match.getRow(), 2).getValues()[0][0]) || "Student" : "Student";
+}
+
 function recordCompletion_(data) {
   var completionId = clean_(data.completionId);
   var studentId = clean_(data.studentId);
-  var firstName = clean_(data.firstName);
-  var lastName = clean_(data.lastName);
-  if (!completionId || !studentId || !firstName || !lastName) {
-    throw new Error("Completion ID, student ID, first name, and last name are required");
-  }
+  if (!completionId || !studentId) throw new Error("Missing completion or student ID");
   var country = clean_(data.country);
   if (country && COURSE_COUNTRIES.indexOf(country) === -1) throw new Error("Invalid country selection");
+  var score = normalizeScore_(data.score);
+  if (score < 80) throw new Error("A passing completion score is required");
 
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     var layout = getCompletionSheet_();
     var sheet = layout.sheet;
-    var score = normalizeScore_(data.score);
-    if (score < 80) throw new Error("A passing completion score is required");
-    var completedAt = new Date();
-    var fullName = firstName + " " + lastName;
-    var existingRow = findCompletionRow_(layout, completionId);
-
-    if (existingRow) {
-      var existingName = sheet.getRange(existingRow, 3, 1, 2).getValues()[0];
-      var existingCountry = clean_(sheet.getRange(existingRow, layout.countryColumn).getValues()[0][0]);
-      var nameChanged = clean_(existingName[0]) !== firstName || clean_(existingName[1]) !== lastName;
-      var countryChanged = !!country && existingCountry !== country;
-      if (!nameChanged && !countryChanged) return;
-      if (nameChanged) sheet.getRange(existingRow, 3, 1, 2).setValues([[sheetText_(firstName), sheetText_(lastName)]]);
-      // A blank legacy payload must never erase an existing country.
-      if (countryChanged) sheet.getRange(existingRow, layout.countryColumn).setValues([[country]]);
-      SpreadsheetApp.flush();
-      if (nameChanged) {
-        MailApp.sendEmail(
-          NOTIFICATION_EMAIL,
-          "Course completion name updated: " + fullName,
-          "The certificate name for an existing completion was updated.\n" +
-            "Name: " + fullName + "\n" +
-            "Student ID: " + studentId
-        );
-      }
-      return;
+    // Retries and edits to a locally printed certificate never change an existing row.
+    if (findCompletionRow_(layout, completionId)) return;
+    var firstName = data.completionPayloadVersion === 3 ? clean_(data.firstName) : enrollmentNickname_(studentId);
+    if (!firstName) throw new Error("Missing registration name");
+    // Only old layouts lack Country. Append the header at the far right so
+    // historical cells, including scores and IDs, stay in their original columns.
+    if (!layout.countryColumn) {
+      if (layout.width === sheet.getMaxColumns()) sheet.insertColumnAfter(layout.width);
+      sheet.getRange(1, layout.width + 1).setValues([["Country"]]);
+      layout = completionLayout_(sheet);
     }
-
+    var completedAt = new Date();
     var values = new Array(layout.width).fill("");
     values[0] = completedAt;
     values[1] = sheetText_(studentId);
     values[2] = sheetText_(firstName);
-    values[3] = sheetText_(lastName);
     values[layout.countryColumn - 1] = country;
     values[layout.scoreColumn - 1] = score;
     values[layout.completionIdColumn - 1] = sheetText_(completionId);
     values[layout.courseVersionColumn - 1] = sheetText_(data.courseVersion);
     sheet.appendRow(values);
     SpreadsheetApp.flush();
-
-    var lines = [
-      fullName + " completed Be Smarter Than the Tool.",
-      "Final score: " + score + "%"
-    ];
-    if (country) lines.push("Country: " + country);
-    lines.push("Student ID: " + studentId);
-    lines.push("Completed: " + completedAt.toLocaleString());
-
-    MailApp.sendEmail(
-      NOTIFICATION_EMAIL,
-      "Course completed: " + fullName,
-      lines.join("\n")
-    );
   } finally {
     lock.releaseLock();
   }
+
+  var lines = ["First name: " + firstName];
+  if (country) lines.push("Country: " + country);
+  lines.push("Final score: " + score + "%");
+  lines.push("Completed: " + completedAt.toLocaleString());
+  MailApp.sendEmail(NOTIFICATION_EMAIL, "Course completed", lines.join("\n"));
 }
 
 function completionLayout_(sheet) {
@@ -675,47 +659,28 @@ function completionLayout_(sheet) {
   var kind = signature === JSON.stringify(target) ? "target" :
     signature === JSON.stringify(legacy) ? "legacy" :
     signature === JSON.stringify(transitional) ? "transitional" :
-    signature === JSON.stringify(oldWithoutLastName) ? "without-last-name" : "";
+    signature === JSON.stringify(oldWithoutLastName) ? "without-last-name" :
+    signature === JSON.stringify(legacy.concat("Country")) || signature === JSON.stringify(oldWithoutLastName.concat("Country")) ? "extended" : "";
   if (!kind) {
     throw new Error("Course Completions headers do not match a supported layout. Restore the sheet from backup before retrying.");
   }
   return {
     sheet: sheet, kind: kind, headers: headers, width: width,
-    countryColumn: kind === "target" ? 5 : (kind === "transitional" ? 7 : null),
-    scoreColumn: kind === "target" ? 6 : (kind === "transitional" ? 8 : (kind === "without-last-name" ? 6 : 7)),
-    completionIdColumn: kind === "target" ? 7 : (kind === "transitional" ? 9 : (kind === "without-last-name" ? 7 : 8)),
-    courseVersionColumn: kind === "target" ? 8 : (kind === "transitional" ? 10 : (kind === "without-last-name" ? 8 : 9))
+    countryColumn: headers.indexOf("Country") + 1,
+    scoreColumn: headers.indexOf("Final Score") + 1,
+    completionIdColumn: headers.indexOf("Completion ID") + 1,
+    courseVersionColumn: headers.indexOf("Course Version") + 1
   };
 }
 
 function getCompletionSheet_() {
   var spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = spreadsheet.getSheetByName(COMPLETIONS_SHEET_NAME);
-  if (!sheet) {
-    sheet = spreadsheet.insertSheet(COMPLETIONS_SHEET_NAME);
-    sheet.appendRow(["Completed At", "Student ID", "First Name", "Last Name", "Country", "Final Score", "Completion ID", "Course Version"]);
-    sheet.setFrozenRows(1);
-    return completionLayout_(sheet);
-  }
+  var sheet = spreadsheet.getSheetByName(COMPLETIONS_SHEET_NAME) || spreadsheet.insertSheet(COMPLETIONS_SHEET_NAME);
   if (!sheet.getLastRow()) {
     sheet.appendRow(["Completed At", "Student ID", "First Name", "Last Name", "Country", "Final Score", "Completion ID", "Course Version"]);
     sheet.setFrozenRows(1);
-    return completionLayout_(sheet);
   }
-  var layout = completionLayout_(sheet);
-  if (layout.kind === "without-last-name") {
-    sheet.insertColumnAfter(3);
-    sheet.getRange(1, 4).setValues([["Last Name"]]);
-    layout = completionLayout_(sheet);
-  }
-  // During the deploy-before-migrate window, keep City/State untouched and add a
-  // dedicated Country column before Final Score. The migration later removes only City/State.
-  if (layout.kind === "legacy") {
-    sheet.insertColumnAfter(6);
-    sheet.getRange(1, 7).setValues([["Country"]]);
-    layout = completionLayout_(sheet);
-  }
-  return layout;
+  return completionLayout_(sheet);
 }
 
 function findCompletionRow_(layout, completionId) {
@@ -730,7 +695,7 @@ function findCompletionRow_(layout, completionId) {
   return match ? match.getRow() : null;
 }
 
-// Run once from the Apps Script editor after deploying this version. The function
+// Historical migration only. Do not run for the privacy update. This function
 // creates a full backup before deleting City and State, then leaves the active tab
 // in the compact layout used for all future completion records.
 function migrateCompletionSheet() {
@@ -749,9 +714,20 @@ function migrateCompletionSheet() {
     }
     var before = completionLayout_(sheet); // Validate before backup or deletion.
     if (before.kind === "target") return "Course Completions is already clean. No columns removed.";
+    if (before.kind === "extended") return "Country already present at the end. No columns removed.";
     var backupName = "Course Completions backup " + new Date().getTime();
     sheet.copyTo(spreadsheet).setName(backupName); // Stop here if backup creation fails.
-    var layout = getCompletionSheet_(); // Add Last Name/Country if an older layout needs them.
+    var layout = before;
+    if (layout.kind === "without-last-name") {
+      sheet.insertColumnAfter(3);
+      sheet.getRange(1, 4).setValues([["Last Name"]]);
+      layout = completionLayout_(sheet);
+    }
+    if (layout.kind === "legacy") {
+      sheet.insertColumnAfter(6);
+      sheet.getRange(1, 7).setValues([["Country"]]);
+      layout = completionLayout_(sheet);
+    }
     if (layout.kind !== "transitional") throw new Error("Course Completions could not be prepared for migration");
     // Delete right-to-left so the original City and State positions remain stable.
     sheet.deleteColumns(6, 1);
@@ -779,6 +755,9 @@ function recordReview_(data) {
   if (["none", "anonymous", "first_name"].indexOf(quotePermission) === -1) {
     throw new Error("Invalid quote permission");
   }
+  // The old client inferred permission from a nonempty review. Require the
+  // new, explicit checkbox on every write. Historical feed rows are untouched.
+  if (data.publishReview !== true) quotePermission = "none";
   var quoteFirstName = quotePermission === "first_name" ? sheetSafe_(data.quoteFirstName, 80) : "";
   if (quotePermission === "first_name" && !quoteFirstName) {
     throw new Error("A first name is required for first-name quote permission");

@@ -1,5 +1,7 @@
 # Course Completions Country migration — local changes, not deployed
 
+> **Historical instructions.** For the current [student privacy rollout](student-privacy-deployment.md), leave existing records and columns alone. Skip the earlier migration and publication steps below.
+
 The completion record keeps the fields needed to prove a pass and reproduce the certificate name. Its compact layout is:
 
 | A | B | C | D | E | F | G | H |

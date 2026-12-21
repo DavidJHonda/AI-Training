@@ -50,7 +50,7 @@ const server = {
 vm.createContext(server);
 vm.runInContext(backend, server);
 const post = data => server.doPost({postData: {contents: JSON.stringify(data)}});
-const base = {eventType: 'review', reviewId: 'new-review', studentId: 'student', usefulnessRating: 4};
+const base = {eventType: 'review', reviewId: 'new-review', studentId: 'student', usefulnessRating: 4, publishReview: true};
 assert.equal(post(base), 'review-ok');
 const reviews = sheets.Reviews;
 assert.deepEqual(reviews.rows[0], ['Submitted At', 'Updated At', 'Review ID', 'Student ID', 'Course Version', 'Usefulness Rating', 'Improvement', 'Testimonial', 'Quote Permission', 'Quote First Name']);
@@ -67,6 +67,10 @@ assert.ok(reviews.rows[2][1] > historical[1]);
 assert.deepEqual(reviews.rows[2].slice(6), ['More practice', 'Helpful course', 'first_name', 'Pat']);
 assert.equal(post({...base, reviewId: 'old-review', testimonial: '', quotePermission: 'first_name'}), 'review-ok');
 assert.deepEqual(reviews.rows[2].slice(7), ['', 'none', '']);
+for (const publishReview of [undefined, false, 'true']) {
+  assert.equal(post({...base, testimonial: 'Old form', quoteFirstName: 'Pat', quotePermission: 'first_name', publishReview}), 'review-ok');
+  assert.deepEqual(reviews.rows[1].slice(7), ['Old form', 'none', '']);
+}
 assert.equal(post({...base, testimonial: 'Quote', quotePermission: 'first_name'}), 'error');
 assert.equal(post({...base, testimonial: 'Quote', quotePermission: 'public'}), 'error');
 assert.equal(post({...base, testimonial: '=formula', improvement: '+private', quotePermission: 'anonymous'}), 'review-ok');
@@ -111,10 +115,10 @@ assert.equal(post(completion), 'completion-ok');
 assert.equal(post(completion), 'completion-ok');
 assert.equal(sheets['Course Completions'].rows.length, 2);
 assert.equal(post({...completion, firstName: 'Corrected'}), 'completion-ok');
-assert.equal(sheets['Course Completions'].rows[1][2], 'Corrected');
+assert.deepEqual(sheets['Course Completions'].rows[1].slice(2,4), ['Test','']);
 assert.equal(post({...completion, completionId: 'failed', score: 70}), 'error');
 assert.equal(sheets['Course Completions'].rows.length, 2);
-assert.equal(emails.length, 3);
+assert.equal(emails.length, 2);
 assert.equal(locked, false);
 
 // Public endpoint tests use synthetic rows only in memory, never on the course page.
@@ -331,7 +335,7 @@ function client(profile = {studentId: 'student', firstName: 'Pat'}) {
       if (loseResponse) throw Error('Response lost after save');
       return {text: async () => result};
     },
-    ...Object.fromEntries(['LessonHeader', 'Takeaway', 'StudentReviewsList', 'ActivityButton', 'BodyP', 'InnerCard', 'LessonRule', 'NextLessonGate'].map(name => [name, name]))
+    ...Object.fromEntries(['LessonHeader', 'Takeaway', 'StudentReviewsList', 'ActivityButton', 'BodyP', 'InnerCard', 'LessonRule', 'NextLessonGate', 'StudentPrivacyLink'].map(name => [name, name]))
   };
   vm.createContext(context);
   vm.runInContext(html.slice(html.indexOf('function getOrCreateReviewId('), html.indexOf('// Typography tokens for static content boxes')), context);
@@ -347,6 +351,13 @@ function client(profile = {studentId: 'student', firstName: 'Pat'}) {
 const node = (ui, predicate) => ui.render().find(predicate);
 const click = (ui, label) => node(ui, n => n.type === 'ActivityButton' && n.children.includes(label)).props.onClick();
 const field = (ui, id, value) => node(ui, n => n.props.id === id).props.onChange({target: {value}});
+const optIn = ui => {
+  const check = node(ui, n => n.props.id === 'review-publish');
+  assert.equal(check.props.type, 'checkbox');
+  assert.equal(check.props.checked, false);
+  assert.ok(!node(ui, n => n.props.id === 'review-public-name'));
+  check.props.onChange({target: {checked:true}});
+};
 const settle = () => new Promise(resolve => setImmediate(resolve));
 (async () => {
   let ui = client();
@@ -395,15 +406,14 @@ const settle = () => new Promise(resolve => setImmediate(resolve));
   assert.equal(node(ui, n => n.type === 'ActivityButton' && n.children.includes('Submit my rating')).props.disabled, false);
   node(ui, n => n.props['aria-label'] === '2 out of 5').props.onClick();
   field(ui, 'review-testimonial', 'Useful practice');
-  assert.ok(!node(ui, n => n.props['aria-label'] === 'Quote permission'));
+  optIn(ui);
   assert.equal(node(ui, n => n.props.id === 'review-public-name').props.value, 'Pat');
   field(ui, 'review-public-name', '   ');
   click(ui, 'Post my review');
   assert.equal(ui.requests.length, 0);
   assert.match(node(ui, n => n.props.role === 'alert').children[0], /first name or nickname/);
   field(ui, 'review-public-name', '  PJ  ');
-  const publicationNotice = 'Your rating counts toward the course average. Your written review will appear publicly with your first name or nickname. Your suggestions for improvement stay private.';
-  assert.equal(node(ui, n => n.props.id === 'review-publication-notice').children[0], publicationNotice);
+  assert.match(node(ui, n => n.props.id === 'review-publication-notice').children[0], /Leave the box unchecked/);
   assert.ok(ui.render().findIndex(n => n.props.id === 'review-publication-notice') < ui.render().findIndex(n => n.type === 'ActivityButton' && n.children.includes('Post my review')));
   field(ui, 'review-improvement', 'More examples');
   click(ui, 'Post my review');
@@ -420,6 +430,14 @@ const settle = () => new Promise(resolve => setImmediate(resolve));
   click(ui, 'Edit my review');
   assert.equal(node(ui, n => n.props.id === 'review-testimonial').props.value, 'Useful practice');
   assert.equal(node(ui, n => n.props.id === 'review-improvement').props.value, 'More examples');
+  click(ui, 'Submit privately');
+  await settle();
+  assert.equal(ui.requests[0].publishReview, false);
+  assert.equal(ui.requests[0].quoteFirstName, '');
+  assert.deepEqual(editedRow.slice(6), ['More examples','Useful practice','none','']);
+  assert.ok(!getPublic().reviews.some(r => r.text === 'Useful practice'));
+  click(ui, 'Edit my review');
+  optIn(ui);
   assert.equal(node(ui, n => n.props.id === 'review-public-name').props.value, '  PJ  ');
   assert.equal(node(ui, n => n.props['aria-label'] === '2 out of 5').props['aria-checked'], true);
   field(ui, 'review-testimonial', '   ');
@@ -429,18 +447,18 @@ const settle = () => new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(editedRow.slice(6), ['More examples', '', 'none', '']);
   assert.equal(getPublic().ratingSummary.total, summaryBeforeEdit.total);
   // Old draft permission values do not override the notice on an explicit submission.
-  for (const permission of ['none', 'anonymous']) {
+  for (const permission of ['none', 'anonymous', 'first_name']) {
     storage.delete('submitted');
     storage.set('review-id', 'draft-' + permission);
     storage.set('draft', JSON.stringify({usefulnessRating: 4, testimonial: 'Old draft', quotePermission: permission, quoteFirstName: 'Old stored name'}));
     ui = client({studentId: 'student', firstName: 'Nickname'});
     ui.render();
     assert.equal(ui.requests.length, 0);
-    assert.equal(node(ui, n => n.props.id === 'review-public-name').props.value, 'Old stored name');
-    click(ui, 'Post my review');
+    assert.ok(!node(ui, n => n.props.id === 'review-public-name'));
+    click(ui, 'Submit privately');
     await settle();
     assert.equal(node(ui, n => n.children.includes('Edit my review')).type, 'ActivityButton');
-    assert.deepEqual(reviews.rows.find(r => r[2] === 'draft-' + permission).slice(7), ['Old draft', 'first_name', 'Old stored name']);
+    assert.deepEqual(reviews.rows.find(r => r[2] === 'draft-' + permission).slice(7), ['Old draft', 'none', '']);
   }
   // A profile without a saved name can provide a nickname while editing.
   const thirdId = storage.get('review-id');
@@ -448,6 +466,7 @@ const settle = () => new Promise(resolve => setImmediate(resolve));
   click(ui, 'Edit my review');
   node(ui, n => n.props['aria-label'] === '4 out of 5').props.onClick();
   field(ui, 'review-testimonial', 'Review without a saved name');
+  optIn(ui);
   field(ui, 'review-public-name', '');
   click(ui, 'Post my review');
   assert.equal(ui.requests.length, 0);
@@ -460,9 +479,11 @@ const settle = () => new Promise(resolve => setImmediate(resolve));
   storage.delete('submitted');
   storage.set('draft', JSON.stringify({usefulnessRating: 5, testimonial: 'Legacy draft'}));
   ui = client({studentId: 'student', firstName: 'Pat'});
+  optIn(ui);
   assert.equal(node(ui, n => n.props.id === 'review-public-name').props.value, 'Pat');
   field(ui, 'review-public-name', '');
   ui = client({studentId: 'student', firstName: 'Pat'});
+  optIn(ui);
   assert.equal(node(ui, n => n.props.id === 'review-public-name').props.value, '');
   click(ui, 'Post my review');
   assert.equal(ui.requests.length, 0);

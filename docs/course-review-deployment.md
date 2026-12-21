@@ -1,5 +1,7 @@
 # Deploy the course review form and public list
 
+> **Historical instructions.** For the current [student privacy rollout](student-privacy-deployment.md), leave existing records and columns alone. Skip the earlier migration and publication steps below.
+
 The local form in `index.html` now asks for a required five-star usefulness rating, an optional written review, and optional private improvement feedback. The notice above Submit says: “Your rating counts toward the course average. Your written review will appear publicly with your first name or nickname. Your suggestions for improvement stay private.” Whenever a student enters written review text, an editable **Your first name or nickname** field appears, initially filled with their registration first name. A saved choice survives reloads and editing. Submitting nonempty review text records `first_name` permission and the value shown in that field; an empty name must be filled before publishing. Rating-only submissions record `none`. The button reads **Post my review** when written review text is present, or **Submit my rating** for stars only, including submissions with private improvement feedback. Whitespace-only review text counts as empty. Draft saving and submission retry remain available. The thank-you screen offers **Edit my review**, which reopens the saved rating and written responses. Resubmission updates the same review ID and row. A scrollable **Student Reviews** list appears below both the form and the thank-you screen.
 
 ## Loading reliability update — September 14, 2026

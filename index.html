@@ -867,6 +867,9 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
   .gate-country-option:hover,.gate-country-option.is-active{ background:#e7edf9; }
   .gate-country-option[aria-selected="true"]{ background:#ffd24a; font-weight:700; }
   .gate-country-empty{ padding:12px 20px; margin:0; font-size:14px; line-height:1.5; }
+  .student-privacy-link{ color:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  .student-privacy-link:focus-visible{ outline:2px solid currentColor; outline-offset:3px; }
+  .gate-hint .student-privacy-link{ color:#ffd24a; display:inline-block; padding:4px; }
   .gate-hint{ max-width:530px; margin:18px auto 24px; color:#bcc8ed; font-size:12px; line-height:1.7; }
   .gate-go{ display:flex; justify-content:center; }
   .gate-hero-go{ margin-top:28px; }
@@ -1612,116 +1615,95 @@ function getOrCreateStudentId() {
 
 function saveStudentProfile(payload) {
   try {
-    var existing = JSON.parse(localStorage.getItem(STUDENT_PROFILE_KEY) || "{}") || {};
     localStorage.setItem(STUDENT_PROFILE_KEY, JSON.stringify({
-      studentId: payload.studentId,
-      firstName: payload.firstName,
-      lastName: payload.lastName || existing.lastName || "",
-      city: payload.city === undefined ? (existing.city || "") : payload.city,
-      state: payload.state === undefined ? (existing.state || "") : payload.state,
-      country: payload.country === undefined ? (existing.country || "") : payload.country
+      studentId: payload.studentId, firstName: payload.firstName, country: payload.country
     }));
   } catch (e) {}
 }
 
 function getStudentProfile() {
-  var profile = {};
-  try { profile = JSON.parse(localStorage.getItem(STUDENT_PROFILE_KEY) || "{}") || {}; } catch (e) {}
+  var profile = {}, pending = {}, nickname = "";
+  try { profile = JSON.parse(localStorage.getItem(STUDENT_PROFILE_KEY)) || {}; } catch (e) {}
+  try { pending = JSON.parse(localStorage.getItem("llm-signup-pending")) || {}; } catch (e) {}
+  try { nickname = localStorage.getItem("llm-user-name") || ""; } catch (e) {}
+  // Older certificate edits overwrote profile.firstName, but never the entry nickname.
+  return {
+    studentId: profile.studentId || getOrCreateStudentId(),
+    firstName: nickname || pending.firstName || "",
+    country: profile.country || pending.country || ""
+  };
+}
+
+function completionReport(profile, score, completedAt) {
+  var completionId = profile.studentId + ":" + COMPLETION_VERSION;
+  return {
+    eventType: "course_completed",
+    completionPayloadVersion: 3,
+    completionId: completionId,
+    courseVersion: COMPLETION_VERSION,
+    studentId: profile.studentId,
+    firstName: profile.firstName || "Student",
+    country: profile.country,
+    score: score,
+    completedAt: completedAt
+  };
+}
+
+function alreadyReported(completionId) {
   try {
-    var pendingSignup = JSON.parse(localStorage.getItem("llm-signup-pending") || "{}") || {};
-    if (!profile.firstName && pendingSignup.firstName) profile.firstName = pendingSignup.firstName;
-    if (!profile.lastName && pendingSignup.lastName) profile.lastName = pendingSignup.lastName;
-    if (!profile.city && pendingSignup.city) profile.city = pendingSignup.city;
-    if (!profile.state && pendingSignup.state) profile.state = pendingSignup.state;
-    if (!profile.country && pendingSignup.country) profile.country = pendingSignup.country;
-  } catch (e) {}
-  if (!profile.firstName) {
-    try { profile.firstName = localStorage.getItem("llm-user-name") || ""; } catch (e) {}
-  }
-  profile.studentId = profile.studentId || getOrCreateStudentId();
-  return profile;
+    var key = localStorage.getItem(COMPLETION_REPORTED_KEY) || "";
+    // Earlier markers also included the certificate name and a version suffix.
+    return key === completionId || key.startsWith(completionId + ":");
+  } catch (e) { return false; }
 }
 
 function deliverCompletionReport(payload) {
-  if (!payload || completionReportInFlight) return;
+  if (completionReportInFlight) return;
   completionReportInFlight = true;
-  var nextPendingPayload = null;
-  try {
-    fetch(SIGNUP_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
+  fetch(SIGNUP_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  })
+    .then(function(r) { return r.text(); })
+    .then(function(t) {
+      if (t.trim() !== "completion-ok") return;
+      try {
+        var pending = JSON.parse(localStorage.getItem(COMPLETION_PENDING_KEY));
+        if (pending && pending.completionId === payload.completionId) {
+          localStorage.setItem(COMPLETION_REPORTED_KEY, payload.completionId);
+          localStorage.removeItem(COMPLETION_PENDING_KEY);
+        }
+      } catch (e) {}
     })
-      .then(function(r) { return r.text(); })
-      .then(function(t) {
-        if (t.trim() !== "completion-ok") return;
-        try {
-          localStorage.setItem(COMPLETION_REPORTED_KEY, payload.reportKey);
-          var storedPending = JSON.parse(localStorage.getItem(COMPLETION_PENDING_KEY) || "null");
-          if (!storedPending || storedPending.reportKey === payload.reportKey) {
-            localStorage.removeItem(COMPLETION_PENDING_KEY);
-          } else {
-            // A newer certificate name or Country-aware payload was queued while
-            // this request was in flight. Preserve it and send it next.
-            nextPendingPayload = storedPending;
-          }
-        } catch (e) {}
-      })
-      .catch(function() {})
-      .then(function() {
-        completionReportInFlight = false;
-        if (nextPendingPayload) deliverCompletionReport(nextPendingPayload);
-      });
-  } catch (e) {
-    completionReportInFlight = false;
-  }
+    .catch(function() {})
+    .finally(function() { completionReportInFlight = false; });
 }
 
-function reportCourseCompletion(score, certificateFirstName, certificateLastName) {
-  var profile = getStudentProfile();
-  var firstName = String(certificateFirstName || profile.firstName || "").trim();
-  var lastName = String(certificateLastName || profile.lastName || "").trim();
-  if (!firstName || !lastName) return;
-  var completionId = profile.studentId + ":" + COMPLETION_VERSION;
-  // v2 replaces City/State with Country. Including the payload version causes an
-  // existing completion to be refreshed once without creating a duplicate row.
-  var reportKey = completionId + ":" + (firstName + " " + lastName).toLowerCase() + ":v2";
-  try {
-    if (localStorage.getItem(COMPLETION_REPORTED_KEY) === reportKey) return;
-  } catch (e) {}
-  var payload = null;
-  try { payload = JSON.parse(localStorage.getItem(COMPLETION_PENDING_KEY) || "null"); } catch (e) {}
-  if (!payload || payload.reportKey !== reportKey || payload.completionPayloadVersion !== 2) {
-    payload = {
-      eventType: "course_completed",
-      completionPayloadVersion: 2,
-      completionId: completionId,
-      reportKey: reportKey,
-      courseVersion: COMPLETION_VERSION,
-      studentId: profile.studentId,
-      firstName: firstName,
-      lastName: lastName,
-      country: profile.country || "",
-      score: score,
-      completedAt: new Date().toISOString()
-    };
-    try { localStorage.setItem(COMPLETION_PENDING_KEY, JSON.stringify(payload)); } catch (e) {}
-  }
+function reportCourseCompletion(score) {
+  var payload = completionReport(getStudentProfile(), score, new Date().toISOString());
+  if (alreadyReported(payload.completionId) || completionReportInFlight) return;
+  try { localStorage.setItem(COMPLETION_PENDING_KEY, JSON.stringify(payload)); } catch (e) {}
   deliverCompletionReport(payload);
 }
 
 function retryPendingCompletionReport() {
-  var payload = null;
   try {
-    var reportedId = localStorage.getItem(COMPLETION_REPORTED_KEY) || "";
-    payload = JSON.parse(localStorage.getItem(COMPLETION_PENDING_KEY) || "null");
-    if (payload && payload.reportKey === reportedId) {
+    var pending = JSON.parse(localStorage.getItem(COMPLETION_PENDING_KEY));
+    if (!pending) return;
+    var profile = getStudentProfile();
+    if (pending.studentId !== profile.studentId) return;
+    // Rebuild every retry. Old queued names and report keys must never leave this browser.
+    var payload = completionReport(profile, pending.score, pending.completedAt);
+    if (alreadyReported(payload.completionId)) {
       localStorage.removeItem(COMPLETION_PENDING_KEY);
       return;
     }
+    localStorage.setItem(COMPLETION_PENDING_KEY, JSON.stringify(payload));
+    deliverCompletionReport(payload);
   } catch (e) {}
-  if (payload && payload.firstName && payload.lastName) deliverCompletionReport(payload);
 }
+
 function getOrCreateReviewId() {
   var id = "";
   try { id = localStorage.getItem(REVIEW_ID_KEY) || ""; } catch (e) {}
@@ -2211,7 +2193,7 @@ function ResetProgressLink() {
       }
     },
       E("h2", { id: "reset-progress-title" }, "Start over?"),
-      E("p", { id: "reset-progress-description" }, "This will erase your saved progress and scores on this browser."),
+      E("p", { id: "reset-progress-description" }, "This will erase your progress, scores and drafts in this browser. It won’t delete records or reviews you already sent us. To request removal, contact us through Student Privacy."),
       E("div", { className: "reset-progress-actions" },
         E("button", { type: "button", autoFocus: true, className: "reset-progress-cancel", onClick: close }, "Cancel"),
         E("button", {
@@ -2222,9 +2204,18 @@ function ResetProgressLink() {
             keys.forEach(function(k) {
               if (k.startsWith("llm-") || k.startsWith("seeit-") || k === "final-exam" || k === FINAL_ATTEMPT_KEY || k === "ai-different-messy-notes-lab-v1" || k === "ai-different-messy-notes-lab-v2" || k === "ai-different-messy-notes-lab-v3" || k === "ai-different-messy-notes-lab-v4" || k === "ai-different-messy-notes-lab-v5" || k === "ai-different-messy-notes-lab-v6" || k === "ai-different-messy-notes-lab-v7") localStorage.removeItem(k);
             });
+            clearFinalResult_();
             window.location.reload();
           }
         }, "Reset Progress"))));
+}
+
+function StudentPrivacyLink(props) {
+  return React.createElement("a", {
+    href: location.protocol === "file:" ? "privacy.html" : "/privacy",
+    target: "_blank", rel: "noopener", className: props.footer ? "using-course-link" : "student-privacy-link",
+    "aria-label": "Student Privacy (opens in a new tab)"
+  }, "Student Privacy");
 }
 
 function UsingCourseLink(props) {
@@ -13576,9 +13567,9 @@ function CertificateBlock(props) {
         style: { fontFamily: "var(--serif)", fontSize: "clamp(24px, 4.5vw, 32px)", lineHeight: 1.18, letterSpacing: "-0.02em", color: "var(--ink)", marginBottom: 8 }
       }, "You cleared the bar. Put your name on it."),
       E("p", {
-        key: "p",
+        key: "p", id: "certificate-privacy",
         style: { fontFamily: "var(--sans)", fontSize: 15, color: "var(--inkSoft)", lineHeight: 1.6, margin: "0 0 16px 0", maxWidth: "62ch" }
-      }, "Add your last name, then check both names carefully. This is exactly how your name will appear on the certificate."),
+      }, "Enter your name exactly as you’d like it to appear on your certificate. Your full certificate name stays in this browser. ", E(StudentPrivacyLink)),
       E("div", { key: "f", style: { display: "flex", alignItems: "flex-end", flexWrap: "wrap", gap: 12 } },
         E("label", { style: { display: "block", flex: "1 1 190px", maxWidth: 300 } },
           E("span", {
@@ -13608,7 +13599,7 @@ function CertificateBlock(props) {
             placeholder: "Last name",
             autoComplete: "family-name",
             autoFocus: true,
-            "aria-label": "Last name on the certificate",
+            "aria-label": "Last name on the certificate", "aria-describedby": "certificate-privacy",
             style: {
               width: "100%", background: "var(--card)", border: "1.5px solid var(--rule)", borderRadius: 10,
               padding: "13px 16px", fontFamily: "var(--sans)", fontSize: 16, color: "var(--ink)", outline: "none"
@@ -13775,7 +13766,7 @@ function TheFinalQuiz(props) {
   useEffect(function() {
     var parts = certificateNameParts(record.certName, record.certFirstName, record.certLastName);
     if (typeof record.bestScore === "number" && record.bestScore >= FINAL_PASS_PCT && parts.firstName && parts.lastName) {
-      reportCourseCompletion(record.bestScore, parts.firstName, parts.lastName);
+      reportCourseCompletion(record.bestScore);
     }
   }, [record.bestScore, record.certName, record.certFirstName, record.certLastName]);
 
@@ -13865,13 +13856,6 @@ function TheFinalQuiz(props) {
   };
   var saveCertName = function(firstName, lastName) {
     var fullName = (firstName.trim() + " " + lastName.trim()).trim();
-    var profile = getStudentProfile();
-    saveStudentProfile({
-      studentId: profile.studentId,
-      firstName: firstName.trim(),
-      lastName: lastName.trim(),
-      country: profile.country || ""
-    });
     setRecord(function(prev) {
       var p = prev || {};
       return {
@@ -14589,12 +14573,16 @@ function ReviewsSection(props) {
   }), status = _status[0], setStatus = _status[1];
   var _error = useState(""), error = _error[0], setError = _error[1];
 
+  // A saved draft or a previous submission is never permission to publish a new edit.
+  var [publish, setPublish] = useState(false);
   var editReview = function() {
+    setPublish(false);
     setError("");
     setStatus("idle");
   };
 
   var update = function(field, value) {
+    if (field === "testimonial" && !value.trim()) setPublish(false);
     setError("");
     setDraft(function(prev) {
       var next = Object.assign({}, prev);
@@ -14624,8 +14612,8 @@ function ReviewsSection(props) {
       setError("Choose a star rating before submitting your review.");
       return;
     }
-    var permission = hasTestimonial ? "first_name" : "none";
-    var firstName = hasTestimonial ? String(publicName).trim() : "";
+    var permission = hasTestimonial && publish ? "first_name" : "none";
+    var firstName = permission === "first_name" ? String(publicName).trim() : "";
     if (permission === "first_name" && !firstName) {
       setError("Add your first name or nickname to publish your written review.");
       return;
@@ -14638,6 +14626,7 @@ function ReviewsSection(props) {
       usefulnessRating: Number(draft.usefulnessRating),
       improvement: String(draft.improvement || "").trim(),
       testimonial: String(draft.testimonial || "").trim(),
+      publishReview: permission === "first_name",
       quotePermission: permission,
       quoteFirstName: firstName
     };
@@ -14710,14 +14699,19 @@ function ReviewsSection(props) {
                 })),
               E("div", { "aria-hidden": hasRating || undefined, style: { color: "var(--inkMuted)", fontFamily: "var(--sans)", fontSize: 16, fontWeight: 700 } }, hasRating ? Number(draft.usefulnessRating) + " out of 5" : "Pick a rating"))),
             textField("testimonial", "What would you tell another student about this course?", "One or two sentences is plenty."),
-            hasTestimonial ? E("label", { htmlFor: "review-public-name", style: { display: "block", marginBottom: 26 } },
+            E("label", { style: { display: "flex", gap: 12, alignItems: "flex-start", fontFamily: "var(--sans)", lineHeight: 1.5, marginBottom: 20, cursor: "pointer" } },
+              E("input", { type: "checkbox", id: "review-publish", checked: publish, disabled: status === "sending",
+                style: { flexShrink: 0, width: 20, height: 20, margin: "2px 0", accentColor: "var(--primary)" },
+                onChange: function(event) { setPublish(event.target.checked); setError(""); } }),
+              "You may publish my written review and rating with my first name or nickname."),
+            publish ? E("label", { htmlFor: "review-public-name", style: { display: "block", marginBottom: 26 } },
               questionLabel("Your first name or nickname"),
               E("input", { id: "review-public-name", type: "text", maxLength: 80, autoComplete: "given-name", "aria-describedby": "review-publication-notice", value: publicName, onChange: function(event) { update("quoteFirstName", event.target.value); }, style: fieldStyle })) : null,
             textField("improvement", "What should we improve?", "Just for us. We won’t publish it."),
             error ? E("div", { role: "alert", style: { padding: "11px 13px", marginBottom: 14, borderRadius: 9, background: "#fdeaec", color: "#9f1d32", fontFamily: "var(--sans)", fontSize: 14, fontWeight: 700, lineHeight: 1.45 } }, error) : null,
-            E("p", { id: "review-publication-notice", style: { fontFamily: "var(--sans)", fontSize: 14, lineHeight: 1.6, color: "var(--inkSoft)", marginBottom: 18 } }, "Your rating counts toward the course average. Your written review will appear publicly with your first name or nickname. Your suggestions for improvement stay private."),
+            E("p", { id: "review-publication-notice", style: { fontFamily: "var(--sans)", fontSize: 14, lineHeight: 1.6, color: "var(--inkSoft)", marginBottom: 18 } }, "Your rating counts toward the course average. Leave the box unchecked to keep your review private or remove it from public view when you resubmit. Suggestions for improvement stay private. ", E(StudentPrivacyLink)),
             E("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 18px" } },
-              E(ActivityButton, { size: "large", disabled: status === "sending" || !hasRating, onClick: submitReview, style: { padding: "16px 26px", fontSize: 16, borderRadius: 12, background: status === "sending" || !hasRating ? "#9c9f9d" : "var(--ink)" } }, status === "sending" ? "Sending…" : (status === "error" ? "Try again" : (hasTestimonial ? "Post my review" : "Submit my rating"))),
+              E(ActivityButton, { size: "large", disabled: status === "sending" || !hasRating, onClick: submitReview, style: { padding: "16px 26px", fontSize: 16, borderRadius: 12, background: status === "sending" || !hasRating ? "#9c9f9d" : "var(--ink)" } }, status === "sending" ? "Sending…" : (status === "error" ? "Try again" : (hasTestimonial ? (publish ? "Post my review" : "Submit privately") : "Submit my rating"))),
               !hasRating ? E("span", { style: { fontFamily: "var(--sans)", fontSize: 14, color: "var(--inkMuted)" } }, "Choose a star rating to submit.") : null))),
     E(LessonRule, null),
     E(NextLessonGate, { onClick: function() { props.completeAndNavigate && props.completeAndNavigate("resources"); }, label: "Next: Resources" }));
@@ -16471,7 +16465,7 @@ function LLMExplorer() {
     if (requireEntry) {
       try {
         var saved = JSON.parse(localStorage.getItem(STUDENT_PROFILE_KEY) || "{}") || {};
-        return { firstName: saved.firstName || localStorage.getItem("llm-user-name") || "", country: saved.country || "" };
+        return { firstName: localStorage.getItem("llm-user-name") || "", country: saved.country || "" };
       } catch(e) {}
     }
     return { firstName: "", country: "" };
@@ -16485,7 +16479,12 @@ function LLMExplorer() {
   // attempts) until the endpoint confirms with "ok". A send failure never blocks entry.
   var sendSignup = function(payload) {
     try {
-      fetch(SIGNUP_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+      // Older local queues can contain retired registration fields.
+      var enrollment = {
+        eventType: "enrollment", registrationVersion: payload.registrationVersion,
+        studentId: payload.studentId, firstName: payload.firstName, country: payload.country
+      };
+      fetch(SIGNUP_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(enrollment) })
         .then(function(r) { return r.text(); })
         .then(function(t) { if (t.trim() === "ok") { try { localStorage.removeItem("llm-signup-pending"); } catch (e) {} } })
         .catch(function() {});
@@ -16788,8 +16787,9 @@ function LLMExplorer() {
             E("div", { className: "gate-form" },
               E("input", { type: "text", value: signup.firstName, onChange: setField("firstName"), onKeyDown: function(e) { if (e.key === "Enter") submitName(); }, placeholder: "First name or nickname", className: "gate-field gate-span2", "aria-label": "First name or nickname", autoComplete: "given-name" }),
               E(CountrySelect, { value: signup.country, onChange: function(country) { setSignup(function(prev) { return Object.assign({}, prev, { country: country }); }); } })),
-            E("p", { className: "gate-hint" }, "Your first name personalizes the course. Your country helps us understand where students are learning.",
-              E("br"), E("br"), "Your progress is saved in this browser. Use the same browser and device when you return."),
+            E("p", { className: "gate-hint" }, "You’re welcome to use a nickname. We record your first name or nickname and country to personalize the course and see where students are learning.",
+              E("br"), "Your progress is saved in this browser. Use the same browser and device when you return.",
+              E("br"), E(StudentPrivacyLink)),
             E("div", { className: "gate-go" },
               E("button", { type: "button", onClick: submitName, disabled: !signupValid }, "Let’s go", E("span", { "aria-hidden": true }, "→"))))),
         E("footer", { className: "gate-footer no-print" },
@@ -17088,6 +17088,8 @@ function LLMExplorer() {
   React.createElement(ResetProgressLink),
   /*#__PURE__*/React.createElement("span", { "aria-hidden": "true" }, "·"),
   /*#__PURE__*/React.createElement(UsingCourseLink, { onOpen: openUsingCourse }),
+  React.createElement("span", { "aria-hidden": "true" }, "·"),
+  React.createElement(StudentPrivacyLink, { footer: true }),
   React.createElement("span", { "aria-hidden": "true" }, "·"),
   React.createElement(LessonFeedback, { key: activeSection, lessonId: activeSection }),
   React.createElement("span", { "aria-hidden": "true" }, "·"),

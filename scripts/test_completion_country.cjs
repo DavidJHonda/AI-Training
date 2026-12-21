@@ -54,28 +54,30 @@ function fixture(completionRows) {
   const server = {
     console: {error() {}, log() {}},
     SpreadsheetApp: {getActiveSpreadsheet: () => spreadsheet, flush() { assert(locked); }},
-    MailApp: {sendEmail: (...args) => { assert(locked); emails.push(args); }},
+    MailApp: {sendEmail: (...args) => { assert(!locked); emails.push(args); }},
     ContentService: {MimeType: {TEXT: 'text'}, createTextOutput: text => ({setMimeType: () => text})},
     LockService: {getScriptLock: () => ({waitLock() { assert(!locked); locked = true; }, releaseLock() { locked = false; }})}
   };
   vm.createContext(server);
   vm.runInContext(backend, server);
   return {
-    spreadsheet, emails,
+    spreadsheet, emails, status: () => server.doGet({parameter:{action:"privacy_status"}}),
     sheet: () => spreadsheet.getSheetByName('Course Completions'),
     post: data => server.doPost({postData: {contents: JSON.stringify(data)}}),
     migrate: () => server.migrateCompletionSheet()
   };
 }
 
-const base = {eventType:'course_completed',completionPayloadVersion:2,completionId:'student:v1',studentId:'student',firstName:'Alex',lastName:'Taylor',country:'United States',score:88,courseVersion:'v1'};
+const base = {eventType:'course_completed',completionPayloadVersion:3,completionId:'student:v1',studentId:'student',firstName:'Alex',country:'United States',score:88,courseVersion:'v1'};
 
 // A new installation starts directly in the compact layout.
 let f = fixture(null);
 assert.equal(f.post(base), 'completion-ok');
 assert.deepEqual(f.sheet().rows[0], targetHeaders);
-assert.deepEqual(f.sheet().rows[1].slice(1), ['student','Alex','Taylor','United States',88,'student:v1','v1']);
-assert(f.emails[0][2].includes('Country: United States'));
+assert.deepEqual(f.sheet().rows[1].slice(1), ['student','Alex','','United States',88,'student:v1','v1']);
+assert.equal(f.status(), 'privacy-ready');
+assert.match(f.emails[0][2], /First name: Alex\nCountry: United States\nFinal score: 88%\nCompleted: ./);
+assert.doesNotMatch(f.emails[0].join(' '), /student|Taylor/i);
 const submittedAt = f.sheet().rows[1][0];
 assert.equal(f.post(base), 'completion-ok');
 assert.equal(f.sheet().rows.length, 2);
@@ -86,21 +88,27 @@ let empty = fixture([]);
 assert.equal(empty.migrate(), 'Initialized the empty Course Completions sheet.');
 assert.deepEqual(empty.sheet().rows[0], targetHeaders);
 
-// A country refresh and certificate-name correction update the same row without
-// changing completion date, score, ID, or version. A blank legacy retry cannot erase Country.
-assert.equal(f.post({...base,country:'Canada'}), 'completion-ok');
-assert.equal(f.sheet().rows[1][4], 'Canada');
+// Existing completions are immutable, including historical names and scores.
+const beforeRetry = JSON.stringify(f.sheet().rows);
+assert.equal(f.post({...base, firstName:'Changed', lastName:'Secret', country:'Canada', score:99}), 'completion-ok');
+assert.equal(JSON.stringify(f.sheet().rows), beforeRetry);
 assert.equal(f.emails.length, 1);
-assert.equal(f.post({...base,firstName:'Alexa',country:'Canada',score:99,courseVersion:'v2'}), 'completion-ok');
-assert.equal(f.sheet().rows.length, 2);
-assert.equal(f.sheet().rows[1][0], submittedAt);
-assert.deepEqual(f.sheet().rows[1].slice(1), ['student','Alexa','Taylor','Canada',88,'student:v1','v1']);
-assert.equal(f.emails.length, 2);
-assert.equal(f.post({...base,firstName:'Alexa',country:''}), 'completion-ok');
-assert.equal(f.sheet().rows[1][4], 'Canada');
+
+const previous = [submittedAt, 'student', 'Old', 'Surname', 'Canada', 88, 'student:v1', 'v1'];
+const older = fixture([targetHeaders,previous]);
+assert.equal(older.post(base), 'completion-ok');
+assert.deepEqual(older.sheet().rows, [targetHeaders,previous]);
+assert.equal(older.emails.length, 0);
+
+// Old tabs sent a certificate name instead of the enrollment nickname.
+const stale = fixture(null);
+stale.spreadsheet.sheets[0].appendRow([new Date(), 'Nick', 'student', 'Canada']);
+assert.equal(stale.post({...base, completionPayloadVersion:2, firstName:'Certificate', lastName:'Secret'}), 'completion-ok');
+assert.deepEqual(stale.sheet().rows[1].slice(2,4), ['Nick','']);
+assert.doesNotMatch(JSON.stringify(stale.emails), /Certificate|Secret|student/i);
 
 // Validation occurs before a row is appended.
-for (const invalid of [{...base,completionId:'low',score:79},{...base,completionId:'bad-country',country:'Atlantis'},{...base,completionId:'no-last',lastName:''}]) {
+for (const invalid of [{...base,completionId:'low',score:79},{...base,completionId:'bad-country',country:'Atlantis'},{...base,completionId:'no-first',firstName:''}]) {
   const before = JSON.stringify(f.sheet().rows);
   assert.equal(f.post(invalid), 'error');
   assert.equal(JSON.stringify(f.sheet().rows), before);
@@ -110,13 +118,17 @@ for (const invalid of [{...base,completionId:'low',score:79},{...base,completion
 const historicalDate = new Date('2026-08-01T12:00:00Z');
 const historical = [historicalDate,'old-student','Old','Name','Dallas','Texas',84,'old:v1','v1'];
 f = fixture([oldHeaders, historical]);
+assert.equal(f.post({...base,completionId:'old:v1'}), 'completion-ok');
+assert.deepEqual(f.sheet().rows, [oldHeaders, historical]);
 assert.equal(f.post(base), 'completion-ok');
-assert.deepEqual(f.sheet().rows[0], ['Completed At','Student ID','First Name','Last Name','City','State','Country','Final Score','Completion ID','Course Version']);
-assert.deepEqual(f.sheet().rows[1], [historicalDate,'old-student','Old','Name','Dallas','Texas','',84,'old:v1','v1']);
-assert.equal(f.sheet().rows[2][6], 'United States');
+assert.deepEqual(f.sheet().rows[0], oldHeaders.concat('Country'));
+assert.deepEqual(f.sheet().rows[1].slice(0,historical.length), historical);
+assert.deepEqual(f.sheet().rows[2].slice(1), ['student','Alex','','','',88,'student:v1','v1','United States']);
+assert.equal(f.post(base), 'completion-ok');
+assert.equal(f.sheet().rows.length,3);
 
-// Migration creates a full backup, deletes only City/State, and preserves every
-// completion date, certificate name, score, ID, version, and recorded Country.
+// Exercise the separate historical migration only on its original layout in memory.
+f = fixture([oldHeaders, historical]);
 const beforeMigration = f.sheet().rows.map(row => row.slice());
 const message = f.migrate();
 assert(message.startsWith('Course Completions cleaned up. Historical data is preserved in Course Completions backup '));
@@ -126,7 +138,7 @@ assert.deepEqual(backup.rows, beforeMigration);
 assert(backup.name.startsWith('Course Completions backup '));
 assert.deepEqual(f.sheet().rows[0], targetHeaders);
 assert.deepEqual(f.sheet().rows[1], [historicalDate,'old-student','Old','Name','',84,'old:v1','v1']);
-assert.deepEqual(f.sheet().rows[2].slice(1), ['student','Alex','Taylor','United States',88,'student:v1','v1']);
+assert.equal(f.sheet().rows.length, 2);
 const cleanRows = JSON.stringify(f.sheet().rows);
 assert.equal(f.migrate(), 'Course Completions is already clean. No columns removed.');
 assert.equal(f.spreadsheet.sheets.length, 3);
@@ -146,16 +158,16 @@ assert.equal(f.post(base), 'error');
 assert.equal(JSON.stringify(f.sheet().rows), beforeInvalidLayout);
 assert.throws(() => f.migrate(), /supported layout/);
 
-// The previous no-last-name schema still receives a Last Name and Country safely.
+// The oldest layout keeps its original columns without adding Last Name.
 const veryOldHeaders = ['Completed At','Student ID','First Name','City','State','Final Score','Completion ID','Course Version'];
 const veryOld = [historicalDate,'old-student','Old','Dallas','Texas',84,'old:v1','v1'];
 f = fixture([veryOldHeaders,veryOld]);
 assert.equal(f.post(base),'completion-ok');
-assert.deepEqual(f.sheet().rows[0], ['Completed At','Student ID','First Name','Last Name','City','State','Country','Final Score','Completion ID','Course Version']);
-assert.deepEqual(f.sheet().rows[1], [historicalDate,'old-student','Old','','Dallas','Texas','',84,'old:v1','v1']);
+assert.deepEqual(f.sheet().rows[0], veryOldHeaders.concat('Country'));
+assert.deepEqual(f.sheet().rows[1].slice(0,veryOld.length), veryOld);
+assert.deepEqual(f.sheet().rows[2].slice(1), ['student','Alex','','',88,'student:v1','v1','United States']);
 
-// If an old retry is already in flight, a newer v2 payload must retain and send
-// Country rather than being cleared by the first response.
+// Never replay a stored certificate field, including a name embedded in the old key.
 (async () => {
   const completionClient = frontend.slice(
     frontend.indexOf('const SIGNUP_ENDPOINT'),
@@ -177,33 +189,33 @@ assert.deepEqual(f.sheet().rows[1], [historicalDate,'old-student','Old','','Dall
   };
   vm.createContext(client);
   vm.runInContext(completionClient, client);
+  storage.set('llm-user-name', 'Nickname');
   storage.set('llm-student-profile', JSON.stringify({
     studentId: 'student', firstName: 'Alex', lastName: 'Taylor', country: 'Canada'
   }));
   storage.set('llm-completion-pending', JSON.stringify({
     eventType: 'course_completed', completionId: 'student:bstt-course-v1',
-    reportKey: 'legacy-report-key', studentId: 'student', firstName: 'Alex',
+    reportKey: 'student:bstt-course-v1:alex taylor:v2', studentId: 'student', firstName: 'Alex',
     lastName: 'Taylor', score: 88
   }));
   client.retryPendingCompletionReport();
   assert.equal(requests.length, 1);
-  client.reportCourseCompletion(88, 'Alex', 'Taylor');
+  client.reportCourseCompletion(88);
   const queued = JSON.parse(storage.get('llm-completion-pending'));
-  assert.equal(queued.completionPayloadVersion, 2);
+  assert.deepEqual(requests[0].payload, queued);
+  assert.equal(queued.completionPayloadVersion, 3);
+  assert.equal(queued.firstName, 'Nickname');
   assert.equal(queued.country, 'Canada');
+  assert.doesNotMatch(JSON.stringify(queued), /alex|taylor|lastName|reportKey/i);
   requests[0].resolve({text: async () => 'completion-ok'});
   await new Promise(resolve => setImmediate(resolve));
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(requests.length, 2);
-  assert.equal(requests[1].payload.reportKey, queued.reportKey);
-  assert.equal(requests[1].payload.country, 'Canada');
-  requests[1].resolve({text: async () => 'completion-ok'});
-  await new Promise(resolve => setImmediate(resolve));
-  await new Promise(resolve => setImmediate(resolve));
   assert.equal(storage.has('llm-completion-pending'), false);
-  assert.equal(storage.get('llm-completion-reported'), queued.reportKey);
-
-  console.log('PASS: completion Country, compact/legacy layouts, backup migration, names, IDs, scores, retries and validation');
+  assert.equal(storage.get('llm-completion-reported'), queued.completionId);
+  client.reportCourseCompletion(100);
+  storage.set('llm-completion-reported', queued.completionId + ':alex taylor:v2');
+  client.reportCourseCompletion(100);
+  assert.equal(requests.length, 1);
+  console.log('PASS: completion privacy, historical rows, layouts, backup migration, scores and sanitized retries');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
@@ -213,11 +225,12 @@ for (const value of ['=1+1', '+SUM(1,1)', '-1+1', '@SUM(1,1)']) {
   const safe = fixture(null);
   const payload = {...base, firstName:value, lastName:value, studentId:value, completionId:value, courseVersion:value};
   assert.equal(safe.post(payload), 'completion-ok');
-  for (const column of [1,2,3,6,7]) assert.equal(safe.sheet().rows[1][column], "'" + value);
+  assert.equal(safe.sheet().rows[1][3], "");
+  for (const column of [1,2,6,7]) assert.equal(safe.sheet().rows[1][column], "'" + value);
   assert.equal(safe.post(payload), 'completion-ok');
   assert.equal(safe.sheet().rows.length, 2, 'Escaped IDs still deduplicate');
   assert.equal(safe.emails.length, 1, 'Identical literal names do not trigger update emails');
   assert.equal(safe.post({...payload,firstName:'=2+2'}), 'completion-ok');
-  assert.equal(safe.sheet().rows[1][2], "'=2+2", 'Updates escape names too');
+  assert.equal(safe.sheet().rows[1][2], "'" + value, 'Duplicate writes leave names unchanged');
 }
-console.log('PASS: completion text is formula-safe on insert and update, with retry deduplication');
+console.log('PASS: completion text is formula-safe on insert, with retry deduplication');

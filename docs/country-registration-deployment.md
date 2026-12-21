@@ -1,5 +1,7 @@
 # Country registration and enrollment cleanup
 
+> **Historical instructions.** For the current [student privacy rollout](student-privacy-deployment.md), leave existing records and columns alone. Skip the earlier migration and publication steps below.
+
 The splash now requires a first name or nickname and a country selected from the searchable list. It starts with “Select your country” and no selection. United States appears once, first; the remaining entries are alphabetized. Typing alone does not count as a selection. The list includes the 249 ISO 3166-1 countries and territories, using English display names from Unicode/ICU. The code list comes from the public-domain IANA `iso3166.tab`; [ISO explains the country-code standard](https://www.iso.org/iso-3166-country-codes.html).
 
 `country-select.js` contains the list and accessible combobox. The matching allowlist is included in `google-apps-script.gs`, so that file remains a complete replacement for the deployed script. A regression test verifies that the two lists match.

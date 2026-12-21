@@ -56,7 +56,8 @@ assert.equal(f.post(base), 'ok');
 assert.deepEqual(f.sheet.rows[0], headers.concat('Country'));
 assert.deepEqual(f.sheet.rows[1], historical);
 assert.deepEqual(f.sheet.rows[2].slice(1), ['Nick', '', '', '', '', 'new-id', 'United States']);
-assert(f.emails[0][2].includes('United States'));
+assert.match(f.emails[0][2], /First name: Nick\nCountry: United States\nRegistered: ./);
+assert.doesNotMatch(f.emails[0].join(' '), /new-id|Student ID/);
 assert.equal(f.post({...base, country: 'Canada', studentId: 'other'}), 'ok');
 assert.equal(f.sheet.rows[0].filter(x => x === 'Country').length, 1);
 for (const data of [{...base, country: ''}, {...base, country: 'Atlantis'}, {...base, country: '=1+1'}, {...base, firstName: '  '}]) {
@@ -128,7 +129,7 @@ f.sheet.copyTo = () => { throw new Error('Backup unavailable'); };
 assert.throws(() => f.migrate(), /Backup unavailable/);
 assert.deepEqual(f.sheet.rows, [screenshotHeaders, historical]);
 
-// Local profile updates from certificate naming preserve country and older city/state.
+// The local registration profile stores only ID, nickname and country.
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) if (script[1].trim()) new vm.Script(script[1]);
 const storage = new Map();
@@ -139,8 +140,7 @@ const profileContext = {
 vm.createContext(profileContext);
 vm.runInContext(html.slice(html.indexOf('function saveStudentProfile('), html.indexOf('function getStudentProfile(')), profileContext);
 profileContext.saveStudentProfile({studentId: 'id', firstName: 'Nick', city: 'Dallas', state: 'Texas', country: 'United States'});
-profileContext.saveStudentProfile({studentId: 'id', firstName: 'Full', lastName: 'Name'});
-assert.deepEqual(JSON.parse(storage.get('profile')), {studentId:'id',firstName:'Full',lastName:'Name',city:'Dallas',state:'Texas',country:'United States'});
+assert.deepEqual(JSON.parse(storage.get('profile')), {studentId:'id',firstName:'Nick',country:'United States'});
 console.log('PASS: country list, validation, column migration, historical rows, legacy enrollment and profile preservation');
 
 // User-controlled strings must be written as literal spreadsheet text.

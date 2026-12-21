@@ -26,6 +26,15 @@ node scripts/test_course_screen_reader.cjs
 node scripts/test_pre_course_phone.cjs
 node scripts/test_phone_usability.cjs
 node scripts/test_student_privacy.cjs
+node scripts/test_registration_delivery.cjs
 ```
 
 After deployment, confirm the course, privacy page, a video and a download work on the public domain. A development path such as `/previews/pace-of-change-opening/opening-review.mp4` should return HTTP 404. Existing deployment URLs can still serve earlier output while Vercel retains those deployments. The [Vercel storage guide](https://vercel.com/docs/deployment-storage/optimize) explains how to check stored usage.
+
+## Checking registration without creating live records
+
+The embedded entry form saves the signup in the browser. The course page sends it after navigation. If the response is lost, the client retries with the same student ID. Apps Script checks that ID under the write lock and acknowledges an existing registration without appending another row or emailing again. A failed notification never invalidates a saved registration.
+
+Run `node scripts/test_country_registration.cjs` for the in-memory Apps Script checks. The browser delivery test above intercepts all submissions. Both tests leave Course Users untouched.
+
+Publish `google-apps-script.gs` as a new version of the existing web app before publishing the client. Keep its URL and permissions. No migration or record cleanup is needed. To confirm that the deployment includes the duplicate check, open the course's `SIGNUP_ENDPOINT` with `?action=enrollment_status`. It should return `enrollment-dedup-ready` without reading or writing the sheet.

@@ -268,6 +268,7 @@ function doGet(e) {
   var diagnostic = { stage: "request", startedAt: Date.now() };
   try {
     var params = e && e.parameter ? e.parameter : {};
+    if (params.action === "enrollment_status") return textResponse_("enrollment-dedup-ready");
     if (params.action === "privacy_status") return textResponse_("privacy-ready");
     if (params.action === "feedback_status") return textResponse_("feedback-ready");
     if (params.action === "contact_status") return textResponse_("contact-ready");
@@ -490,12 +491,15 @@ function recordEnrollment_(data) {
   }
   var firstName = clean_(data.firstName) || "Student";
   var studentId = clean_(data.studentId);
+  if (!studentId) throw new Error("Missing student ID");
 
-  // Serialize header creation and row writes. Email delivery stays outside the lock.
+  // Check and append under the same lock. A retry acknowledges the original
+  // registration without changing its details or sending another email.
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var enrollment = getEnrollmentSheet_();
+    var enrollment = getEnrollmentSheet_(studentId);
+    if (!enrollment) return;
     var values = new Array(enrollment.width).fill("");
     values[0] = new Date();
     values[1] = sheetText_(firstName);
@@ -511,11 +515,12 @@ function recordEnrollment_(data) {
   if (country) lines.push("Country: " + country);
   lines.push("Registered: " + values[0].toLocaleString());
 
-  MailApp.sendEmail(
-    NOTIFICATION_EMAIL,
-    "New course enrollment",
-    lines.join("\n")
-  );
+  try {
+    MailApp.sendEmail(NOTIFICATION_EMAIL, "New course enrollment", lines.join("\n"));
+  } catch (error) {
+    // The signup is already committed. A mail quota failure cannot undo it.
+    console.error("Registration saved but enrollment notification failed");
+  }
 }
 
 function enrollmentLayout_(sheet) {
@@ -542,10 +547,18 @@ function enrollmentLayout_(sheet) {
     retiredColumns: retiredColumns };
 }
 
-function getEnrollmentSheet_() {
+function findEnrollment_(layout, studentId) {
+  var count = layout.sheet.getLastRow() - 1;
+  if (count < 1) return null;
+  return layout.sheet.getRange(2, layout.studentIdColumn, count, 1)
+    .createTextFinder(studentId).matchEntireCell(true).matchCase(true).findNext();
+}
+
+function getEnrollmentSheet_(studentId) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   if (!sheet.getLastRow()) sheet.appendRow(["Timestamp", "First Name", "Student ID", "Country"]);
   var layout = enrollmentLayout_(sheet);
+  if (studentId && findEnrollment_(layout, studentId)) return null;
   if (clean_(layout.headers[layout.studentIdColumn - 1]) !== "Student ID") {
     sheet.getRange(1, layout.studentIdColumn).setValues([["Student ID"]]);
   }
@@ -593,11 +606,8 @@ function migrateEnrollmentSheet() {
 // use the enrollment nickname, never the certificate text.
 function enrollmentNickname_(studentId) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  var count = sheet.getLastRow() - 1;
-  if (count < 1) return "Student";
-  var layout = enrollmentLayout_(sheet);
-  var match = sheet.getRange(2, layout.studentIdColumn, count, 1)
-    .createTextFinder(studentId).matchEntireCell(true).findNext();
+  if (sheet.getLastRow() < 2) return "Student";
+  var match = findEnrollment_(enrollmentLayout_(sheet), studentId);
   return match ? clean_(sheet.getRange(match.getRow(), 2).getValues()[0][0]) || "Student" : "Student";
 }
 

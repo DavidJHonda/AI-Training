@@ -28,6 +28,7 @@ class Sheet {
       })),
       createTextFinder: value => ({
         matchEntireCell() { return this; },
+        matchCase() { return this; },
         findNext: () => {
           const offset = this.rows.slice(row - 1, row - 1 + height).findIndex(r => sheetLiteral(r[column - 1]) === value);
           return offset < 0 ? null : {getRow: () => row + offset};

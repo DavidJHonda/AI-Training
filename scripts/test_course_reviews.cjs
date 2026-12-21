@@ -23,6 +23,7 @@ class Sheet {
       setValues: values => values.forEach((r, i) => r.forEach((v, j) => { this.rows[row - 1 + i][col - 1 + j] = v; })),
       createTextFinder: value => ({
         matchEntireCell() { return this; },
+        matchCase() { return this; },
         findNext: () => {
           const offset = this.rows.slice(row - 1, row - 1 + height).findIndex(r => String(r[col - 1]).replace(/^'(?=[=+\-@])/, '') === value);
           return offset < 0 ? null : {getRow: () => row + offset};

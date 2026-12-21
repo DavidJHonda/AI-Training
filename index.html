@@ -1591,6 +1591,7 @@ const COURSE_SUBTITLE = "AI Predicts. You Decide.";
 const SIGNUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzk24DQcbSZ-QKgwCk_g8wQbtuQaTDgs0c31Gg8cD3oKOYp4_S4SWoIOAk3kjIerhbV/exec";
 const STUDENT_ID_KEY = "llm-student-id";
 const STUDENT_PROFILE_KEY = "llm-student-profile";
+const SIGNUP_PENDING_KEY = "llm-signup-pending";
 const COMPLETION_PENDING_KEY = "llm-completion-pending";
 const COMPLETION_REPORTED_KEY = "llm-completion-reported";
 const COMPLETION_VERSION = "bstt-course-v1";
@@ -1625,7 +1626,7 @@ function saveStudentProfile(payload) {
 function getStudentProfile() {
   var profile = {}, pending = {}, nickname = "";
   try { profile = JSON.parse(localStorage.getItem(STUDENT_PROFILE_KEY)) || {}; } catch (e) {}
-  try { pending = JSON.parse(localStorage.getItem("llm-signup-pending")) || {}; } catch (e) {}
+  try { pending = JSON.parse(localStorage.getItem(SIGNUP_PENDING_KEY)) || {}; } catch (e) {}
   try { nickname = localStorage.getItem("llm-user-name") || ""; } catch (e) {}
   // Older certificate edits overwrote profile.firstName, but never the entry nickname.
   return {
@@ -1633,6 +1634,53 @@ function getStudentProfile() {
     firstName: nickname || pending.firstName || "",
     country: profile.country || pending.country || ""
   };
+}
+
+async function postSignup(payload, signal) {
+  // Allowlist fields even for queues left by earlier versions of the course.
+  var response = await fetch(SIGNUP_ENDPOINT, {
+    method: "POST", signal: signal, keepalive: true,
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      eventType: "enrollment", registrationVersion: payload.registrationVersion,
+      studentId: payload.studentId, firstName: payload.firstName, country: payload.country
+    })
+  });
+  return response.ok && (await response.text()).trim() === "ok";
+}
+
+function startSignupDelivery() {
+  var timer, stopped = false, attempts = 0;
+  async function deliver() {
+    try {
+      var queued = localStorage.getItem(SIGNUP_PENDING_KEY);
+      if (!queued || stopped) return;
+      var signup = JSON.parse(queued);
+      if (!signup.studentId || signup.studentId !== getStudentProfile().studentId) return;
+      // A rapid reload must give the previous request time to finish.
+      var delay = Math.min(60000, (signup.retryAfter || 0) - Date.now());
+      if (delay > 0) {
+        timer = setTimeout(deliver, delay);
+        return;
+      }
+      signup.retryAfter = Date.now() + Math.min(60000, 20000 * ++attempts);
+      var sent = JSON.stringify(signup);
+      localStorage.setItem(SIGNUP_PENDING_KEY, sent);
+      var controller = new AbortController();
+      var timeout = setTimeout(function() { controller.abort(); }, 20000);
+      var confirmed = false;
+      try { confirmed = await postSignup(signup, controller.signal); }
+      catch (e) { /* A lost response is safe to retry with the same student ID. */ }
+      finally { clearTimeout(timeout); }
+      // A late response must never clear a new registration on a shared device.
+      if (localStorage.getItem(SIGNUP_PENDING_KEY) !== sent) return;
+      if (confirmed) localStorage.removeItem(SIGNUP_PENDING_KEY);
+      // After three retries leave the signup queued for a later course visit.
+      else if (!stopped && attempts < 4) deliver();
+    } catch (e) { /* Storage may be unavailable. Course access stays independent. */ }
+  }
+  deliver();
+  return function() { stopped = true; clearTimeout(timer); };
 }
 
 function completionReport(profile, score, completedAt) {
@@ -13321,7 +13369,7 @@ function certificateSeedName() {
   var first = "";
   try { first = localStorage.getItem("llm-user-name") || ""; } catch (e) {}
   try {
-    var pending = JSON.parse(localStorage.getItem("llm-signup-pending") || "null");
+    var pending = JSON.parse(localStorage.getItem(SIGNUP_PENDING_KEY) || "null");
     if (pending && typeof pending === "object") {
       if (!first && pending.firstName) first = String(pending.firstName);
     }
@@ -16476,33 +16524,13 @@ function LLMExplorer() {
   const [usingCourseOpen, setUsingCourseOpen] = useState(false);
   const illustrationTriggerRef = useRef(null);
   const usingCourseTriggerRef = useRef(null);
-  // Fail-open signup delivery: the queued payload is retried on each visit (max 3
-  // attempts) until the endpoint confirms with "ok". A send failure never blocks entry.
-  var sendSignup = function(payload) {
-    try {
-      // Older local queues can contain retired registration fields.
-      var enrollment = {
-        eventType: "enrollment", registrationVersion: payload.registrationVersion,
-        studentId: payload.studentId, firstName: payload.firstName, country: payload.country
-      };
-      fetch(SIGNUP_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(enrollment) })
-        .then(function(r) { return r.text(); })
-        .then(function(t) { if (t.trim() === "ok") { try { localStorage.removeItem("llm-signup-pending"); } catch (e) {} } })
-        .catch(function() {});
-    } catch (e) {}
-  };
+  // The entry iframe only queues the signup. Its parent navigates to /course,
+  // which owns delivery for both dialog and direct registrations.
   useEffect(function() {
-    if (sampleMode) return;
-    try {
-      var pending = localStorage.getItem("llm-signup-pending");
-      if (!pending) return;
-      var p = JSON.parse(pending);
-      p.attempts = (p.attempts || 0) + 1;
-      if (p.attempts > 3) { localStorage.removeItem("llm-signup-pending"); return; }
-      localStorage.setItem("llm-signup-pending", JSON.stringify(p));
-      sendSignup(p);
-    } catch (e) {}
-  }, []);
+    if (!hasName || sampleMode || (embeddedEntry && window.parent !== window) ||
+        new URLSearchParams(window.location.search).has("print")) return;
+    return startSignupDelivery();
+  }, [hasName, sampleMode, embeddedEntry]);
   useEffect(function() {
     if (!sampleMode) retryPendingCompletionReport();
   }, []);
@@ -16772,8 +16800,12 @@ function LLMExplorer() {
       try { localStorage.setItem("llm-user-name", payload.firstName); } catch(ex) {}
       saveStudentProfile(payload);
       if (!alreadyRegistered) {
-        try { localStorage.setItem("llm-signup-pending", JSON.stringify(payload)); } catch(ex) {}
-        sendSignup(payload);
+        try {
+          localStorage.setItem(SIGNUP_PENDING_KEY, JSON.stringify(payload));
+        } catch (e) {
+          // With no persistent queue, make one best-effort request before navigating.
+          postSignup(payload).catch(function() {});
+        }
       }
       setHasName(true);
       if (!returningLearner) setProgress(prev => ({ ...prev, activeSection: "welcome", visited: (prev.visited || []).includes("welcome") ? prev.visited : [...(prev.visited || []), "welcome"] }));

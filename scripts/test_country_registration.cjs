@@ -25,6 +25,16 @@ class Sheet {
   getRange(row, column, height = 1, width = 1) {
     return {
       getValues: () => Array.from({length: height}, (_, i) => Array.from({length: width}, (_, j) => this.rows[row - 1 + i]?.[column - 1 + j] ?? '')),
+      createTextFinder: value => ({
+        matchEntireCell(on) { assert.equal(on, true); return this; },
+        matchCase(on) { assert.equal(on, true); return this; },
+        findNext: () => {
+          assert(this.isLocked());
+          const index = this.rows.slice(row - 1, row - 1 + height)
+            .findIndex(r => String(r[column - 1]).replace(/^'(?=[=+\-@])/, '') === value);
+          return index < 0 ? null : {getRow: () => row + index};
+        }
+      }),
       setValues: values => values.forEach((valuesRow, i) => valuesRow.forEach((value, j) => {
         this.rows[row - 1 + i] ||= [];
         this.rows[row - 1 + i][column - 1 + j] = value;
@@ -38,6 +48,7 @@ function fixture(rows) {
   const sheet = new Sheet(rows), emails = [];
   const spreadsheet = {sheets: [sheet], getSheets() { return this.sheets; }};
   let locked = false;
+  sheet.isLocked = () => locked;
   const server = {
     console: {error() {}, log() {}},
     SpreadsheetApp: {getActiveSpreadsheet: () => spreadsheet, flush() { assert(locked); }},
@@ -48,7 +59,7 @@ function fixture(rows) {
   vm.createContext(server);
   vm.runInContext(backend, server);
   assert.deepEqual(Array.from(server.COURSE_COUNTRIES), names);
-  return {sheet, emails, spreadsheet, migrate: () => server.migrateEnrollmentSheet(), post: data => server.doPost({postData: {contents: JSON.stringify(data)}})};
+  return {sheet, emails, spreadsheet, server, migrate: () => server.migrateEnrollmentSheet(), post: data => server.doPost({postData: {contents: JSON.stringify(data)}})};
 }
 const base = {eventType: 'enrollment', registrationVersion: 2, firstName: 'Nick', studentId: 'new-id', country: 'United States'};
 let f = fixture([headers, historical]);
@@ -92,6 +103,47 @@ f = fixture([]);
 assert.equal(f.post(base), 'ok');
 assert.deepEqual(f.sheet.rows[0], ['Timestamp', 'First Name', 'Student ID', 'Country']);
 assert.deepEqual(f.sheet.rows[1].slice(1), ['Nick', 'new-id', 'United States']);
+
+// One registration per exact ID, independent of the nickname and country.
+const firstRows = JSON.stringify(f.sheet.rows);
+assert.equal(f.post({...base, firstName: 'Changed', country: 'Canada'}), 'ok');
+assert.equal(JSON.stringify(f.sheet.rows), firstRows);
+assert.equal(f.emails.length, 1);
+assert.equal(f.post({...base, studentId: 'new'}), 'ok');
+assert.equal(f.post({...base, studentId: '  '}), 'error');
+assert.equal(f.emails.length, 2);
+assert.equal(f.sheet.rows.length, 3);
+
+// An old duplicate pair must survive untouched, even on a legacy layout.
+for (const idHeader of ['Student ID', 'Certificate?', '']) {
+  const original = [[...headers.slice(0, 6), idHeader], historical, historical.slice()];
+  const old = fixture(original);
+  assert.equal(old.post({...base, studentId: 'old-id'}), 'ok');
+  assert.deepEqual(old.sheet.rows, original);
+  assert.equal(old.emails.length, 0);
+}
+
+const surge = fixture([]);
+assert.equal(surge.server.doGet({parameter:{action:'enrollment_status'}}), 'enrollment-dedup-ready');
+assert.equal(surge.sheet.rows.length, 0);
+let notifications = 0;
+surge.server.MailApp.sendEmail = () => {
+  if (++notifications > 100) throw Error('Mail quota exhausted');
+};
+for (let round = 0; round < 4; round++) {
+  for (let i = 0; i < 150; i++) {
+    assert.equal(surge.post({...base, studentId: 'student-' + i}), 'ok');
+  }
+}
+assert.equal(notifications, 150);
+assert.equal(surge.sheet.rows.length, 151);
+assert.equal(new Set(surge.sheet.rows.slice(1).map(row => row[2])).size, 150);
+const busy = fixture([]);
+busy.server.LockService.getScriptLock = () => ({waitLock() { throw Error('Busy'); }});
+assert.equal(busy.post(base), 'error');
+assert.equal(busy.sheet.rows.length, 0);
+assert.equal(busy.emails.length, 0);
+console.log('PASS: 600 submissions, 150 IDs, 150 rows, mail failures acknowledged, historical duplicates untouched');
 
 // Reproduce the screenshot's misleading G heading; keep UUIDs intact.
 const screenshotHeaders = ['Timestamp', 'First Name', 'Last Name', 'Email', 'City', 'State', 'Certificate?'];

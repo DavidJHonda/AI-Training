@@ -14,8 +14,9 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
   }
 }
 </script>
-<base id="course-base" href="./">
-<script>if (location.protocol !== "file:") document.getElementById("course-base").href = "/";</script>
+<!-- Give the browser's preload scanner the correct root on nested guest URLs. -->
+<base id="course-base" href="/">
+<script>if (location.protocol === "file:") document.getElementById("course-base").href = new URL("./", location.href).href;</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Keep the site out of search results for now. Delete this line when ready to be indexed. -->
 <meta name="robots" content="noindex, nofollow">

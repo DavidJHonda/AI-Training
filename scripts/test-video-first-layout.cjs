@@ -26,6 +26,7 @@ function loadCourse(html) {
     localStorage: { getItem: () => null, setItem() { throw Error('Rendering must not save progress'); } },
     setTimeout() {}, clearTimeout() {}, console,
   };
+  context.location = context.window.location;
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(root, 'group-exercises/what-is-ai/photo-descriptions.js'), 'utf8'), context);
   vm.runInContext(fs.readFileSync(path.join(root, 'group-activities-data.js'), 'utf8'), context);

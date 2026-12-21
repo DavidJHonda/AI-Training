@@ -85,5 +85,10 @@ class CourseServer(ThreadingHTTPServer):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8878)
+    parser.add_argument('--built', action='store_true', help='Serve only the output of node scripts/build-site.cjs')
     args = parser.parse_args()
+    if args.built:
+        ROOT = ROOT / CONFIG['outputDirectory']
+        if not (ROOT / 'index.html').is_file():
+            parser.error('Run node scripts/build-site.cjs first')
     CourseServer(('127.0.0.1', args.port), Handler).serve_forever()

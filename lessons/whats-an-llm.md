@@ -12,7 +12,17 @@ If you’ve used AI, you’ve probably used an app like ChatGPT, Claude, or Gemi
 
 **Teaching content:**
 
-Large: trained on huge amounts of text and code. Language: it reads, writes, summarizes, translates, and explains. Model: it predicts likely output from learned patterns.
+**Large**
+
+Contains a huge number of internal settings learned during training.
+
+**Language**
+
+Works with language to read, write, summarize, translate, and explain.
+
+**Model**
+
+A mathematical system that uses learned patterns to predict what comes next.
 
 ChatGPT is the app. The LLM is the engine.
 

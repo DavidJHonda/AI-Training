@@ -1,16 +1,49 @@
-const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),crypto=require('crypto'),path=require('path');
-const source=fs.readFileSync(path.join(__dirname,'..','google-apps-script.gs'),'utf8');
-function fixture(){const props={},cache={},sent=[];let fail=false,quota=100,released=0;
-const context={console:{error(){}},ContentService:{MimeType:{JSON:'json'},createTextOutput:v=>({value:v,setMimeType(){return this;}})},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){released++}})},PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]||null,setProperty:(k,v)=>props[k]=v,getProperties:()=>({...props}),deleteProperty:k=>delete props[k]})},CacheService:{getScriptCache:()=>({get:k=>cache[k]||null,put:(k,v)=>cache[k]=v})},Utilities:{DigestAlgorithm:{SHA_256:'sha256'},computeDigest:(_,text)=>crypto.createHash('sha256').update(text).digest(),base64EncodeWebSafe:b=>Buffer.from(b).toString('base64url')},MailApp:{getRemainingDailyQuota:()=>quota,sendEmail:(...args)=>{if(fail)throw Error('mail error');sent.push(args)}}};
-vm.createContext(context);vm.runInContext(source,context);
-return {context,props,cache,sent,setFail:v=>fail=v,setQuota:v=>quota=v,get released(){return released},post:data=>context.doPost({postData:{contents:JSON.stringify(data)}}).value};}
-const payload=()=>({eventType:'lesson_feedback',reportId:crypto.randomUUID(),clientId:crypto.randomUUID(),lessonId:'resources',lessonTitle:'Resources',message:'Broken example & a suggestion.',website:''});
-let f=fixture(),p=payload();assert.equal(f.context.doGet({parameter:{action:'feedback_status'}}).value,'feedback-ready');assert.equal(f.post(p),'feedback-ok');assert.equal(f.sent.length,1);assert.equal(f.sent[0][0],'besmarterthanthetool@gmail.com');assert(f.sent[0][2].includes(p.message));assert.equal(f.post(p),'feedback-ok');assert.equal(f.sent.length,1);assert.equal(f.post({...p,message:'Changed'}),'error');
-for(const bad of [{message:''},{message:'x'.repeat(2501)},{website:'bot'},{lessonTitle:'bad\nheader'},{clientId:''},{lessonId:'../bad'}])assert.equal(f.post({...payload(),...bad}),'error');assert.equal(f.sent.length,1);
-f=fixture();p=payload();f.setFail(true);assert.equal(f.post(p),'error');assert.equal(Object.keys(f.props).length,0);f.setFail(false);assert.equal(f.post(p),'feedback-ok');assert.equal(f.sent.length,1);assert.equal(f.released,2);
-f=fixture();const client=crypto.randomUUID();for(let i=0;i<5;i++)assert.equal(f.post({...payload(),clientId:client}),'feedback-ok');assert.equal(f.post({...payload(),clientId:client}),'error');
-f=fixture();f.props['lesson-feedback-budget']=JSON.stringify({day:new Date().toISOString().slice(0,10),count:50});assert.equal(f.post(payload()),'error');assert.equal(f.sent.length,0);
-f=fixture();f.setQuota(10);assert.equal(f.post(payload()),'error');assert.equal(f.sent.length,0);
-// Existing enrollment, completion and review dispatch remain intact.
-f=fixture();let dispatch=[];f.context.recordEnrollment_=()=>dispatch.push('enrollment');f.context.recordCompletion_=()=>dispatch.push('completion');f.context.recordReview_=()=>dispatch.push('review');assert.equal(f.post({}),'ok');assert.equal(f.post({eventType:'course_completed'}),'completion-ok');assert.equal(f.post({eventType:'review'}),'review-ok');assert.deepEqual(dispatch,['enrollment','completion','review']);
-console.log('PASS: feedback routing, fixed recipient, validation, deduplication, mail failure retry, limits, and existing POST routes.');
+const assert = require('node:assert/strict');
+const {randomUUID} = require('node:crypto');
+const fixture = require('./course-sheet-fixture.cjs');
+const payload = () => ({
+  eventType:'lesson_feedback', reportId:randomUUID(), clientId:randomUUID(),
+  lessonId:'resources', lessonTitle:'Resources', message:'Broken example & a suggestion.', website:''
+});
+let f = fixture(), p = payload();
+assert.equal(f.server.doGet({parameter:{action:'feedback_status'}}),'feedback-ready');
+assert.equal(f.post(p),'feedback-ok');
+const sheet = f.book.getSheetByName('Lesson Feedback');
+assert.deepEqual(sheet.rows[1].slice(1,5),[p.reportId,p.lessonId,p.lessonTitle,p.message]);
+assert(!JSON.stringify(sheet.rows).includes(p.clientId));
+assert.equal(f.post(p),'feedback-ok');
+assert.equal(f.post({...p,message:'Changed'}),'error');
+for (const bad of [{message:''},{message:'x'.repeat(2501)},{website:'bot'},{lessonTitle:'bad\nheader'},{clientId:''},{lessonId:'../bad'}]) {
+  assert.equal(f.post({...payload(),...bad}),'error');
+}
+assert.equal(sheet.rows.length,2);
+const legacy = fixture();
+legacy.props['lesson-feedback-sent:'+p.reportId] = JSON.stringify({hash:sheet.rows[1][5].slice('sha256-'.length)});
+assert.equal(legacy.post(p),'feedback-ok');
+assert.equal(legacy.post({...p,message:'Changed'}),'error');
+assert.equal(legacy.book.getSheets().length,1);
+const client = randomUUID();
+for(let i=0;i<5;i++) assert.equal(f.post({...payload(),clientId:client}),'feedback-ok');
+assert.equal(f.post({...payload(),clientId:client}),'error');
+for(let i=0;i<60;i++) assert.equal(f.post(payload()),'feedback-ok');
+assert.equal(f.post({...payload(),lessonTitle:'+example',message:'=1+1'}),'feedback-ok');
+assert.deepEqual(sheet.rows.at(-1).slice(3,5),["'+example","'=1+1"]);
+assert.equal(f.sent.length,0);
+assert.deepEqual(f.props,{});
+const append = sheet.appendRow;
+sheet.appendRow = () => {throw Error('unavailable');};
+p=payload();
+assert.equal(f.post(p),'error');
+sheet.appendRow = append;
+assert.equal(f.post(p),'feedback-ok');
+assert.equal(f.post(p),'feedback-ok');
+assert.equal(sheet.rows.filter(row => row[1]===p.reportId).length,1);
+sheet.rows[0][4]='Wrong column';
+assert.equal(f.post(payload()),'error');
+const dispatched=[];
+for (const fn of ['recordEnrollment_', 'recordCompletion_', 'recordReview_']) f.server[fn]=()=>dispatched.push(fn);
+assert.equal(f.post({}),'ok');
+assert.equal(f.post({eventType:'course_completed'}),'completion-ok');
+assert.equal(f.post({eventType:'review'}),'review-ok');
+assert.equal(dispatched.length,3);
+console.log('PASS: private feedback storage, no email quota, duplicate and legacy receipts, failed writes, rate limits, formula safety and routing');

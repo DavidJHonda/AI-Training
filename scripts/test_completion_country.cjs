@@ -77,12 +77,10 @@ assert.equal(f.post(base), 'completion-ok');
 assert.deepEqual(f.sheet().rows[0], targetHeaders);
 assert.deepEqual(f.sheet().rows[1].slice(1), ['student','Alex','','United States',88,'student:v1','v1']);
 assert.equal(f.status(), 'privacy-ready');
-assert.match(f.emails[0][2], /First name: Alex\nCountry: United States\nFinal score: 88%\nCompleted: ./);
-assert.doesNotMatch(f.emails[0].join(' '), /student|Taylor/i);
 const submittedAt = f.sheet().rows[1][0];
 assert.equal(f.post(base), 'completion-ok');
 assert.equal(f.sheet().rows.length, 2);
-assert.equal(f.emails.length, 1);
+assert.equal(f.emails.length, 0);
 
 // An existing but empty tab is initialized rather than rejected as malformed.
 let empty = fixture([]);
@@ -93,7 +91,7 @@ assert.deepEqual(empty.sheet().rows[0], targetHeaders);
 const beforeRetry = JSON.stringify(f.sheet().rows);
 assert.equal(f.post({...base, firstName:'Changed', lastName:'Secret', country:'Canada', score:99}), 'completion-ok');
 assert.equal(JSON.stringify(f.sheet().rows), beforeRetry);
-assert.equal(f.emails.length, 1);
+assert.equal(f.emails.length, 0);
 
 const previous = [submittedAt, 'student', 'Old', 'Surname', 'Canada', 88, 'student:v1', 'v1'];
 const older = fixture([targetHeaders,previous]);
@@ -230,7 +228,7 @@ for (const value of ['=1+1', '+SUM(1,1)', '-1+1', '@SUM(1,1)']) {
   for (const column of [1,2,6,7]) assert.equal(safe.sheet().rows[1][column], "'" + value);
   assert.equal(safe.post(payload), 'completion-ok');
   assert.equal(safe.sheet().rows.length, 2, 'Escaped IDs still deduplicate');
-  assert.equal(safe.emails.length, 1, 'Identical literal names do not trigger update emails');
+  assert.equal(safe.emails.length, 0, 'Identical literal names do not trigger update emails');
   assert.equal(safe.post({...payload,firstName:'=2+2'}), 'completion-ok');
   assert.equal(safe.sheet().rows[1][2], "'" + value, 'Duplicate writes leave names unchanged');
 }

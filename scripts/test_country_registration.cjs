@@ -67,8 +67,6 @@ assert.equal(f.post(base), 'ok');
 assert.deepEqual(f.sheet.rows[0], headers.concat('Country'));
 assert.deepEqual(f.sheet.rows[1], historical);
 assert.deepEqual(f.sheet.rows[2].slice(1), ['Nick', '', '', '', '', 'new-id', 'United States']);
-assert.match(f.emails[0][2], /First name: Nick\nCountry: United States\nRegistered: ./);
-assert.doesNotMatch(f.emails[0].join(' '), /new-id|Student ID/);
 assert.equal(f.post({...base, country: 'Canada', studentId: 'other'}), 'ok');
 assert.equal(f.sheet.rows[0].filter(x => x === 'Country').length, 1);
 for (const data of [{...base, country: ''}, {...base, country: 'Atlantis'}, {...base, country: '=1+1'}, {...base, firstName: '  '}]) {
@@ -108,10 +106,10 @@ assert.deepEqual(f.sheet.rows[1].slice(1), ['Nick', 'new-id', 'United States']);
 const firstRows = JSON.stringify(f.sheet.rows);
 assert.equal(f.post({...base, firstName: 'Changed', country: 'Canada'}), 'ok');
 assert.equal(JSON.stringify(f.sheet.rows), firstRows);
-assert.equal(f.emails.length, 1);
+assert.equal(f.emails.length, 0);
 assert.equal(f.post({...base, studentId: 'new'}), 'ok');
 assert.equal(f.post({...base, studentId: '  '}), 'error');
-assert.equal(f.emails.length, 2);
+assert.equal(f.emails.length, 0);
 assert.equal(f.sheet.rows.length, 3);
 
 // An old duplicate pair must survive untouched, even on a legacy layout.
@@ -126,16 +124,12 @@ for (const idHeader of ['Student ID', 'Certificate?', '']) {
 const surge = fixture([]);
 assert.equal(surge.server.doGet({parameter:{action:'enrollment_status'}}), 'enrollment-dedup-ready');
 assert.equal(surge.sheet.rows.length, 0);
-let notifications = 0;
-surge.server.MailApp.sendEmail = () => {
-  if (++notifications > 100) throw Error('Mail quota exhausted');
-};
 for (let round = 0; round < 4; round++) {
   for (let i = 0; i < 150; i++) {
     assert.equal(surge.post({...base, studentId: 'student-' + i}), 'ok');
   }
 }
-assert.equal(notifications, 150);
+assert.equal(surge.emails.length, 0);
 assert.equal(surge.sheet.rows.length, 151);
 assert.equal(new Set(surge.sheet.rows.slice(1).map(row => row[2])).size, 150);
 const busy = fixture([]);
@@ -143,7 +137,7 @@ busy.server.LockService.getScriptLock = () => ({waitLock() { throw Error('Busy')
 assert.equal(busy.post(base), 'error');
 assert.equal(busy.sheet.rows.length, 0);
 assert.equal(busy.emails.length, 0);
-console.log('PASS: 600 submissions, 150 IDs, 150 rows, mail failures acknowledged, historical duplicates untouched');
+console.log('PASS: 600 submissions, 150 IDs, 150 rows, no per-student email, historical duplicates untouched');
 
 // Reproduce the screenshot's misleading G heading; keep UUIDs intact.
 const screenshotHeaders = ['Timestamp', 'First Name', 'Last Name', 'Email', 'City', 'State', 'Certificate?'];

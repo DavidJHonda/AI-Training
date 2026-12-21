@@ -1,56 +1,43 @@
-# Lesson feedback
+# Daily course report and private lesson feedback
 
-Each lesson footer has a Report a problem control beside Copyright & Permissions.
-The shared modal includes the current lesson and a required message (up to 2,500
-characters). It sends directly to besmarterthanthetool@gmail.com through the
-existing Apps Script web app. No feedback sheet, student email, or email app is
-needed. Course Reviews and its existing data flow are unchanged.
+## Activate in the course owner's Google account
 
-## Activate
+1. In **Course Users → Extensions → Apps Script**, replace the existing `Code.gs` with the full [course script](../google-apps-script.gs) and save. Keep registration as the first tab. Only the course team should have access to the workbook, including the new feedback tab.
+2. Select **installDailyCourseReport** in the editor, click **Run** once, and review Google's authorization prompt. It uses Sheets, email and time triggers. Confirm that **Lesson Feedback** appears at the end of the workbook and **Triggers** shows one time-driven **sendDailyCourseReport**. Running setup twice as the same owner keeps the existing trigger. Setup sends no email and changes no student rows.
+3. Under **Deploy → Manage deployments**, edit the existing course web app, choose **New version**, and deploy. Keep the same URL, execution identity and access. No migration or cleanup is needed. Never run either migration for this release.
+4. Open the [read-only deployment check](https://script.google.com/macros/s/AKfycbzk24DQcbSZ-QKgwCk_g8wQbtuQaTDgs0c31Gg8cD3oKOYp4_S4SWoIOAk3kjIerhbV/exec?action=report_status). Expect `daily-report-v1`. This verifies the deployed code only. Check the trigger separately because it runs the saved editor code. Publish the updated privacy page with the rollout.
+5. To verify delivery immediately, run **sendDailyCourseReport** once. It sends the previous day's actual aggregate report to the course inbox and counts as that day's send. Otherwise check the inbox and **Executions** after the next scheduled run.
 
-1. Update the existing Apps Script project with google-apps-script.gs.
-2. Update its existing web-app deployment to a new version, preserving the current
-   URL and execution/access settings. Use the account already authorized to send
-   enrollment emails; approve MailApp authorization if Google requests it.
-3. Check the web-app URL with `?action=feedback_status`; it should return
-   `feedback-ready`.
-4. Publish index.html after the script update.
-5. Submit one clearly labeled test report and confirm receipt in the mailbox.
-   Then check that a normal signup and the existing review flow still work.
+The [Google clock trigger](https://developers.google.com/apps-script/reference/script/clock-trigger-builder) targets 8 a.m. in America/Chicago, approximately 15 minutes either side. Only the owner should install it. A successful send records the report date. A failed send can be retried that day from the editor. If a run fails after Google accepts mail, check the inbox before retrying. No web request can trigger a report. To stop delivery, remove the owner's report trigger.
 
-This work has been tested locally with mocked Google services and mocked browser
-responses. Live email delivery requires the deployment and mailbox check above.
-The frontend checks capability before posting, avoiding the older handler's
-unknown-event enrollment fallback. A successful UI response means MailApp accepted
-the send, not independent confirmation of inbox delivery.
+## What the report counts
 
-## Limits and retries
+Both periods end at the start of today in Central time. The email shows yesterday and cumulative totals through yesterday. Repeated IDs count once on their earliest recorded date. Rows missing an ID or a usable timestamp are excluded. The report does not rewrite any records.
 
-The email recipient is fixed server-side. Validation and a hidden honeypot reject
-invalid submissions. A script-property counter limits feedback to 50 emails per
-UTC day and leaves at least ten recipients of the shared MailApp quota available.
-A best-effort browser-ID cache limit allows five submissions per hour. This is
-basic abuse protection, not authenticated user identification or a CAPTCHA.
+- Registrations count browser-generated student IDs. A new browser may generate another ID. The top five countries and country count use recognized registration countries.
+- Completions count completion IDs recorded when students make certificates. The passing average uses scores from 80 through 100.
+- Reviews use original submission dates and current ratings of one through five, including private ratings.
+- Lesson feedback counts saved report IDs. The email links to the private tab. Student names, IDs, comments and individual records stay out of the report. Previously emailed feedback stays in the mailbox.
 
-A script lock serializes checks and sends. Script properties retain request IDs,
-payload hashes, and timestamps for retry deduplication; they do not retain message
-text. Receipts older than 24 hours are pruned after successful submissions. The
-browser keeps the same request ID when retrying an unchanged message. As with any
-email side effect, a failure after MailApp accepts a message but before recording
-its receipt can still result in a duplicate. There are no automatic send retries.
+## Feedback and contact
 
-A failed/unsupported request preserves the typed message. Closing and reopening
-the modal on the same lesson retains an unsent draft. Navigating to another lesson
-starts a new draft for that lesson. Success is displayed only for `feedback-ok`.
+Lesson Feedback saves the submission time, a report ID, lesson ID, lesson title, message and a receipt used to recognize retries. It does not request a student email, associate a registration ID or save the browser rate-limit ID in the sheet. Existing emailed receipts are honored during rollout. The request size limit, honeypot and best-effort limit of five new submissions per browser ID per hour remain. The old 50-message daily email cap is gone. Contact Us continues to send immediately under its [existing limits](contact-form.md).
 
-## Local verification
+The browser checks `feedback_status` before sending and waits for `feedback-ok`. A failed response preserves the draft on the same lesson. Retrying the unchanged message reuses its ID. The script checks for a prior receipt under the same lock as the append. Reusing the ID for different content fails.
 
-Run `node scripts/test-lesson-feedback.cjs` from the project. It mocks Apps Script
-services and verifies routing, fixed recipient, validation, duplicate suppression,
-failed-send retry, quota/rate limits, and existing enrollment/review/completion
-routes. No real email is sent.
+## Controlled verification
 
-Browser checks covered Resources and Evaluation Matters lesson identification,
-keyboard focus and Escape, reopening drafts, unsupported deployment protection,
-failed submission and retry, success, and a 390px mobile viewport. All requests
-were intercepted; live delivery was not exercised.
+Run these from the repository root. The local surge test uses only a new temporary workbook with synthetic rows. The spreadsheet library is installed under ignored temporary files and is never shipped to students.
+
+```sh
+node scripts/test_daily_report.cjs
+node scripts/test-lesson-feedback.cjs
+node scripts/test-contact.cjs
+npm install --prefix tmp/course-surge --ignore-scripts xlsx@0.18.5
+NODE_PATH=./tmp/course-surge/node_modules node scripts/test_course_surge.cjs
+node scripts/build-surge-test.cjs
+```
+
+Eight concurrent workers submit each of four event types twice for 48 synthetic students. The test reopens the file and checks all 192 distinct records, including their IDs, after 384 requests. It simulates Apps Script locks locally. Google execution limits and latency require a separate hosted check.
+
+For the Google check, use a **new, blank** Google Sheet named **Course Surge Test**. Paste only the generated `tmp/CourseSurgeTest.gs` into that spreadsheet's Apps Script editor. Save and run **runCourseSurgeTest**. Return to the sheet and leave the dialog open. Do not deploy or schedule this test. It checks the workbook name, initial emptiness and bound ID, and has no mail or migration code. It submits 32 synthetic calls in four groups of eight using [Google's asynchronous script runner](https://developers.google.com/apps-script/guides/html/communication). Look for PASS, the observed peak overlap and elapsed time, plus four unique rows on each tab. This exercises Google writes and locking. It does not measure public web app startup or guarantee capacity for a newsletter campaign.

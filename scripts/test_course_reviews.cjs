@@ -119,7 +119,7 @@ assert.equal(post({...completion, firstName: 'Corrected'}), 'completion-ok');
 assert.deepEqual(sheets['Course Completions'].rows[1].slice(2,4), ['Test','']);
 assert.equal(post({...completion, completionId: 'failed', score: 70}), 'error');
 assert.equal(sheets['Course Completions'].rows.length, 2);
-assert.equal(emails.length, 2);
+assert.equal(emails.length, 0, 'Enrollment and completion use the daily report');
 assert.equal(locked, false);
 
 // Public endpoint tests use synthetic rows only in memory, never on the course page.

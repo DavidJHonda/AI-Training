@@ -1,5 +1,6 @@
 // Run against scripts/serve-site.py. All form submissions are captured locally.
 const assert = require('node:assert/strict');
+const fixture = require('./course-sheet-fixture.cjs');
 const { chromium } = require('playwright');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8796';
 
@@ -8,12 +9,23 @@ async function check(browser, width) {
     viewport: {width, height: 850}, hasTouch: width < 600, reducedMotion: 'reduce'
   });
   const posts = [], errors = [];
+  const backend = fixture();
+  let lostReply = true;
   context.on('page', p => p.on('pageerror', e => errors.push(e.message)));
   await context.route('**/*', route => {
     const r = route.request();
+    const cors = {'access-control-allow-origin':'*'};
+    if (r.method() === 'GET' && r.url().endsWith('?action=feedback_status')) {
+      return route.fulfill({headers:cors,body:backend.server.doGet({parameter:{action:'feedback_status'}})});
+    }
     if (!['GET','HEAD'].includes(r.method())) {
       const payload = r.postDataJSON();
       posts.push(payload);
+      if (payload.eventType === 'lesson_feedback') {
+        const body = backend.post(payload);
+        if (lostReply) { lostReply = false; return route.abort(); }
+        return route.fulfill({headers:cors,body});
+      }
       const body = {course_completed:'completion-ok', review:'review-ok', enrollment:'ok'}[payload.eventType];
       return route.fulfill({status:body ? 200 : 400, body:body || 'error'});
     }
@@ -44,6 +56,11 @@ async function check(browser, width) {
     await page.locator('.course-footer a[href="/privacy"]').press('Enter');
     await page.getByRole('heading',{name:'Student Privacy',level:1}).waitFor();
     assert.equal(await page.getByRole('heading', {level:2}).count(), 7);
+    const privacy = await page.locator('main').innerText();
+    assert.match(privacy, /daily email summarizes participation/);
+    assert.match(privacy, /Lesson Feedback saves your message/);
+    assert.match(privacy, /Contact Us emails your message/);
+    assert.doesNotMatch(privacy, /receive registration and completion notices/);
     await fits(page);
     await page.getByRole('link',{name:/Ask a question/}).press('Enter');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'requests');
@@ -69,6 +86,23 @@ async function check(browser, width) {
     await page.getByRole('button',{name:/Reset Progress/}).press('Enter');
     assert.match(await page.getByRole('dialog').innerText(), /won’t delete records or reviews/);
     await button('Cancel').press('Enter');
+    await navigate('resources');
+    await button('Lesson Feedback').press('Enter');
+    const message = page.locator('#lesson-feedback-message');
+    await message.fill('Private feedback test');
+    await button('Send feedback').press('Enter');
+    await page.locator('.lesson-feedback-error').waitFor();
+    assert.equal(await message.inputValue(),'Private feedback test');
+    await button('Send feedback').press('Enter');
+    await page.getByText('Thanks! Your feedback has been sent.').waitFor();
+    const feedbackPosts = posts.filter(p=>p.eventType==='lesson_feedback');
+    assert.equal(feedbackPosts.length,2);
+    assert.deepEqual(feedbackPosts[0],feedbackPosts[1]);
+    assert.equal(feedbackPosts[0].lessonId,'resources');
+    assert(!('studentId' in feedbackPosts[0]));
+    assert.equal(backend.book.getSheetByName('Lesson Feedback').rows.length,2);
+    assert.equal(backend.sent.length,0);
+    await page.keyboard.press('Escape');
 
     await page.evaluate(() => localStorage.setItem('final-exam',JSON.stringify({bestScore:88, attempts:1})));
     await navigate('whatyoulearned');
@@ -129,7 +163,7 @@ async function check(browser, width) {
     assert.equal(await page.evaluate(() => localStorage.getItem('final-exam')),null);
     assert.equal(posts.length,beforeReset);
     assert.deepEqual(errors,[]);
-    console.log('PASS', width, 'privacy links, contact, reset, local certificate, private review, publication and withdrawal');
+    console.log('PASS', width, 'privacy links, contact, feedback retry, reset, local certificate, private review, publication and withdrawal');
   } finally {
     await context.close();
   }

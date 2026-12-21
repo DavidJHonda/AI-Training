@@ -9,7 +9,7 @@ Update the existing Apps Script web app first. The previous handler expects both
 3. Choose **Deploy → Manage deployments**. Select the active web app whose URL matches the course endpoint below, click the edit pencil, choose **New version**, and click **Deploy**. Keep the existing execution and access settings. See [Google’s deployment guide](https://developers.google.com/apps-script/concepts/deployments).
 4. Open the [read-only privacy status check](https://script.google.com/macros/s/AKfycbzk24DQcbSZ-QKgwCk_g8wQbtuQaTDgs0c31Gg8cD3oKOYp4_S4SWoIOAk3kjIerhbV/exec?action=privacy_status) in a private browser window. It should return exactly `privacy-ready`. This request reads no student records, creates no rows and sends no email. If you get a sign-in prompt or another response, check the active deployment, version and access settings before releasing the website.
 
-**No migration, spreadsheet edits or triggers are needed.** Leave all tabs, columns, records and historical email alone. Do not click Run or run `migrateEnrollmentSheet` or `migrateCompletionSheet`. The older deployment notes describe prior migrations.
+**Leave all existing student rows and historical emails alone.** Follow the [daily report setup](lesson-feedback.md) to install the reporting trigger and create the private feedback tab. Do not run `migrateEnrollmentSheet` or `migrateCompletionSheet`.
 
 ## Release the website
 
@@ -19,7 +19,7 @@ Update the existing Apps Script web app first. The previous handler expects both
 
 ## What changes for new activity
 
-- Enrollment and completion notifications include the registration name, country and date. Completion notices include the score. Neither email includes the student ID or certificate name.
+- The daily email summarizes activity without individual registration or completion notices. Lesson Feedback stores private messages in the spreadsheet. Contact Us still sends immediately by email.
 - The course reports completion when a passing student first makes a certificate. Registration nickname, country, score, timestamp, version and IDs remain in the sheet. The existing **Last Name** column stays blank on new rows. A duplicate completion ID leaves the original row untouched. On very old sheets without Country the next new record adds a Country header at the right edge.
 - Earlier versions may still transmit certificate fields from open tabs. The new handler ignores them and uses the enrollment nickname for old requests, or “Student” when unavailable. The new website rebuilds queued completion requests without certificate names.
 - Existing reviews retain their prior visibility. New submissions and edits require an explicit checked box to publish text with a name. Older forms without that signal submit privately. Resubmitting unchecked withdraws a public review. All submitted stars still count toward the average.
@@ -30,6 +30,8 @@ Update the existing Apps Script web app first. The previous handler expects both
 With Playwright available to Node, Chrome installed and `python3 scripts/serve-site.py --port 8796` running in a second terminal, run the following from the repository root.
 
 ```sh
+node scripts/test_daily_report.cjs
+node scripts/test-lesson-feedback.cjs
 node scripts/test_country_registration.cjs
 node scripts/test_completion_country.cjs
 node scripts/test_course_reviews.cjs

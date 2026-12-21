@@ -10,6 +10,9 @@
 var NOTIFICATION_EMAIL = "besmarterthanthetool@gmail.com";
 var COMPLETIONS_SHEET_NAME = "Course Completions";
 var REVIEWS_SHEET_NAME = "Reviews";
+var FEEDBACK_SHEET_NAME = "Lesson Feedback";
+var FEEDBACK_HEADERS = ["Submitted At", "Report ID", "Lesson ID", "Lesson", "Message", "Receipt"];
+var REPORT_ZONE = "America/Chicago";
 
 // Same country labels as country-select.js. Legacy enrollments may omit country.
 var COURSE_COUNTRIES = [
@@ -269,6 +272,7 @@ function doGet(e) {
   try {
     var params = e && e.parameter ? e.parameter : {};
     if (params.action === "enrollment_status") return textResponse_("enrollment-dedup-ready");
+    if (params.action === "report_status") return textResponse_("daily-report-v1");
     if (params.action === "privacy_status") return textResponse_("privacy-ready");
     if (params.action === "feedback_status") return textResponse_("feedback-ready");
     if (params.action === "contact_status") return textResponse_("contact-ready");
@@ -295,7 +299,7 @@ function getPublicReviews_(params, diagnostic) {
   var ratingTotal = 0;
   var ratingSum = 0;
   // Read one snapshot without queuing behind submissions, other readers, or
-  // certificate emails. Writers serialize with each other and update each review
+  // contact emails. Writers serialize with each other and update each review
   // in one range operation, so rating, text, and permission are not split writes.
   // A public read must not create a sheet or change its sharing settings.
   diagnostic.stage = "read";
@@ -363,7 +367,7 @@ function doPost(e) {
       return textResponse_("contact-ok");
     }
     if (data.eventType === "lesson_feedback") {
-      sendLessonFeedback_(data);
+      recordLessonFeedback_(data);
       return textResponse_("feedback-ok");
     }
     if (data.eventType === "course_completed") {
@@ -394,8 +398,28 @@ function parseRequest_(e) {
   return data;
 }
 
-// Feedback uses email only. Small fixed-recipient limits preserve the shared mail quota.
-function sendLessonFeedback_(data) {
+function feedbackSheet_(book, create) {
+  var sheet = book.getSheetByName(FEEDBACK_SHEET_NAME);
+  if (!sheet && !create) return null;
+  if (!sheet) sheet = book.insertSheet(FEEDBACK_SHEET_NAME, book.getSheets().length);
+  if (sheet.getSheetId() === book.getSheets()[0].getSheetId()) {
+    throw new Error("Keep the registration tab first.");
+  }
+  if (!sheet.getLastRow() && create) {
+    sheet.appendRow(FEEDBACK_HEADERS);
+    sheet.setFrozenRows(1);
+    sheet.setColumnWidth(5, 440);
+    sheet.getRange("E:E").setWrap(true);
+  }
+  if (sheet.getLastRow() && (sheet.getLastColumn() !== FEEDBACK_HEADERS.length ||
+      JSON.stringify(sheet.getRange(1, 1, 1, FEEDBACK_HEADERS.length).getValues()[0]) !== JSON.stringify(FEEDBACK_HEADERS))) {
+    throw new Error("Check the Lesson Feedback headers before saving.");
+  }
+  return sheet;
+}
+
+// The row is also the receipt. A reply lost after flush can be retried safely.
+function recordLessonFeedback_(data) {
   var id = typeof data.reportId === "string" ? data.reportId : "";
   var client = typeof data.clientId === "string" ? data.clientId : "";
   var lessonId = typeof data.lessonId === "string" ? data.lessonId : "";
@@ -408,32 +432,33 @@ function sendLessonFeedback_(data) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var properties = PropertiesService.getScriptProperties();
-    var now = Date.now(), prefix = "lesson-feedback-sent:";
-    // Bounded receipts protect retries after a lost response; no message text is stored.
-    var receipt = properties.getProperty(prefix + id);
-    if (receipt) {
-      var previous = JSON.parse(receipt);
-      if (previous.hash !== hash) throw new Error("Feedback request changed");
+    // Honor receipts for messages already emailed just before the rollout.
+    var legacy = PropertiesService.getScriptProperties().getProperty("lesson-feedback-sent:" + id);
+    if (legacy) {
+      if (JSON.parse(legacy).hash !== hash) throw new Error("Feedback request changed");
       return;
     }
-    var day = new Date(now).toISOString().slice(0,10);
-    var budget = JSON.parse(properties.getProperty("lesson-feedback-budget") || "{}");
-    if (budget.day !== day) budget = { day: day, count: 0 };
+    // A digest may start with a minus sign. A stable prefix keeps it literal.
+    var receipt = "sha256-" + hash;
+    var sheet = feedbackSheet_(SpreadsheetApp.getActiveSpreadsheet(), true);
+    var count = sheet.getLastRow() - 1;
+    var found = count && sheet.getRange(2, 2, count, 1).createTextFinder(id)
+      .matchEntireCell(true).matchCase(true).findNext();
+    if (found) {
+      if (sheet.getRange(found.getRow(), 6).getValue() !== receipt) throw new Error("Feedback request changed");
+      return;
+    }
+    var now = Date.now();
     var cache = CacheService.getScriptCache();
     var rateKey = "lesson-feedback-client:" + client;
     var rate = JSON.parse(cache.get(rateKey) || "{}");
     if (!rate.until || rate.until <= now) rate = { until: now + 3600000, count: 0 };
-    if (budget.count >= 50 || rate.count >= 5 || MailApp.getRemainingDailyQuota() <= 10) throw new Error("Feedback sending limit reached");
-    MailApp.sendEmail(NOTIFICATION_EMAIL, "Course feedback: " + title,
-      "Lesson: " + title + "\nLesson ID: " + lessonId + "\nReport ID: " + id + "\n\n" + message);
-    properties.setProperty(prefix + id, JSON.stringify({ at: now, hash: hash }));
-    budget.count++; properties.setProperty("lesson-feedback-budget", JSON.stringify(budget));
-    rate.count++; cache.put(rateKey, JSON.stringify(rate), Math.max(1, Math.ceil((rate.until - now) / 1000)));
-    var all = properties.getProperties();
-    Object.keys(all).forEach(function(key) {
-      if (key.indexOf(prefix) === 0 && JSON.parse(all[key]).at < now - 86400000) properties.deleteProperty(key);
-    });
+    if (rate.count >= 5) throw new Error("Feedback sending limit reached");
+    sheet.appendRow([new Date(now), sheetText_(id), sheetText_(lessonId), sheetText_(title),
+      sheetText_(message), receipt]);
+    SpreadsheetApp.flush();
+    rate.count++;
+    cache.put(rateKey, JSON.stringify(rate), Math.max(1, Math.ceil((rate.until - now) / 1000)));
   } finally { lock.releaseLock(); }
 }
 
@@ -494,7 +519,7 @@ function recordEnrollment_(data) {
   if (!studentId) throw new Error("Missing student ID");
 
   // Check and append under the same lock. A retry acknowledges the original
-  // registration without changing its details or sending another email.
+  // registration without changing its details.
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -509,17 +534,6 @@ function recordEnrollment_(data) {
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
-  }
-
-  var lines = ["First name: " + firstName];
-  if (country) lines.push("Country: " + country);
-  lines.push("Registered: " + values[0].toLocaleString());
-
-  try {
-    MailApp.sendEmail(NOTIFICATION_EMAIL, "New course enrollment", lines.join("\n"));
-  } catch (error) {
-    // The signup is already committed. A mail quota failure cannot undo it.
-    console.error("Registration saved but enrollment notification failed");
   }
 }
 
@@ -650,12 +664,6 @@ function recordCompletion_(data) {
   } finally {
     lock.releaseLock();
   }
-
-  var lines = ["First name: " + firstName];
-  if (country) lines.push("Country: " + country);
-  lines.push("Final score: " + score + "%");
-  lines.push("Completed: " + completedAt.toLocaleString());
-  MailApp.sendEmail(NOTIFICATION_EMAIL, "Course completed", lines.join("\n"));
 }
 
 function completionLayout_(sheet) {
@@ -883,4 +891,153 @@ function clean_(value) {
 function textResponse_(value) {
   return ContentService.createTextOutput(value)
     .setMimeType(ContentService.MimeType.TEXT);
+}
+
+// Run once as the course owner in the spreadsheet-bound editor. This function
+// never sends mail and never calls either of the historical migrations.
+function installDailyCourseReport() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var book = SpreadsheetApp.getActiveSpreadsheet();
+    var first = book.getSheets()[0];
+    if (first.getLastRow()) enrollmentLayout_(first);
+    feedbackSheet_(book, true);
+    SpreadsheetApp.flush();
+    var installed = ScriptApp.getProjectTriggers().some(function(trigger) {
+      return trigger.getHandlerFunction() === "sendDailyCourseReport" &&
+        trigger.getEventType() === ScriptApp.EventType.CLOCK;
+    });
+    if (!installed) {
+      ScriptApp.newTrigger("sendDailyCourseReport").timeBased()
+        .atHour(8).nearMinute(0).everyDays(1).inTimezone(REPORT_ZONE).create();
+    }
+    console.log("Daily course report scheduled around 8 a.m. Central.");
+  } finally { lock.releaseLock(); }
+}
+
+// Establish both Central midnights independently, including 23- and 25-hour days.
+function reportPeriod_(now) {
+  var today = Utilities.formatDate(now, REPORT_ZONE, "yyyy-MM-dd");
+  var end = Utilities.parseDate(today, REPORT_ZONE, "yyyy-MM-dd");
+  var yesterday = Utilities.formatDate(new Date(end.getTime() - 12 * 3600000), REPORT_ZONE, "yyyy-MM-dd");
+  return { day: yesterday, start: Utilities.parseDate(yesterday, REPORT_ZONE, "yyyy-MM-dd"), end: end };
+}
+
+// Read only the columns needed for aggregation. Historical duplicate IDs count
+// once on their earliest date even if a tab has been sorted in reverse order.
+function reportRows_(sheet, idColumn, valueColumn, period, visit) {
+  var count = sheet.getLastRow() - 1;
+  if (count < 1) return;
+  function column(number) { return sheet.getRange(2, number, count, 1).getValues(); }
+  var dates = column(1), ids = column(idColumn), values = valueColumn ? column(valueColumn) : null;
+  var earliest = new Map();
+  dates.forEach(function(row, index) {
+    var id = clean_(ids[index][0]);
+    var date = row[0];
+    if (!id || !date) return;
+    if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      date = Utilities.parseDate(date, REPORT_ZONE, "yyyy-MM-dd");
+    } else if (!(date instanceof Date)) {
+      date = new Date(date);
+    }
+    if (!isFinite(date.getTime()) || date >= period.end) return;
+    if (!earliest.has(id) || date < earliest.get(id).date) {
+      earliest.set(id, { date: date, value: values && values[index][0] });
+    }
+  });
+  earliest.forEach(function(record) { visit(record.date >= period.start, record.value); });
+}
+
+function courseReport_(book, period) {
+  function totals() {
+    return { registrations: 0, countries: new Map(), completions: 0, scores: 0, scoreSum: 0,
+      reviews: 0, ratingSum: 0, feedback: 0 };
+  }
+  var yesterday = totals(), all = totals();
+  function count(sheet, idColumn, valueColumn, add) {
+    reportRows_(sheet, idColumn, valueColumn, period, function(recent, value) {
+      add(all, value);
+      if (recent) add(yesterday, value);
+    });
+  }
+  var enrollments = book.getSheets()[0];
+  if (enrollments.getLastRow() > 1) {
+    var layout = enrollmentLayout_(enrollments);
+    count(enrollments, layout.studentIdColumn, layout.countryColumn, function(stats, country) {
+      stats.registrations++;
+      if (COURSE_COUNTRIES.indexOf(country) >= 0) {
+        stats.countries.set(country, (stats.countries.get(country) || 0) + 1);
+      }
+    });
+  }
+  var completions = book.getSheetByName(COMPLETIONS_SHEET_NAME);
+  if (completions && completions.getLastRow() > 1) {
+    var columns = completionLayout_(completions);
+    count(completions, columns.completionIdColumn, columns.scoreColumn, function(stats, score) {
+      stats.completions++;
+      if (Number(score) >= 80 && Number(score) <= 100) {
+        stats.scores++;
+        stats.scoreSum += Number(score);
+      }
+    });
+  }
+  var reviews = book.getSheetByName(REVIEWS_SHEET_NAME);
+  if (reviews && reviews.getLastRow() > 1) {
+    var headers = reviews.getRange(1, 1, 1, 6).getValues()[0];
+    if (headers[0] !== "Submitted At" || headers[2] !== "Review ID" || headers[5] !== "Usefulness Rating") {
+      throw new Error("Check the Reviews headers.");
+    }
+    count(reviews, 3, 6, function(stats, value) {
+      var stars = Number(value);
+      if (!Number.isInteger(stars) || stars < 1 || stars > 5) return;
+      stats.reviews++;
+      stats.ratingSum += stars;
+    });
+  }
+  var feedback = feedbackSheet_(book, false);
+  if (feedback) count(feedback, 2, null, function(stats) { stats.feedback++; });
+
+  function section(heading, stats) {
+    var top = Array.from(stats.countries).sort(function(a, b) {
+      return b[1] - a[1] || a[0].localeCompare(b[0]);
+    }).slice(0, 5).map(function(entry) { return entry[0] + " (" + entry[1] + ")"; });
+    return [
+      heading,
+      "Registrations  " + stats.registrations,
+      "Course completions  " + stats.completions,
+      "Average passing score  " + (stats.scores ? (stats.scoreSum / stats.scores).toFixed(1) + "%" : "—"),
+      "Countries represented  " + stats.countries.size,
+      "Top countries  " + (top.join(", ") || "—"),
+      "Course reviews  " + stats.reviews,
+      "Average rating  " + (stats.reviews ? (stats.ratingSum / stats.reviews).toFixed(2) + " / 5" : "—"),
+      "Lesson feedback messages  " + stats.feedback
+    ].join("\n");
+  }
+  var url = book.getUrl().split("#")[0];
+  return [
+    section("Yesterday · " + period.day + " (Central time)", yesterday),
+    section("All time through " + period.day, all),
+    "Open Course Users\n" + url,
+    feedback ? "Read private lesson feedback\n" + url + "#gid=" + feedback.getSheetId() : "",
+    "Registrations count distinct student IDs. One person can use multiple browsers. " +
+      "Countries come from registrations. Completions count recorded certificates. " +
+      "Reviews use their original submission dates and current ratings."
+  ].filter(Boolean).join("\n\n");
+}
+
+// Only the owner's clock trigger and manual editor runs call this function.
+// A user lock protects against overlapping runs without blocking student writes.
+function sendDailyCourseReport() {
+  var lock = LockService.getUserLock();
+  lock.waitLock(10000);
+  try {
+    var period = reportPeriod_(new Date());
+    var properties = PropertiesService.getScriptProperties();
+    var key = "course-report-last-sent";
+    if (properties.getProperty(key) === period.day) return;
+    var body = courseReport_(SpreadsheetApp.getActiveSpreadsheet(), period);
+    MailApp.sendEmail(NOTIFICATION_EMAIL, "Nate & Luke’s AI Course — Daily Report · " + period.day, body);
+    properties.setProperty(key, period.day);
+  } finally { lock.releaseLock(); }
 }

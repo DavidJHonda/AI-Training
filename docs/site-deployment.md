@@ -33,7 +33,7 @@ After deployment, confirm the course, privacy page, a video and a download work 
 
 ## Checking registration without creating live records
 
-The embedded entry form saves the signup in the browser. The course page sends it after navigation. If the response is lost, the client retries with the same student ID. Apps Script checks that ID under the write lock and acknowledges an existing registration without appending another row or emailing again. A failed notification never invalidates a saved registration.
+The embedded entry form saves the signup in the browser. The course page sends it after navigation. If the response is lost, the client retries with the same student ID. Apps Script checks that ID under the write lock and acknowledges an existing registration without appending another row. Registration and completion totals appear in the [daily report](lesson-feedback.md).
 
 Run `node scripts/test_country_registration.cjs` for the in-memory Apps Script checks. The browser delivery test above intercepts all submissions. Both tests leave Course Users untouched.
 

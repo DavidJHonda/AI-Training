@@ -63,7 +63,8 @@ async function check(browser, width) {
     assert.doesNotMatch(privacy, /receive registration and completion notices/);
     await fits(page);
     await page.getByRole('link',{name:/Ask a question/}).press('Enter');
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'requests');
+    // On a cold load Chrome can update the fragment before moving keyboard focus.
+    await page.locator('#requests:focus').waitFor();
     await page.getByRole('link',{name:'contact the course team'}).press('Enter');
     await page.getByRole('dialog',{name:'Contact Us'}).waitFor();
     await page.keyboard.press('Escape');

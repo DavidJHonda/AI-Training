@@ -9,11 +9,17 @@ async function check(browser, dialog, width) {
   const context = await browser.newContext({viewport:{width, height:850}, reducedMotion:'reduce'});
   const page = await context.newPage();
   const requests = [];
+  let dedupReady = false, capabilityChecks = 0;
   const intercepted = new EventEmitter();
   page.setDefaultTimeout(10000);
   await page.clock.install();
   await context.route('**/*', route => {
     const req = route.request();
+    if (req.url().endsWith('?action=enrollment_status')) {
+      capabilityChecks++;
+      return route.fulfill({status:200, body:dedupReady ? 'enrollment-dedup-ready' : 'error',
+        headers:{'access-control-allow-origin':'*'}});
+    }
     if (!['GET', 'HEAD'].includes(req.method())) {
       // Hold the response until the main course is visible.
       requests.push({route, url:req.frame().url(), data:req.postDataJSON()});
@@ -41,6 +47,7 @@ async function check(browser, dialog, width) {
   try {
     await Promise.all([waitForSignup(), enter()]);
     assert.deepEqual(requests.map(r => r.url), [base + '/course']);
+    assert.equal(capabilityChecks, 0);
     const first = requests[0];
     const id = (await pending()).studentId;
     assert.ok(id);
@@ -50,6 +57,14 @@ async function check(browser, dialog, width) {
       await page.reload();
       await page.locator('.course-header').waitFor();
       assert.equal(requests.length, 1, 'no immediate retry on reload');
+      await page.clock.fastForward(21000);
+      await page.waitForLoadState('networkidle');
+      assert.equal(capabilityChecks, 1);
+      assert.equal(requests.length, 1, 'an older server cannot safely accept a retry');
+      assert.equal((await pending()).studentId, id);
+      dedupReady = true;
+      await page.reload();
+      await page.locator('.course-header').waitFor();
       await Promise.all([waitForSignup(),page.clock.fastForward(21000)]);
       assert.equal(requests.length, 2);
       assert.deepEqual(requests[1].data, first.data);
@@ -76,6 +91,7 @@ async function check(browser, dialog, width) {
     assert.equal(requests.length, count);
 
     // A delayed acknowledgement must not delete another student's queue.
+    dedupReady = true;
     const old = {...first.data, email:'retired@example.test', lastName:'Retired'};
     await page.evaluate(([k,v]) => localStorage.setItem(k,JSON.stringify(v)),[key,old]);
     await Promise.all([waitForSignup(), page.goto(base + '/course')]);

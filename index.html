@@ -1663,13 +1663,28 @@ function startSignupDelivery() {
         timer = setTimeout(deliver, delay);
         return;
       }
-      signup.retryAfter = Date.now() + Math.min(60000, 20000 * ++attempts);
+      // Older pages sent the signup as soon as they queued it. Only a new
+      // queue with an explicit zero is known never to have been sent.
+      var retry = signup.retryAfter !== 0;
+      attempts++;
+      signup.retryAfter = Date.now() + Math.min(60000, 20000 * attempts);
       var sent = JSON.stringify(signup);
       localStorage.setItem(SIGNUP_PENDING_KEY, sent);
       var controller = new AbortController();
       var timeout = setTimeout(function() { controller.abort(); }, 20000);
       var confirmed = false;
-      try { confirmed = await postSignup(signup, controller.signal); }
+      try {
+        // During a staggered release or rollback, an old web app would append
+        // another row. Check its capability only on retries.
+        if (retry) {
+          var ready = await fetch(SIGNUP_ENDPOINT + "?action=enrollment_status", {
+            signal: controller.signal, cache: "no-store", credentials: "omit"
+          });
+          if (!ready.ok || (await ready.text()).trim() !== "enrollment-dedup-ready") return;
+          if (stopped || localStorage.getItem(SIGNUP_PENDING_KEY) !== sent) return;
+        }
+        confirmed = await postSignup(signup, controller.signal);
+      }
       catch (e) { /* A lost response is safe to retry with the same student ID. */ }
       finally { clearTimeout(timeout); }
       // A late response must never clear a new registration on a shared device.
@@ -16801,7 +16816,7 @@ function LLMExplorer() {
       saveStudentProfile(payload);
       if (!alreadyRegistered) {
         try {
-          localStorage.setItem(SIGNUP_PENDING_KEY, JSON.stringify(payload));
+          localStorage.setItem(SIGNUP_PENDING_KEY, JSON.stringify({ ...payload, retryAfter: 0 }));
         } catch (e) {
           // With no persistent queue, make one best-effort request before navigating.
           postSignup(payload).catch(function() {});

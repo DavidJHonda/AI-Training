@@ -37,4 +37,4 @@ The embedded entry form saves the signup in the browser. The course page sends i
 
 Run `node scripts/test_country_registration.cjs` for the in-memory Apps Script checks. The browser delivery test above intercepts all submissions. Both tests leave Course Users untouched.
 
-Publish `google-apps-script.gs` as a new version of the existing web app before publishing the client. Keep its URL and permissions. No migration or record cleanup is needed. To confirm that the deployment includes the duplicate check, open the course's `SIGNUP_ENDPOINT` with `?action=enrollment_status`. It should return `enrollment-dedup-ready` without reading or writing the sheet.
+Publish `google-apps-script.gs` as a new version of the existing web app. Keep its URL and permissions. No migration or record cleanup is needed. To confirm that the deployment includes the duplicate check, open the course's `SIGNUP_ENDPOINT` with `?action=enrollment_status`. It should return `enrollment-dedup-ready` without reading or writing the sheet. Until the server returns that marker, the browser holds unconfirmed signups for a later visit instead of resending them to a server that might duplicate the row.

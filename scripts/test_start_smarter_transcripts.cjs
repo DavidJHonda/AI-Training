@@ -113,8 +113,9 @@ async function exercise(browser, width, height) {
     await video.evaluate(v=>v.pause());
   }
   await page.locator('select[aria-label="Choose a course section"]').selectOption('openerworkwith',{force:true});
-  await page.locator('.lesson-video-expanded .video-transcript').waitFor();
-  assert.equal(await page.locator('.read-along').count(),0);
+  await page.waitForFunction(()=>document.querySelector('.read-along source')?.getAttribute('src')===LESSON_VIDEOS.openerworkwith.src);
+  await open(true);
+  assert.match(await rows.first().innerText(), /seen the tool/i);
   assert.deepEqual(errors,[]);
   console.log('PASS',width,ids.length,'Start Smarter lessons,',total,'cues, saved switch, temporary scrolling, playback and section boundary');
   await page.close();

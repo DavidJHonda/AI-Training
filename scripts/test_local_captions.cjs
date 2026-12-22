@@ -38,14 +38,14 @@ async function testFile(browser, dir, width) {
 
   const video = page.locator('.lesson-video-expanded video');
   const panel = page.locator('.lesson-video-expanded .video-transcript');
-  async function checkTrack() {
-    await video.evaluate(v=>{v.muted=true; v.textTracks[0].mode='showing';});
-    await page.waitForFunction(()=>document.querySelector('.lesson-video-expanded video').textTracks[0].cues?.length);
-    const captions = await video.evaluate(v=>Array.from(v.textTracks[0].cues,c=>c.text).join(' '));
-    assert(words(await panel.innerText()).includes(words(captions)));
-    assert(await video.evaluate(v=>v.paused));
+  async function checkTrack(player, transcript) {
+    await player.evaluate(v=>{v.muted=true; v.textTracks[0].mode='showing';});
+    await page.waitForFunction(v=>v.textTracks[0].cues?.length, await player.elementHandle());
+    const captions = await player.evaluate(v=>Array.from(v.textTracks[0].cues,c=>c.text).join(' '));
+    assert(words(await transcript.innerText()).includes(words(captions)));
+    assert(await player.evaluate(v=>v.paused));
   }
-  await checkTrack();
+  await checkTrack(video, panel);
   await panel.getByRole('button',{name:/And model\?/}).click();
   await page.waitForFunction(()=>{
     const v=document.querySelector('.read-along video');
@@ -53,13 +53,16 @@ async function testFile(browser, dir, width) {
   });
   await video.evaluate(v=>v.pause());
 
-  // Open a regular transcript in the full course, outside Start Smarter.
+  // The AI Brain Break activity in Layers still uses a standard transcript.
   await page.evaluate(()=>localStorage.setItem('llm-user-name','Preview'));
   await page.goto(index);
-  await page.locator('select[aria-label="Choose a course section"]').selectOption('openerworkwith',{force:true});
-  await panel.locator('summary').click();
-  await panel.locator('p').last().waitFor();
-  await checkTrack();
+  await page.locator('select[aria-label="Choose a course section"]').selectOption('openerfoundations',{force:true});
+  await page.locator('select[aria-label="Choose a lesson in Understand AI"]').selectOption('layers',{force:true});
+  const activity = page.locator('video[aria-label="AI Brain Break"]');
+  const standard = page.locator('details.video-transcript').filter({hasText:'AI Brain Break'});
+  await standard.locator('summary').click();
+  await standard.locator('p').last().waitFor();
+  await checkTrack(activity, standard);
   assert.deepEqual(errors,[]);
   console.log('PASS',dir,width,videos.length,'local caption sources, both transcript layouts, native CC and timestamp playback');
   await page.close();

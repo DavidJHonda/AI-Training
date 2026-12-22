@@ -314,10 +314,16 @@ async function checkActivity(main, id) {
 
 async function checkTranscript(details) {
   const summary = details.locator('summary');
-  assert.match(await summary.ariaSnapshot(), /Video transcript — .+/);
+  const interactive = await details.evaluate(el => el.classList.contains('ra-panel'));
+  assert.match(await summary.ariaSnapshot(), interactive ? /Show transcript for .+/ : /Video transcript — .+/);
   await summary.press('Enter');
   await details.locator('p').last().waitFor();
   assert.ok(await focused(summary));
+  if (interactive) {
+    assert.match(await summary.ariaSnapshot(), /Close transcript for .+/);
+    assert.equal(await details.getByRole('switch', {name:'Auto-scroll'}).count(), 1);
+    assert.equal(await details.locator('.ra-line[tabindex="0"]').count(), 1);
+  }
   const text = await details.innerText();
   if (text.includes('What Critical Thinkers Ask')) {
     assert.match(await details.ariaSnapshot(), /18 measurements per person/);

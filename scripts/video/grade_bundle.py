@@ -11,9 +11,12 @@ Per video, writes into OUT/<slug>/:
   sections.txt    seconds-per-beat against the lesson's own word weighting, useful
                   for spotting a beat the narration skipped or compressed
 
-Usage: prep_bundle.py <out_dir> <video.mp4> [video.mp4 ...]
+Usage: .video-venv/bin/python scripts/video/grade_bundle.py <out_dir> <video.mp4> [video.mp4 ...]
 """
 import os
+import json
+import re
+from pathlib import Path
 import subprocess
 import sys
 
@@ -54,17 +57,20 @@ def transcribe(path, model):
 
 
 
-# Video slug -> lesson .md, for the few that differ.
-MD_ALIAS = {"opener-avoid": "Opener-Avoid", "work-with-ai-opener": "Opener-Work",
-            "opener-understand": "Opener-Understand", "opener-finish": "five-big-ideas",
-            "opener-navigate": "Opener-Navigate"}
+def lesson_source(slug):
+    """Use current prep sources, including case-sensitive openers and adaptations."""
+    registry = json.loads((Path(REPO) / 'gemini-notebook/upload-sets.json').read_text())
+    name = re.sub(r'-(?:reroll(?:-\d+)?|v?\d+|final-outro(?:-720p)?)$', '', slug.lower())
+    for row in registry['lessons']:
+        if row['slug'] == name:
+            return Path(REPO) / row['markdown']
+    return Path(REPO) / 'lessons' / (name + '.md')
 
 
 def section_table(slug, segs, duration):
     """Compare how the VIDEO spends its seconds against how the LESSON spends its words.
 
-    Pacing scores allocation, not runtime (rubric change 2026-07-29), so the grader
-    needs the proportions rather than a stopwatch. Lesson sections come from the ##
+    The timing table is a diagnostic for review. Lesson sections come from the ##
     headings in the .md; a narration segment is assigned to a section by matching its
     words against that section's vocabulary, which is crude but good enough to show
     a beat getting a tenth of the video when the lesson gives it a third.
@@ -72,11 +78,10 @@ def section_table(slug, segs, duration):
     Evidence, not a verdict: a worked example takes longer to say than to write, and a
     board being walked row by row is doing its job.
     """
-    md = f"lessons/{MD_ALIAS.get(slug, slug)}.md"
+    md = lesson_source(slug)
     if not os.path.exists(md):
         return None
-    import re
-    text = open(md, encoding="utf-8").read()
+    text = md.read_text(encoding="utf-8")
     parts = re.split(r"^##\s+(.+)$", text, flags=re.M)
     if len(parts) < 3:
         return None
@@ -100,7 +105,7 @@ def section_table(slug, segs, duration):
         secs_time[scores.index(max(scores))] += b - a
     tot_t = sum(secs_time) or 1
     lines = [f"# {slug}: where the video spends its time vs where the lesson spends its words.",
-             "# Pacing scores ALLOCATION, not runtime. Big gaps in the last column are the",
+             "# Use this table to guide listening. Big gaps in the last column are the",
              "# signal: a beat the lesson weights heavily that the video rushes, or vice versa.",
              "# Crude keyword matching - treat as evidence, not a verdict.",
              "",
@@ -147,9 +152,8 @@ def main():
         bounds = [0.0] + cuts + [duration]
         with open(os.path.join(out, "holds.txt"), "w") as fh:
             fh.write(f"# {slug}: spans of >= {HOLD_MIN:.0f}s with no scene cut, and the\n"
-                     "# narration underneath. Free under the dead-time rule while the\n"
-                     "# narration is still walking what is on screen; charged once it\n"
-                     "# has moved past it. Read both columns before deducting.\n")
+                     "# narration underneath. Check when the narration moves beyond\n"
+                     "# the image. Review the scene in motion before deciding to edit.\n")
             for a, b in zip(bounds, bounds[1:]):
                 if b - a < HOLD_MIN:
                     continue

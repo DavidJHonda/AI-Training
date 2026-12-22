@@ -1,5 +1,10 @@
 # Navigate the Future Video Kits
 
+> **Historical section notes.** Check the [shared workflow](../README.md)
+> before reusing a direction or timing below. Use the [current registry](../../../gemini-notebook/upload-sets.json)
+> for source files and the current course for lesson order and installed media.
+> Earlier status labels and instructions apply to their recorded builds.
+
 > November 16 lesson revision. Loudest Voices goes from the experts to What’s in Your Hands? Where Will AI Land? follows Big Upside, opens with Hanoi, and teaches the four scenarios on one board. Use the current Markdown, prompts, and upload sets for these two lessons.
 
 > Further shortening approved 2026-10-27: Remove the Magellan detour and repeated commentary about filling blank spaces with hopes/fears and preparing for uncertain trajectories. Retain what sailors unexpectedly found, both views, the permanence qualification, section map, and close. Current lesson and prompt supersede historical instructions below.

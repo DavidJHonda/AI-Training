@@ -1,8 +1,11 @@
-# Video generation materials
+# NotebookLM generation materials
 
-Current guide, consolidated 2026-09-15; preparation procedure rewritten 2026-09-21 to
-match the method every lesson has shipped on since Fake Trap (2026-09-20). Start with the
-[shared video workflow](README.md). This page governs preparation;
+Use this guide for a new NotebookLM generation or reroll. The [shared video
+workflow](README.md) covers original animation, repairs and installation.
+The instructions here apply to the raw source. The editor adds approved
+branding and the silent outro in post-production. The final spoken words are
+the lesson’s closing lines. Keep the website address out of the narration.
+
 [Edit Spec](EDIT-SPEC.md) governs production and
 [Narration Review](NARRATION-REVIEW.md) governs teaching verdicts.
 Do not change the live lesson or finished video merely to prepare a source bundle.
@@ -19,16 +22,12 @@ before the questions, require the same spoken introduction in all five openers:
 Do not require board shots or full roadmap explanations to satisfy the
 standard-lesson rules below.
 
-Everything in this guide serves one outcome: a roll whose narration teaches the
-current lesson accurately, clearly, and completely. If the narration is solid, the
-video can be made to work. Boards are swapped for the canonical files, highlights are
-added, stock photos and stale frames are covered, the close is replaced, the corner
-mark is removed, and weak passages are grafted from another roll. None of that
-rescues a roll that skipped a teaching point, softened a required line, or invented a
-fact; those come back only from a reroll or a stitch. So the Markdown and the prompt
-are written for the ear first: complete teaching in order, the exact sentences that
-must be spoken, and the lesson's own voice. Judge a roll by its narration under
-[Narration Review](NARRATION-REVIEW.md) before looking at anything else.
+Prepare a recording that teaches the current lesson clearly and completely.
+Judge its narration under [Narration Review](NARRATION-REVIEW.md). Check whether
+a targeted correction can fix a missing line before requesting another roll.
+Choose the strongest visuals separately. The editor can replace a weak scene
+without losing good narration.
+
 Long board holds are an editing matter, not an upload matter: keep uploading the boards
 (the 2026-09-23 Where's the Line? test showed rolls without them lose the required lines and
 hold Notebook's own diagrams just as long), and break the holds in the edit plan under
@@ -75,11 +74,11 @@ and its registry entry. Where's the Line? is the same recipe on a lesson with no
    copy the two closing lines from `CLOSE_BOARDS`. Verify actual filenames; old kits and
    slugs may predate asset renames. Check `LESSON_VIDEOS` for the lesson's current entry.
 
-2. **Write the Markdown** (`lessons/<slug>.md`). **The Markdown matches the lesson.** It is
+2. **Write the Markdown** at the registered source path (usually `lessons/<slug>.md`). **The Markdown matches the lesson.** It is
    the live page's teaching, in the page's order, in the page's words, plus the words on
    its boards spoken as sentences. Nothing is added that the page and its boards do not
    teach; a guardrail belongs in the prompt, not in the narration. If the page is wrong,
-   fix the page first. This file is the narration base, and a solid narration base is
+   report the discrepancy and resolve it with the owner before generating. This file is the narration base, and a solid narration base is
    what makes the video buildable. Structure:
    - Section header, lesson title, then the page's prose paragraphs.
    - Each board is a section: `### Board N: <title>`, then `**Image file:** \`<file>.jpg\``,
@@ -95,10 +94,9 @@ and its registry entry. Where's the Line? is the same recipe on a lesson with no
      on screen for as long as the text under it runs, so prose folded into a board section
      becomes a long board hold with no drawings for those beats (Understand AI opener,
      2026-09-22: a 24 s card and a 21 s illustration hold, both our own instruction).
-   - A board title is carried as a spoken sentence, not a bare label; the prompt's VOICE
-     block allows that connective. For an opener's section map the sentence is fixed
-     (David, 2026-09-22, from the live Understand AI opener): "This road map shows what
-     we'll explore in this section." followed by the map's title, then the rows.
+   - Introduce a board in a natural spoken sentence. In the five openers,
+     use only the shared introduction above before the three questions.
+     Retire the older roadmap introduction and row-by-row walkthrough.
    - A banner line goes in the Markdown like every other board point, but into the
      prompt's verbatim list only when it reads as speech. A fragment such as "Repeat with
      more examples. The patterns build." reads fine on the board and badly aloud; David
@@ -108,7 +106,8 @@ and its registry entry. Where's the Line? is the same recipe on a lesson with no
      credits, or URLs. Notebook narrates what it is given.
    - End with `## Closing Message` and the two closing lines, each on its own line.
    - **Speak the answers:** state each worked-example answer, comparison result, and
-     essential qualifier in a sentence. Answer any posed question in the next sentence.
+     essential qualifier in a sentence. For ordinary lessons, answer each question immediately.
+     Leave the five openers’ guiding questions unanswered.
    - **Required lines stand alone.** Any sentence the prompt will demand verbatim must be
      either quoted dialogue or a sentence alone on its own line. Lines buried mid-paragraph
      did not land in eight Document Trap rolls; the same lines landed once split out.
@@ -135,10 +134,12 @@ and its registry entry. Where's the Line? is the same recipe on a lesson with no
      later detailed teaching; coverage alone is not the spine.
    - **VOICE.** Read the Markdown in its own voice; use its sentences, adding only
      connective phrases. List the words the lesson does not use and Notebook tends to reach
-     for (stakeholders, leverage, framework, utilize, and the lesson-specific ones). Never ask
-     the viewer to pause, guess, or answer; supply each answer immediately.
-   - **BOARDS AND VISUALS.** Show each attached board with its content, complete and
-     uncropped; highlighting is added in the edit. Board numbers, filenames, and "Teaching
+     for (stakeholders, leverage, framework, utilize, and the lesson-specific ones). In ordinary raw rolls,
+     supply each answer immediately. The editor can time a prediction pause
+     in an approved animation. Follow the opener exception above.
+   - **BOARDS AND VISUALS.** For ordinary lessons, request complete, uncropped
+     boards with their content. An opener can use its boards only as references.
+     Course highlighting is added in the edit. Board numbers, filenames, and "Teaching
      content" are production labels, not narration. Drawn scenes between boards; no stock
      photographs, logos, invented facts or statistics, chapter cards, or spoken URLs.
      Include this line verbatim (owner rule 2026-09-26): "No photos or photorealistic imagery. Illustrated, cartoon, and stylized people are allowed." Open with no title card or preview. End on the two closing lines with a
@@ -181,16 +182,17 @@ boards. No duplicate upload checklists are written into `Prompts/`.
 
 Keep a standard lesson prompt only when it was prepared with the current process.
 Do not preserve an obsolete prompt as a starting point or keep a failed experiment
-in the active upload registry. Remove its prompt and generated bundle; list the
-lesson in `needs_preparation` until a fresh kit is built from the current page,
-canonical boards, and this guide. Old manual upload lists are not a usable kit.
+in the active upload registry. Move its entry to `needs_preparation` until a
+fresh kit is built from the current page,
+canonical boards and this guide. Retire files only within approved cleanup scope.
+Ignore old manual upload lists.
 
 The registry's `lessons` list contains the standard kits available to sync.
 `needs_preparation` lists lessons with no usable prompt; `retired_kits` records
 superseded experiments and partial-roll strategies without storing their prompts.
 A sync check verifies consistency, not teaching accuracy or approval to generate.
-The sync refuses standard prompts missing the four ordered blocks above, but the
-full preparation review still needs to check wording, source currency, and word count.
+Sync checks the four ordered headings, the under-500-word limit and the
+required visual instruction for standard kits. Review teaching accuracy and wording by hand.
 
 Section kits in `scripts/video/kits/` retain useful scene and review history. Their
 older “materials ready” labels and upload directions do not override the registry
@@ -203,14 +205,13 @@ Hanoi was combined with its core lesson video; its standalone prep has been remo
 
 ## Generate and hand off
 
-The Visible watermarking toggle does not take effect (verified 2026-09-20): every roll
-carries the corner mark, and the build removes it (Edit Spec section 8). Do not treat a
-marked roll as a mistake at generation, and ignore older kit text that says to turn the
-toggle off.
+Inspect the returned roll for an engine corner mark under Edit Spec §8.
+Older notes about a particular account setting are historical observations.
+
 Upload every file in `gemini-notebook/<slug>/upload/` as sources and nothing else: no
 checklist, prompt, README, manifest, lesson PDF, or another lesson's frames.
 Paste the prompt into the video customization field, not into an uploaded source.
-Save the raw roll in `Prompts/<slug>-reroll.mp4` (then `-reroll-2.mp4`, etc.) and
+Save the raw roll using the registry’s `save_as` or the next unused suffix and
 review the narration before anything else. A roll is judged on whether it teaches the
 lesson; weak Notebook highlights, stock photos, a poor close, or the corner mark are
 editing work, never grounds by themselves to reroll. A roll with strong narration and
@@ -226,13 +227,17 @@ add one second at every new idea or board.
 
 When several rolls are each strong in different places, assembling the best take of
 each beat beats another reroll; Document Trap and Engagement Trap shipped that way. See
-`scripts/video/kits/AVOID-TRAPS-VIDEO-STATUS.md` before the next stitch.
+[Narration Review](NARRATION-REVIEW.md) for the comparison procedure.
 
 Use the shared workflow for status, shipping, and retention. A prompt's presence
 does not establish whether its video is pending or shipped. Do not delete raw
 rolls, active candidates, or source bundles automatically. Do not recreate archives.
 
 ## Source filename and activity exceptions
+
+Use the registry’s exact path. Work Changes uses the narration adaptation
+`lessons/work-changes-video.md` alongside its full reading `lessons/work-changes.md`.
+See its [prep notes](../../gemini-notebook/work-changes/PREP.md).
 
 Opener Markdown filenames are case-sensitive:
 `Opener-Work.md`, `Opener-Understand.md`, `Opener-Avoid.md`,
@@ -241,7 +246,8 @@ The Build Your Skills opener prompt is `gemini-notebook/build-your-skills-opener
 `Master Prompt.md` is retired; each prompt stands alone.
 
 `gemini-notebook/ai-brain-break/ai-brain-break-source.md` is deliberately false for the Layers debunking activity.
-It is exempt from the ordinary lesson source bundle and standard close. Do not
+It is exempt from the ordinary lesson source bundle and lesson closing board.
+Use the shared branded outro on new activity videos. Do not
 apply this exception to standard lesson videos.
 
 The obsolete batch prompt generator has been removed. Write fresh prompts from the

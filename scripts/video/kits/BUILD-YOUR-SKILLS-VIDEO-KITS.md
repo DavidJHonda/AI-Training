@@ -1,5 +1,10 @@
 # Build Your Skills Video Kits
 
+> **Historical section notes.** Check the [shared workflow](../README.md)
+> before reusing a direction or timing below. Use the [current registry](../../../gemini-notebook/upload-sets.json)
+> for source files and the current course for lesson order and installed media.
+> Earlier status labels and instructions apply to their recorded builds.
+
 ## Critical Thinking — video kit prepared November 24, 2026
 
 The [prep notes](../../../gemini-notebook/critical-thinking/PREP-NOTES.md) and [generation prompt](../../../gemini-notebook/critical-thinking/PROMPT.txt) accompany the five-file upload bundle. Use the text-only reaction board for generation and restore the Dallas Stars board during editing.

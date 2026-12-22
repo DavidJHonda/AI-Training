@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run the venv's bundled ffmpeg binary (imageio-ffmpeg wheel; there is no system
-# ffmpeg). Use for hand-written filter graphs from README.md.
+# ffmpeg). Use for hand-written filter graphs from TECHNICAL-RECIPES.md.
 #
 # Usage: bash scripts/video/ffmpeg.sh -i in.mp4 ... out.mp4
 set -euo pipefail

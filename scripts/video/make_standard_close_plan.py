@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the fixed closing-board camera plan used by the r5 video standard.
+"""Create the teaching-board camera plan from Edit Spec §7 before the branded outro.
 
 The close always ends at the same 1.2x scale. Longer narration adds time to the
 final hold; it does not change the zoom endpoint or speed.

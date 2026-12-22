@@ -1,5 +1,10 @@
 # Avoid Traps Video Kits
 
+> **Historical section notes.** Check the [shared workflow](../README.md)
+> before reusing a direction or timing below. Use the [current registry](../../../gemini-notebook/upload-sets.json)
+> for source files and the current course for lesson order and installed media.
+> Earlier status labels and instructions apply to their recorded builds.
+
 **2026-10-27 pizza-story move:** Current lesson sources and upload bundles now place Real Text. Wrong Meaning after the Chinese Room in Does AI Think?. Hallucination retains the Stanford example and brief real-source qualification. Both bundles contain five files. The two lesson-owned PREP-NOTES.md files and upload registry supersede the older sequences and counts below. Existing videos await revision.
 
 > Further shortening approved 2026-10-27: Remove the extra post-analogy explanation about rip currents not being a malfunction, plus its repeated train-your-eye conclusion; proceed directly to the section map. Current lesson and prompt supersede historical instructions below.

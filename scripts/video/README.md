@@ -1,8 +1,27 @@
 # Shared video workflow
 
-Current instructions, updated 2026-10-08. Start here for each video task.
+Start here for each video task.
 Read the task-specific reference below; do not load every technical recipe for a
 routine edit. User instructions and already-approved plans take precedence.
+
+## Choose the production method first
+
+Use the current lesson and the approved plan. Identify whether this is a new
+production or a repair before selecting a tool. A change to one lesson does
+not by itself change the rules for the next.
+
+| Work requested | Starting point | What stays in scope |
+|---|---|---|
+| Original animation | [Animation standard](EDIT-SPEC.md#1a-original-animated-lessons) and [production recipe](TECHNICAL-RECIPES.md#animated-lesson-production) | Plan the spoken beats and what moves on screen. A NotebookLM generation is optional. |
+| NotebookLM lesson or hybrid edit | [Preparation](PREPARATION.md) for a new roll, then [Narration Review](NARRATION-REVIEW.md) | Choose the strongest teaching and visuals independently. Apply board rules to actual boards and animation rules to original scenes. |
+| Narrow repair or board retrofit | [Scope](EDIT-SPEC.md#1-scope-full-production-or-narrow-repair) and [retrofit playbook](RETROFIT-PLAYBOOK.md) | Preserve everything outside the approved fix, including the existing ending. |
+| Install an approved export | [Local shipping](#local-shipping-and-batch-deployment-owner-rule-2026-09-29) | Verify and install that exact movie and its matching captions. Skip generation and editing. |
+
+The installed [What’s an LLM?](../../course-assets/whats-an-llm/whats-an-llm.mp4)
+is the reference for the approved animation style. Keep the narration conversational,
+give students time to think, and leave out continuous background music in new
+productions. Use the shared silent outro once. Preserve existing audio in a
+visual-only repair.
 
 ## Which instructions to read
 
@@ -18,11 +37,40 @@ routine edit. User instructions and already-approved plans take precedence.
 | Ship an approved candidate locally | Ship checklist and local shipping rules below |
 | Publish a batch to Vercel | Batch deployment rules below |
 
+When a standing decision changes, update the owning section, its implementation
+and tests together. Link to that section from the checklist. Historical scripts,
+dated reviews, generated upload instructions and old lesson kits document their
+own builds. Check them against current rules before reuse.
+
+Run the [workflow tests](TECHNICAL-RECIPES.md#setup-once-per-machine)
+when changing the shared tools or rules. They cover the render modes, prep
+checks and current filename conventions.
+
 Edit Spec owns scope and visual/audio treatment. Narration Review owns teaching
 verdicts. The Preparation guide owns generation materials. Technical recipes explain
 implementation; old example paths, timings, and treatments do not override these
 current rules. A lesson-specific kit supplies that lesson's details, not a second
 set of global production rules.
+
+The [single-region recipe for a supporting still](TECHNICAL-RECIPES.md#single-region-illustration)
+is the reference named in `ken_burns_path.py`. Check filename verification
+after shared renderer changes. Historical cleanup receipts depend on exact
+copies of a few rendering tools, including that file.
+
+## Standard outro for all new course videos
+
+Finish each new video with the [approved navy end card](assets/course-outro.png).
+After the final teaching point, dissolve into the card over 0.30 seconds and
+hold it in silence for three seconds. Keep the URL on the card and leave the
+lesson title bar off it. This applies to animations, NotebookLM edits and
+activities, including those without a closing board. See [Edit Spec §7](EDIT-SPEC.md#7-the-standard-close).
+
+The default production mode of `editspec_build.Build.render()` adds it
+automatically. For an existing edit, use the [repair modes](TECHNICAL-RECIPES.md#course-outro)
+to avoid a second outro. For a custom renderer,
+use [the shared outro helper](TECHNICAL-RECIPES.md#course-outro) once in the
+final encode. Preserve a compliant ending during repairs. Leave previously
+finished videos alone unless an update is requested.
 
 ## Current files and status
 
@@ -31,15 +79,19 @@ set of global production rules.
   status from filenames. Internal lesson IDs remain stable; source slugs and asset
   folder names follow the current lesson title. See `Prompts/README.md` for retitles.
 - Current boards and illustrations are canonical JPGs in `course-assets/<lesson>/`.
-  Use the exact assets referenced by the lesson, preserving dimensions and layout.
+  When showing an actual board, use the referenced asset at its original proportions.
+  An original animated explanation may teach the same idea in motion.
 - Current upload text lives in `lessons/`. Editable generation prompts, upload variants,
   and lesson prep notes live in `gemini-notebook/<lesson>/`; its registry is
   `gemini-notebook/upload-sets.json`. Only upload copies, generated lesson READMEs,
   and sync metadata are derived. Shared prep rules and section kits live here in
-  `scripts/video/`. Raw generations stay in `Prompts/` and commonly use `<slug>-reroll.mp4` and `<slug>-reroll-2.mp4`.
-- Review candidates stay in `Prompts/<lesson>-vN.mp4`. Never overwrite a candidate
-  the owner may have open; give each rebuild a new version.
-- Finished videos live beside boards as `course-assets/<lesson>/<lesson>.mp4`.
+  `scripts/video/`. Raw generations use the registry’s `save_as` in `Prompts/` or the next unused suffix.
+- Use `Prompts/<lesson>-vN.mp4` for NotebookLM edits. Keep original animation
+  projects and versioned previews in `output/<slug>-animated/`. Retain editable
+  sources and record which export was approved. Give every revision a new name.
+- Install the approved web MP4 and same-stem English `.en.vtt` together in
+  `course-assets/<lesson>/`. The player uses that sidecar for captions and the
+  transcript, even when the MP4 has an embedded track.
 - Retained `video-audit/<slug>-repair-<date>/REVIEW.md` records support active work.
   An old review is not evidence that a newer file passed.
 - `board_spans.py` measures when each course board is on screen in a finished
@@ -63,39 +115,43 @@ set of global production rules.
   state that limitation and use verified local artifacts without inventing status.
 - `ai-brain-break.mp4` is an activity inside Layers, not a standard lesson overview; it and its seven cards live in `course-assets/ai-brain-break/`.
   Its deliberately false claims support a debunking exercise; it is exempt from
-  the standard close and standard source bundle.
+  the lesson closing board and standard source bundle. The branded outro still
+  applies to a new production of this activity.
 
 ## Workflow
 
 1. **Confirm the task and sources.** Read the current lesson, identify the exact
    candidate/source files, and check the latest relevant review. Distinguish a
    full production pass from a narrow repair; see Edit Spec section 1.
-2. **Prepare only what is needed.** For generation, use current Markdown, selected
+2. **Prepare only what is needed.** For a NotebookLM generation, use current Markdown, selected
    JPGs, and a self-contained prompt. Complete the
    [lesson-arc pass](PREPARATION.md#prepare-the-lesson-arc): progression,
    essential bridges, diagram relationships, and distinct overview/detail roles.
+   For original animation, plan visuals and narration directly from the lesson.
    For an existing-video repair, do not regenerate
    materials or reroll solely because a visual needs fixing.
 3. **Evaluate the teaching.** Use KEEP / REPAIR / REROLL from Narration Review.
    Good narration with repairable visuals is useful. Compare multiple rolls by
    teaching point, preserving the best explanations, examples, conclusions, and
    the connections that make them a coherent lesson.
-   For isolated missing or misspoken narration, evaluate a donor from an existing
-   video roll before requesting a full reroll. Verify its wording and audition
-   the joins before treating it as a verified repair source.
+   For a missing or misspoken line, check existing donors or a targeted
+   recording under [Edit Spec §9](EDIT-SPEC.md#9-narration-changes-and-targeted-repairs).
+   Verify the words and audition the joins.
 4. **Plan the edit.** Record source/output spans, current board paths, source hashes,
    and intended replacements. Present proposed narration cuts/grafts with exact
-   words and timestamps. Include a board-by-board highlighting and camera table
+   words and timestamps. For animation, map each spoken beat to its action,
+   reveal and reading time. For actual boards, include a highlighting and camera table
    with the evaluation: whole-card versus section highlights, full-view versus
    complete-card zoom, and any unusual treatment (Edit Spec section 1b). Propose
    pauses only where students need breathing room, including existing and target
    total gaps. Present these together as one plan for approval before the first
    build. Reuse approval already given; return only for material plan changes.
-5. **Build the candidate.** Preserve engaging Notebook graphics and animations
+5. **Build the candidate.** Follow the chosen method above. When editing a
+   NotebookLM roll, preserve engaging graphics and animations
    that support the lesson; consistent added examples are allowed. Judge their
    teaching value in motion with narration, and prefer targeted repairs over
-   replacing effective scenes with stills (Edit Spec section 8). Use exact current
-   lesson boards, the prescribed highlights, and the standard close. Rebuild from
+   replacing effective scenes with stills (Edit Spec section 8). Follow Edit Spec §7 for
+   the teaching close and the separate course outro. Rebuild from
    pristine sources in one assembly where available; do not stack lossy repairs.
    If only a finished video survives, disclose that source limitation.
 6. **Verify and report.** Check the actual encoded candidate, not just the plan.
@@ -111,19 +167,30 @@ set of global production rules.
 Individual video shipping stops at a local Git commit:
 
 1. Complete the ship checklist, then install the approved candidate at the
-   canonical `course-assets/<lesson>/<lesson>.mp4` path.
+   canonical `course-assets/<lesson>/<lesson>.mp4` path. Install the verified
+   English captions beside it as `<lesson>.en.vtt`. For the animated format
+   use the approved 720p web copy and retain the 1080p master in the project.
 2. Update that video's `LESSON_VIDEOS` reference, cache key, and displayed runtime
-   in `index.html` as needed. Verify the installed file and local lesson reference.
+   in `index.html`. Use the encoded duration rounded to the nearest second in
+   m:ss for new entries and replacements. One fresh query key covers both files
+   via `captionSource`. Check the player credit (`caption`) against how the video
+   was actually made. Override the NotebookLM default for original or mixed
+   productions. Update stale visual descriptions (`visuals`) when needed.
    Update the installed video's SHA-256 and byte size in `course-assets/manifest.json`.
    For any approved image replacements, update every `assets` or `generated_assets`
    row that maps to the changed file. Preserve original `migration_sha256` values
    and run `python3 scripts/verify-course-assets.py --migration-hashes`.
-3. Commit only the approved release changes locally. Preserve unrelated working
+3. Run `node scripts/test-video-first-layout.cjs`, `node scripts/build-site.cjs`
+   and `node scripts/test_site_build.cjs` from the repository root. Stage new
+   release files before the build’s Git check. Verify the built movie matches
+   the approved export, play the changed lesson locally and check the caption
+   track, transcript, duration, credit and ending.
+4. Commit only the approved release changes locally. Preserve unrelated working
    changes; do not stage an entire shared file when only one entry belongs to the
    release. Keep audit/build records locally without automatically adding them to
    the release commit.
-4. Record the local commit, installed file hash, and pending deployment status in
-   the review. Report **shipped locally; queued for batch deployment**. Perform
+5. Record the local commit, installed file hash, and pending deployment status in
+   the review. Report **shipped locally and queued for batch deployment**. Perform
    the render-scratch cleanup below after the local commit.
 
 Do not run `git push`, trigger Vercel, wait for a deployment, or describe the video
@@ -141,13 +208,21 @@ or verification fails, retain the pending status and report the actual result.
 
 ## Ship checklist (editor's verification of the finished file)
 
-Before shipping a standard lesson video:
+Before shipping a new course video, apply the checks for its production method.
+For a repair, use the scope rules in Edit Spec §1.
 
 - Narration on the exact candidate earns KEEP under Narration Review. Watch/listen
   to the finished video end to end; do not claim completion from a transcript alone.
-- Boards match current lesson assets and wording. Compact/dense framing, full-view
-  openings, spoken highlight onsets, and constant 5px outline rings meet Edit Spec.
-  No Notebook recreation/highlighting remains on course boards.
+- Compare narration, visible definitions, examples and takeaway with the current
+  lesson. Check animation timing and title-bar clearance at web size. For actual
+  boards check canonical artwork, full-view openings, framing and outlines under
+  [Edit Spec §§2–5](EDIT-SPEC.md#5-course-board-rings-ours-only).
+- Review every appearance of people, including thumbnails and repeated scenes,
+  against the [high-school audience guidance](EDIT-SPEC.md#1a-original-animated-lessons).
+  Check that the action is clear without childlike faces or mascots.
+- Verify a complete timed English VTT against the final mix. Check spoken words,
+  meaningful cues, answer reveals and the last caption. Remove obsolete music
+  cues. Verify any embedded track agrees with the sidecar.
 - Kept graphics and animations support the narration without contradicting the
   lesson. Check motion, reveals, labels, and final states; added examples are
   acceptable when consistent and not misleading. The review identifies useful
@@ -155,8 +230,12 @@ Before shipping a standard lesson video:
   No unlicensed/watermarked stock photographs,
   legible profanity, or inappropriate source imagery remains. Apply Edit Spec's
   stock-photo and engine-corner-mark treatment, and inspect its results.
-- The standard close is the literal final frame and has the prescribed motion.
-- Declare every splice on the output timeline. Run `transition_guard.py` and
+- For new productions, check the lesson close completes before one silent dissolve into the
+  approved course outro. Verify the URL remains readable through the last
+  frame, with a full three-second hold and no captions over the card.
+- Declare every splice and intentional transition on the output timeline.
+  Follow [Edit Spec §10](EDIT-SPEC.md#10-before-handing-over) for flagged motion.
+  Run `transition_guard.py` and
   inspect boundary strips: no stale frames, clipped words, clicks, or noise-floor
   cliffs. Automated detection alone does not certify a clean transition.
 - Measure edited pauses against the approved selective-pause plan and listen for
@@ -181,11 +260,15 @@ Before shipping a standard lesson video:
 
 After the candidate is installed and committed, reclaim its render scratch:
 
-    .video-venv/bin/python scripts/video/clean_video_audit.py            # dry run
-    .video-venv/bin/python scripts/video/clean_video_audit.py --delete
+    .video-venv/bin/python scripts/video/clean_video_audit.py --only "<released-audit-folder>"
+    .video-venv/bin/python scripts/video/clean_video_audit.py --only "<released-audit-folder>" --delete
 
-It removes only regenerable intermediates - `leg-*.mkv`, `*.wav`, `canvas-*.png`,
-and `*-live.mp4` copies - and checks every candidate against `git ls-files` first,
+Review the dry run first. Limit cleanup to authorized regenerable scratch for
+this release. Keep narration sources, animation projects and other builds intact.
+
+The cleanup tool selects `leg-*.mkv`, `*.wav`, `canvas-*.png` and
+`*-live.mp4` by filename. Skip deletion if the list includes original audio
+or any other required source. It checks candidates against `git ls-files`,
 so the committed record (REVIEW.md, edit-manifest.json, contact sheets, transition
 strips, transcripts) is never touched. Use `--skip <substr>` to spare a build still
 in flight, whose legs `--render-existing` still needs.
@@ -215,7 +298,8 @@ retitle; it checks ignored video filenames as well as live paths and prep titles
 ## Asset retention and safe preparation
 
 Keep current boards in `course-assets/`, Markdown in `lessons/`, prep sources in
-`gemini-notebook/<lesson>/`, and raw video/audio sources and candidates in `Prompts/`. Do not recreate `archive/`, `illustrations/`, or
+`gemini-notebook/<lesson>/`, original animation projects in `output/<slug>-animated/`,
+and NotebookLM recordings and their edits in `Prompts/`. Do not recreate `archive/`, `illustrations/`, or
 `video-audit-current/`, or retain obsolete boards solely for old video plans.
 Remove superseded material only within David's authorized cleanup scope, after
 checking replacements and active dependencies. Keep raw rolls until he authorizes
@@ -238,4 +322,4 @@ approved scope, tests/listening completed, remaining issues, and shipping approv
 status in the active review. Distinguish candidate, shipped locally/pending batch,
 and verified live; record the local commit and file hash at shipping, and public
 verification only after batch deployment. Keep the user-facing update concise
-and link to it.
+and link to the reviewed deliverable.

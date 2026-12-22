@@ -11,7 +11,7 @@ from unittest.mock import patch
 import sync_gemini_notebook as sync
 
 CURRENT_PROMPT = ('REQUIRED VERBATIM AUDIO\nExact lines.\nTEACH THE COMPLETE LESSON\n'
-                  'Teaching.\nVOICE\nPlain words.\nBOARDS AND VISUALS\nDrawn scenes.\n')
+                  'Teaching.\nVOICE\nPlain words.\nBOARDS AND VISUALS\n' + sync.VISUAL_INSTRUCTION + '\n')
 
 
 class SyncTests(unittest.TestCase):
@@ -124,6 +124,20 @@ class SyncTests(unittest.TestCase):
         self.write_registry()
         with self.assertRaisesRegex(SystemExit, 'duplicate slugs'):
             sync.load()
+
+    def test_prompt_requirements_before_writing_uploads(self):
+        p = self.root / self.lessons[0]['prompt']
+        p.write_text(CURRENT_PROMPT.replace(sync.VISUAL_INSTRUCTION, 'Drawings.'))
+        with self.assertRaisesRegex(SystemExit, 'visual instruction'):
+            self.run_sync()
+        self.assertFalse((self.out / 'first/upload').exists())
+        filler = 'word ' * (499 - len(CURRENT_PROMPT.split()))
+        p.write_text(CURRENT_PROMPT + filler + 'last')
+        with self.assertRaisesRegex(SystemExit, 'under 500'):
+            self.run_sync()
+        p.write_text(CURRENT_PROMPT + filler)
+        self.run_sync()
+        self.assertEqual(self.check(), 0)
 
     def test_legacy_prompt_cannot_be_registered_or_synced(self):
         (self.root / self.lessons[0]['prompt']).write_text('Create a video overview. Old rules.')

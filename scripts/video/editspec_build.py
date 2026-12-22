@@ -15,10 +15,15 @@ Conventions (all frame numbers are SOURCE frames unless named output_*):
 from pathlib import Path
 import json, hashlib, subprocess, wave
 import cv2, numpy as np, imageio_ffmpeg
+if __package__:
+    from . import course_outro, ken_burns_path
+else:
+    import course_outro, ken_burns_path
 
 FPS = 30; SR = 48000; W = 1280; H = 720; SPF = SR // FPS
 PURPLE, BLUE, TEAL, GREEN, AMBER, RED, NEUTRAL = '#4f2fc4', '#1652f0', '#0e8f86', '#0f7a4a', '#a9760c', '#c41f28', '#6e51ff'
-RING_PX, DIVE_MARGIN, TRANSIT, PULLBACK = 4, 40, 24, 30   # RING_PX = ken_burns_path.ring_px(720), the fixed stroke (owner rule 2026-09-26)
+RING_PX = ken_burns_path.ring_px(H)
+DIVE_MARGIN, TRANSIT, PULLBACK = 40, 24, 30
 CLOSE_PREHOLD, CLOSE_PUSH, CLOSE_TAIL = 48, 150, 120
 
 def fr(t): return round(t * FPS)
@@ -338,14 +343,29 @@ class Build:
         self.close_img = cv2.imread(str(self.out / 'close.png'))
     def manifest(self, extra=None):
         m = dict(output=str(self.dest), source=str(self.src), fps=FPS, total_frames=self.total, duration=self.total / FPS, timeline=self.rows, boards=self.boards,
-                 close=(dict(start_frame=self.close_start, prehold=CLOSE_PREHOLD, push=CLOSE_PUSH, endpoint=1.2, settle=self.total - self.close_start - CLOSE_PREHOLD - CLOSE_PUSH) if self.close_start is not None else 'none (quiz video, exempt from the standard close)'),
+                 close=(dict(start_frame=self.close_start, prehold=CLOSE_PREHOLD, push=CLOSE_PUSH, endpoint=1.2, settle=self.total - self.close_start - CLOSE_PREHOLD - CLOSE_PUSH) if self.close_start is not None else 'no closing board'),
                  audio=self.tone_meta, boundaries=[dict(frame=r['start_frame'], label=r['label']) for r in self.rows[1:]], protected_hashes=self.hashes,
                  scope='Review only; live unchanged', grafts=self.grafts, **(extra or {}))
         (self.out / 'edit-manifest.json').write_text(json.dumps(m, indent=2)); return m
-    def render(self, clean_corner=True):
-        """Single-pass render. With clean_corner, every kept Notebook source frame passes through
-        gemini_mark.clean_corner (paper-clone over the engine's corner mark); frames it declines
-        are listed in the manifest for review."""
+    def render(self, clean_corner=None, *, mode="production"):
+        """Render an unbranded ending once, or preserve an existing edit.
+
+        production adds the course outro. visual_repair copies the source
+        audio and embedded subtitles unchanged. edited_audio uses the supplied
+        edited mix and leaves the ending on the caller's timeline.
+        """
+        if mode not in ("production", "visual_repair", "edited_audio"):
+            raise ValueError(f"Unknown video render mode: {mode}")
+        if clean_corner is None:
+            clean_corner = mode == "production"
+        if mode == "visual_repair":
+            cap = cv2.VideoCapture(str(self.src))
+            try:
+                if (cap.get(cv2.CAP_PROP_FRAME_COUNT) != self.total or
+                        abs(cap.get(cv2.CAP_PROP_FPS) - FPS) > .001):
+                    raise ValueError("Visual repair must match the source frame count and FPS")
+            finally:
+                cap.release()
         assert not self.dest.exists(), f'{self.dest} exists; version-suffix a rebuild instead of overwriting'
         if clean_corner:
             import sys; sys.path.insert(0, str(self.root / 'scripts/video')); from gemini_mark import clean_frame as _cf, glyph_mask
@@ -359,11 +379,31 @@ class Build:
             mask = glyph_mask(samples)
             if mask is not None: cv2.imwrite(str(self.out / 'corner-mask.png'), mask * 255)
         cleaned, inpainted, declined = 0, 0, []
-        p = subprocess.Popen([self.ff, '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-i', str(self.out / 'edited.wav'),
-                              '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
-                              '-movflags', '+faststart', str(self.dest)], stdin=subprocess.PIPE)
+        # Reuse excess room tone in the settled hold. Keep at least a second
+        # after speech and complete the full camera move before the dissolve.
+        stop = self.total
+        if mode == 'production' and self.rows[-1]['kind'] == 'room_tone':
+            settled = self.close_start + CLOSE_PREHOLD + CLOSE_PUSH if self.close_start is not None else 0
+            stop = min(stop, max(settled, self.rows[-1]['start_frame']) + FPS)
+        outro = None
+        audio = self.out / 'edited.wav'
+        audio_args = ['-c:a', 'aac', '-b:a', '192k']
+        if mode == 'production':
+            outro = course_outro.plan(stop, FPS)
+            maps = course_outro.ffmpeg_args(stop, W, H, FPS)
+        elif mode == 'visual_repair':
+            audio = self.src
+            maps = ['-map', '0:v', '-map', '1:a', '-map', '1:s?']
+            audio_args = ['-c:a', 'copy', '-c:s', 'copy']
+        else:
+            maps = ['-map', '0:v', '-map', '1:a']
+        p = subprocess.Popen([self.ff, '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24',
+                              '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-i', str(audio),
+                              *maps, '-c:v', 'libx264', '-crf', '18', '-preset', 'medium',
+                              '-pix_fmt', 'yuv420p', *audio_args, '-movflags', '+faststart',
+                              str(self.dest)], stdin=subprocess.PIPE)
         spans = {**self.boards, **{k: v for k, v in self.grafts.items() if not v.get('audio_only')}}; src = Reader(self.src); vreaders = {}; legs = {k: Reader(self.out / f'leg-{k}.mkv') for k in spans}; last = None; ci = getattr(self, 'close_img', None)
-        for f in range(self.total):
+        for f in range(stop):
             row = next(r for r in self.rows if r['start_frame'] <= f < r['end_frame'])
             if self.close_start is not None and f >= self.close_start:
                 k = f - self.close_start; q = np.clip((k - CLOSE_PREHOLD) / (CLOSE_PUSH - 1), 0, 1); z = 1 + .2 * q * q * (3 - 2 * q)
@@ -389,7 +429,20 @@ class Build:
                     im = legs[row['visual']].at(lf - spans[row['visual']]['src_in'])
             p.stdin.write(im.tobytes()); last = im
         p.stdin.close(); assert p.wait() == 0
-        m = json.load(open(self.out / 'edit-manifest.json')); m['render_sha256'] = sha(self.dest)
+        m = json.loads((self.out / 'edit-manifest.json').read_text()); m['render_sha256'] = sha(self.dest)
+        m['render_mode'] = mode
+        if mode == 'visual_repair':
+            m['audio'] = dict(action='stream_copy', source=str(self.src))
+        if outro:
+            m['outro'] = outro
+            m['total_frames'] = outro['end_frame']
+            m['duration'] = outro['end_frame'] / FPS
+            m['timeline'][-1]['end_frame'] = stop
+            if isinstance(m['close'], dict):
+                m['close']['settle'] -= self.total - stop
+            m['timeline'].append(dict(kind='outro', label='Course outro', start_frame=stop,
+                                      end_frame=outro['end_frame'], audio_fill='digital_silence'))
+            m['boundaries'].append(dict(frame=stop, label='Course outro'))
         m['corner_mark'] = dict(cloned_frames=cleaned, inpainted_frames=inpainted, declined=declined)
         m['protected_files_unchanged'] = {k: sha(k) == v for k, v in self.hashes.items()}; assert all(m['protected_files_unchanged'].values())
         (self.out / 'edit-manifest.json').write_text(json.dumps(m, indent=2)); return m

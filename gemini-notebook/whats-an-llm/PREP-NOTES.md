@@ -1,6 +1,10 @@
 # What’s an LLM? — reroll preparation
 
-Updated 2026-10-08 after review of the shortened candidate. This kit prepares a fresh full-lesson generation; it is not a continuation of the former two-part lesson.
+The installed video is the approved [animation](../../course-assets/whats-an-llm/whats-an-llm.mp4).
+Use the [shared workflow](../../scripts/video/README.md) for production or repairs.
+This kit applies only to a requested NotebookLM reroll. It preserves the October
+teaching requirements with the updated definitions. Its raw roll lacks the
+branded outro, which is added in the final edit.
 
 The lesson moves from the app and its LLM engine, through patterns learned before use, to how the model uses the current words to build an answer one word at a time. Changing the supplied words changes what fits next; several words can fit even when the starting text stays the same.
 
@@ -21,4 +25,4 @@ Upload only the five files in `upload/`: the current Markdown, What’s an LLM?,
 
 The owner requested deletion of the unused How Training Works, Same Word. Different Odds., and Two Ideas Behind Every Answer boards. They are removed from the canonical lesson folder and active asset registry. Do not regenerate or upload them. Detailed training mechanics, percentage tables, and token mechanics belong to later lessons.
 
-Save the new raw video as `Prompts/whats-an-llm-reroll.mp4`, using the next unused reroll suffix if needed. Review its complete narration against the current lesson before production work. No generation, video replacement or publication is part of this prep update.
+Save the new raw video as `Prompts/whats-an-llm-reroll.mp4`, using the next unused reroll suffix if needed. Review its complete narration against the current lesson before production work. Keep the approved animation in place during preparation.

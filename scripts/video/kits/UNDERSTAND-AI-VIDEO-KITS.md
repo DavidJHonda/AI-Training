@@ -1,5 +1,10 @@
 # Understand AI Video Kits
 
+> **Historical section notes.** Check the [shared workflow](../README.md)
+> before reusing a direction or timing below. Use the [current registry](../../../gemini-notebook/upload-sets.json)
+> for source files and the current course for lesson order and installed media.
+> Earlier status labels and instructions apply to their recorded builds.
+
 > Current opener revision (2026-10-27): the opening blue declaration board is retired. Start directly with the revised lesson narration; retain the analogy, section map, and close. Essential points are folded into prose. This supersedes opening-board, creed, and opening-quote requirements below. Consult `gemini-notebook/upload-sets.json` for current preparation status and uploads. The existing MP4 still awaits revision.
 
 Prep status is controlled by `gemini-notebook/upload-sets.json`. Any lesson listed in

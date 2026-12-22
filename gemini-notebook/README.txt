@@ -1,8 +1,12 @@
-Video preparation — one folder per lesson
+NotebookLM source preparation — one folder per lesson
+
+For original animations, repairs and releases, start with scripts/video/README.md.
+Keep branding and the shared silent outro out of the raw generation. Add them
+during production as specified in scripts/video/EDIT-SPEC.md.
 
 Each lesson owns its editable PROMPT.txt, upload variants in assets/, and any prep
 notes or alternate kits. These are source material and belong in Git. The registry
-is upload-sets.json. Canonical teaching stays in lessons/ and boards in course-assets/.
+is upload-sets.json. Check the current lesson in index.html. Upload text lives in lessons/ and canonical boards in course-assets/.
 
 For a registered lesson:
   1. Edit its prompt, sources, or registry entry as needed.
@@ -19,7 +23,7 @@ Current prompts only. The registry's lessons list contains standard kits availab
 for sync. needs_preparation lists lessons whose legacy prompts were removed; prepare
 a fresh kit from the current lesson before generating. retired_kits records abandoned
 experiments without retaining their prompts. Old section notes are historical context,
-not upload instructions. Sync rejects prompts without the current four ordered blocks.
+not upload instructions. Sync checks the four ordered blocks, the required visual instruction and the under-500-word limit.
 
 AI Brain Break retains a purpose-specific activity prompt and source outside the
 standard lesson registry. Tail of Hanoi is part of its core lesson video; its

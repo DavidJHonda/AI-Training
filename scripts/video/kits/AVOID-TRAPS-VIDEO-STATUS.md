@@ -1,5 +1,10 @@
 # Avoid Traps Video Production Status
 
+> **Historical section notes.** Check the [shared workflow](../README.md)
+> before reusing a direction or timing below. Use the [current registry](../../../gemini-notebook/upload-sets.json)
+> for source files and the current course for lesson order and installed media.
+> Earlier status labels and instructions apply to their recorded builds.
+
 Prep status is controlled by `gemini-notebook/upload-sets.json`. Any lesson listed in
 `needs_preparation` requires a fresh kit; older “materials ready” or upload directions
 below describe historical work and do not authorize reuse.

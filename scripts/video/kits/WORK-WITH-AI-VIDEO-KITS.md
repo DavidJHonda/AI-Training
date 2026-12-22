@@ -1,5 +1,10 @@
 # Work With AI Video Kits
 
+> **Historical section notes.** Check the [shared workflow](../README.md)
+> before reusing a direction or timing below. Use the [current registry](../../../gemini-notebook/upload-sets.json)
+> for source files and the current course for lesson order and installed media.
+> Earlier status labels and instructions apply to their recorded builds.
+
 **Full opener reroll requested (2026-11-04):** David requested a complete new take to replace the mixed narration after the wording, map, and closing updates. Use the current `gemini-notebook/work-with-ai-opener/PROMPT.txt`, `upload/`, and `PREP-NOTES.md`. One consistent narrator per video. The package is prepared; generation and review are pending. Older pickup and donor instructions below are historical.
 
 

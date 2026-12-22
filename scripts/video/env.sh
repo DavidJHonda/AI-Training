@@ -6,9 +6,8 @@
 # persists (gitignored).
 #
 # Also self-tests the wheel's tpad filter: some builds silently produce ZERO padding
-# (output just comes out short, no error). All scripts here use the loop-filter
-# substitute regardless, but the test tells you whether hand-written tpad commands
-# from the README can be trusted on this build.
+# (output just comes out short, no error). The shared outro uses tpad.
+# Check the encoded transition with test_course_video.py after setup.
 #
 # Usage: bash scripts/video/env.sh
 set -euo pipefail
@@ -38,5 +37,5 @@ if [[ "$FRAMES" -ge 110 ]]; then
 else
   echo "tpad:   BROKEN in this wheel build ($FRAMES frames; expected ~120)."
   echo "        Hand-written tpad commands will silently under-pad — use the loop"
-  echo "        substitute from README.md. The scripts here already do."
+  echo "        substitute in TECHNICAL-RECIPES.md. Verify the final frame count."
 fi

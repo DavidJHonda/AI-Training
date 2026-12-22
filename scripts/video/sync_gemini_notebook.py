@@ -64,6 +64,19 @@ def load():
     return lessons
 
 
+VISUAL_INSTRUCTION = ("No photos or photorealistic imagery. "
+                      "Illustrated, cartoon, and stylized people are allowed.")
+
+
+def validate_prompt(lesson):
+    text = (ROOT / lesson['prompt']).read_text()
+    words = len(text.split())
+    if words >= 500:
+        sys.exit(f"{lesson['slug']}: {words} words, keep the NotebookLM prompt under 500")
+    if VISUAL_INSTRUCTION not in text:
+        sys.exit(f"{lesson['slug']}: missing required visual instruction: {VISUAL_INSTRUCTION}")
+
+
 def sources(lesson):
     files = [lesson["markdown"], *lesson["uploads"]]
     for board in lesson.get("post_only", []):
@@ -99,7 +112,7 @@ def readme_text(lesson, files):
         f"{lesson['title']} — what to do", "",
         f"1. Upload every file in upload/ ({WORDS.get(n, n)} files). Nothing else goes in as a source.",
         "2. Paste PROMPT.txt into the video customization box; do not upload it.",
-        f"3. Save the roll as {lesson['save_as']} (or the next unused -reroll-N name).",
+        f"3. Save the roll as {lesson['save_as']} (or the next unused suffix for this roll).",
         "   Never overwrite a raw roll or the finished video.", "", "upload/ contains:",
     ]
     lines += [f"  {Path(f).name}    <- {f}" for f in files]
@@ -115,12 +128,12 @@ def readme_text(lesson, files):
         "This README and upload/ are generated from gemini-notebook/upload-sets.json.",
         "Run scripts/video/sync_gemini_notebook.py after changing sources or registry fields; use --check before generating.",
         "Do not upload README, notes, checklists, manifests, prompts, or lesson PDFs.",
-        "The watermark toggle does not take effect; the build removes the mark.",
+        "Review the raw roll for corner marks. Add the shared silent outro only in the final edit.",
     ]
     if lesson.get("kit"):
-        lines += ["", f"Scene directions and status: {lesson['kit']}."]
+        lines += ["", f"Lesson-specific prep notes and history: {lesson['kit']}."]
     if lesson.get("notes"):
-        lines += ["", f"Status: {lesson['notes']}"]
+        lines += ["", f"Prep record: {lesson['notes']}"]
     return "\n".join(lines) + "\n"
 
 
@@ -207,6 +220,7 @@ def main():
     # Validate the complete selection before changing any generated bundle.
     for lesson in lessons:
         sources(lesson)
+        validate_prompt(lesson)
     if a.check:
         sys.exit(check(lessons))
     mpath = OUT / "MANIFEST.json"

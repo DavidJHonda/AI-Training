@@ -3,7 +3,10 @@
 Read this file completely before reviewing a lesson video. It replaces the r5
 grader and every numeric rubric. There are no scores, dimensions, or totals.
 
-The course is for 16-year-olds. A video's job is to replace the lesson reading.
+Review for a high-school student who may watch instead of reading. Apply the
+same teaching standard to original animations, edited NotebookLM recordings
+and mixed productions. References to multiple rolls apply only when comparing
+recordings. The [shared workflow](README.md) defines each production method.
 
 ## The one question
 
@@ -28,16 +31,16 @@ merely because that roll supplies the required questions and closing words.
 
 ## Required inputs
 
-1. The current lesson. **The live page in `index.html` is the authority**: the
+1. The current lesson. **The current lesson in `index.html` is the authority**: the
    essential teaching points are what a student reads there. Read it as an
    editor; it is the grounding source, not presumed infallible. The Markdown
-   under `lessons/` is the upload source and tells you what the roll was asked
-   to teach. It may carry more than the page (video-prep nuance such as Support
+   listed in the registry is the NotebookLM upload source. For an original
+   animation, also check the approved script or timed scenes. It may carry more than the page (video-prep nuance such as Support
    Trap's activity detail); teaching taken from it is an accurate addition, not
    an error. If the Markdown lacks something the page teaches, that is a
    materials bug: fix it before the next roll and say so in EDITING NOTES.
 2. The complete timestamped transcript of the candidate
-   (`grade_bundle.py` writes `transcript.txt`). Listen to the audio wherever the
+   (reviewed English VTT or the `transcript.txt` from `grade_bundle.py`). Listen to the audio wherever the
    wording matters or the transcript is uncertain.
 3. For a finished edit, watch the whole file end to end.
 
@@ -87,14 +90,16 @@ Use these criteria:
    a misplaced beat. Identify exact source words, files, and timestamps. An isolated
    wrong word/phrase can qualify when a coherent correct donor phrase exists.
    A THIN or MISSING essential explanation can qualify only when an identified
-   existing roll supplies the complete correct beat and it can be joined
-   coherently. Check donor wording and audition the joins in context before
+   take supplies the complete correct beat and it can be joined coherently.
+   An auditioned new recording or synthetic insert can qualify under Edit Spec §9. Check donor wording and audition the joins in context before
    treating it as a verified repair source. A hoped-for donor or rewritten
    on-screen text is not a repair plan. Follow the approved narration-repair scope and plan;
    reuse approval already given for the same work.
 3. **REROLL**: an essential point is THIN, MISSING, or WRONG, or a hard requirement
-   is missed, and no complete feasible repair using identified audio from existing
-   video rolls is available. State exactly what a new generation needs to teach.
+   is missed, and no complete feasible repair using identified audio is available.
+   State exactly which narration needs to be generated again. For an original
+   animation, regenerate or record the affected passage when practical. A new
+   NotebookLM roll is only relevant to a NotebookLM production.
 
 THIN essential teaching never passes merely because its topic is mentioned.
 A correct graphic cannot fix wrong or absent spoken teaching. A repaired candidate
@@ -132,17 +137,16 @@ Rules for the plan:
 - The board leg stretches or shrinks to the grafted audio; its rings follow the
   alternate roll's spoken onsets.
 - Complete and slightly overlong still beats concise and incomplete for the base
-  roll, because excess can be cut, while missing narration needs a verified donor
-  or a new roll. Visual defects never decide the choice;
-  list them as editing notes.
+  narration. Select the best visual sequence independently. List visual defects
+  as editing notes and judge their impact on the finished edit.
 - The owner reads the quoted pairs and arbitrates ties. He does not need to watch
   both rolls; the table is the comparison.
 
 ## Source QA
 
 If the lesson itself contains a material error or contradiction, say so with
-the exact lesson line and the correction. Fix the lesson and the generation
-materials before repairing or rerolling the video. Taste, wording preference,
+the exact lesson line and the correction. Resolve it before producing new audio.
+Update the lesson and its materials together when authorized. Taste, wording preference,
 and harmless compression are not Source QA failures.
 
 ## Not evaluated here
@@ -151,7 +155,7 @@ Visual quality, Notebook highlighting, the engine's close, gibberish props,
 animation, style, and runtime do not determine the narration verdict. Their final
 verification belongs to the ship checklist in `scripts/video/README.md`.
 
-The evaluation still includes a proposed board-highlighting and camera plan for
+For actual boards include a proposed highlighting and camera plan for
 David's review before editing, following `EDIT-SPEC.md` section 1b. Inspect the
 current board images and actual narration; identify each board's whole-card or
 section-level highlight sequence and full-view or complete-card zoom treatment.
@@ -183,8 +187,8 @@ GRAFTS: <count>, all under boards | <exceptions>
 ```
 
 After the narration review and any best-of plan, include one proposed edit plan
-for the selected version. Use the board table from Edit Spec section 1b, followed
-by any narration changes and selective pauses (with the required words/timestamps
+for the selected version. Use the animation sequence from Edit Spec §1a or
+the applicable board rows from §1b. Include any narration changes and selective pauses (with the required words/timestamps
 and gap measurements). Reuse details already reported rather than duplicating
 them. Clearly distinguish proposed treatment from already-approved treatment.
 If a reroll is needed first, mark timing-dependent choices provisional; finalize
@@ -204,7 +208,7 @@ HARD REQUIREMENTS:
 ERRORS: <timestamp — what was said — what the lesson says> | none
 SOURCE_QA: PASS | FAIL — <lesson line and correction>
 ADDITIONS: <accurate additions worth keeping or adding to the lesson> | none
-REPAIR PLAN: <each failed point — proposed cut/move, existing donor file, exact words, source/target timestamps, join feasibility, and listening status> | none
+REPAIR PLAN: <each failed point — proposed cut/move, identified take or insert, exact words, source/target timestamps, join feasibility, and listening status> | none
 EDITING NOTES: <replaceable visual defects, excess to cut, selective pause proposals under Edit Spec section 6> | none
 LISTENING: <what was heard rather than read; anything still unheard>
 ```

@@ -1,0 +1,21 @@
+const {GlobalFonts,createCanvas,loadImage}=require('@napi-rs/canvas');
+const fs=require('fs');
+GlobalFonts.registerFromPath('../../../scripts/video/assets/fonts/PlusJakartaSans-wght.ttf','Jakarta');
+GlobalFonts.registerFromPath('/System/Library/Fonts/Supplemental/Georgia Italic.ttf','Geo');
+(async()=>{
+ const mark=await loadImage('../../../icons/logo-mark-white-cropped.png');
+ const canvas=createCanvas(2560,1440),g=canvas.getContext('2d');
+ g.scale(2,2);
+ g.fillStyle='#0f2e7a';g.fillRect(0,0,1280,720);
+ g.drawImage(mark,640-91.5,104,183,138);
+ const bold='800 68px "Jakarta"',italic='italic 68px Georgia';
+ g.font=bold;const w=g.measureText('Be Smarter').width;g.font=italic;
+ const left=(1280-w-20-g.measureText('Than the Tool').width)/2;
+ g.fillStyle=g.strokeStyle='#fff';g.lineWidth=1.7;g.font=bold;
+ g.fillText('Be Smarter',left,348);g.strokeText('Be Smarter',left,348);
+ g.font=italic;g.fillText('Than the Tool',left+w+20,348);
+ g.textAlign='center';g.fillStyle='#ffcf58';g.font='700 37px "Jakarta"';g.fillText('AI Predicts. You Decide.',640,428);
+ g.fillStyle='rgba(255,255,255,.42)';g.fillRect(584,489,112,2);
+ g.fillStyle='#ffffff';g.font='700 44px "Jakarta"';g.fillText('BeSmarterThanTheTool.com',640,575);
+ fs.writeFileSync('work/outro.png',canvas.toBuffer('image/png'));
+})();

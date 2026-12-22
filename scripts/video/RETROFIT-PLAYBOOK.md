@@ -1,13 +1,15 @@
 # Board retrofit: current JPG assets
 
-Updated 2026-09-15. Read [Edit Spec](EDIT-SPEC.md) for scope and visual/audio rules.
+Read [Edit Spec](EDIT-SPEC.md) for scope and visual/audio rules.
 This procedure replaces board spans without rebuilding the canonical artwork.
 Use [Technical Recipes](TECHNICAL-RECIPES.md) only for a relevant rendering problem.
 
 ## 1. Identify scope and sources
 
 A visual-only retrofit preserves narration, duration, FPS, and the copied audio
-stream. New pauses or narration changes are a separate approved audio scope.
+stream. Keep existing captions, the transcript and any outro in sync.
+Use the repair mode in [Technical Recipes](TECHNICAL-RECIPES.md#course-outro).
+New pauses or narration changes are a separate approved audio scope.
 Use a fresh `Prompts/<lesson>-vN.mp4` output and leave the finished video unchanged.
 Do not require every existing board to be rebuilt for a narrow repair; report
 unrelated defects under Edit Spec section 1.
@@ -97,8 +99,8 @@ For the final encoded candidate:
   base for a visual-only repair. An approved audio-changing build follows its
   explicit duration/frame plan instead.
 - Run `transition_guard.py` on every declared output boundary and inspect the
-  strips. The first restored frame must already be the approved destination,
-  with no stale scene tail. A detector pass alone is insufficient.
+  strips. Check the first restored frame of a hard cut for stale scene tails.
+  Review intentional transitions under Edit Spec §10.
 - Inspect settled frames at each changed ring state: complete component, correct
   color/onset, fixed 4 px stroke (6 px at 1080p), readable text, and no clipped edges.
 - Confirm changed boards open whole and their compact/dense treatment is correct.

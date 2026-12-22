@@ -1,6 +1,6 @@
 # Edit spec: scope and production standards
 
-Updated 2026-10-08. [README](README.md) is the shared workflow and shipping
+[README](README.md) is the shared workflow and shipping
 checklist; [Narration Review](NARRATION-REVIEW.md) owns teaching verdicts;
 [Technical Recipes](TECHNICAL-RECIPES.md) holds implementation details.
 This file owns build scope and board/audio treatment.
@@ -12,7 +12,7 @@ and Vercel deployment require a separate batch-publishing request. Follow the
 
 ## 1. Scope: full production or narrow repair
 
-A **full production pass** prepares a raw roll or unfinished edit for shipping.
+A **full production pass** creates an original video or prepares a roll or unfinished edit for shipping.
 Apply the standards below throughout the candidate, preserving compliant spans
 rather than rebuilding them unnecessarily.
 
@@ -33,9 +33,47 @@ them and must not label it ready to ship. All standard videos must satisfy the
 whole-file ship checklist before local shipping. Passing that checklist is separate
 from the owner's authorization to ship locally or publish a batch.
 
+## 1a. Original animated lessons
+
+The approved *What’s an LLM?* cut sets the style for new original animations.
+Use its design and pacing as a reference, then choose examples from the new
+lesson. The lunch counter, food examples and specific voices belong to that
+lesson. For hybrid edits apply these directions to original animated scenes.
+
+- **Teach through motion.** Start with a question, example or problem a student
+  can picture. Show what changes and why. Give viewers time to read the result.
+  A brief prediction pause or countdown can help when the answer follows within
+  the video. Leave room for the viewer to think before the reveal. Check the
+  captions for spoilers. Keep course activities on the page.
+- **Design for high school.** Use bold, legible type, strong contrast, clear
+  illustrations and purposeful motion. Skip smiling objects, stars with faces,
+  decorative sparkles, exaggerated bouncing, nursery-rhyme imagery and cute
+  sound effects. Familiar phrases can be shown as text when the lesson uses them.
+- **Show the action first.** For new animations, default to objects, hands,
+  diagrams and the work itself. Leave out cartoon presenters, smiling avatars,
+  oversized heads, dot eyes and machines with faces. In the Chinese Room,
+  follow the note under the door, show the rulebook lookup and follow the
+  reply back. For two coworkers, show their prompts and the plans on their
+  screens. If a person is essential to the explanation, use natural proportions
+  and restrained expressions. A neutral scan icon can explain face recognition.
+  Check every return to the example, including cutaways and recap graphics.
+- **Keep the approved header.** Use the course mark and “Be Smarter Than the Tool”
+  on the navy title bar with the current lesson title at right. The bar occupies
+  the top 80 px at 720p or 120 px at 1080p. Reserve the space through transitions,
+  including near labels and pencils. Check captions and player controls below.
+  The outro replaces the full image, including the header.
+- **Write for the ear.** Use a conversational voice that respects a capable
+  beginner. Preserve the meaning, definitions, qualifications, worked examples
+  and required closing words. Align the page, audio, graphics and transcript.
+- **Plan the sequence.** For each teaching point record the narration, on-screen
+  action, timing and any reveal. Use §1b for actual course boards. An original
+  demonstration can explain the same principle with different visuals. It does
+  not need a JPG insert, camera zoom, outline or realistic photo just to satisfy
+  a board rule. Use §7 for the final takeaway and outro.
+
 ## 1b. Review the board plan before the first build (owner rule, 2026-09-16)
 
-Include a brief board-highlighting and camera plan with the video evaluation.
+For each actual course board in scope, include a brief highlighting and camera plan.
 Inspect the current assets and follow the actual narration. Present one row per
 board in scope, using its exact title; for a narrow repair, list only affected
 boards and preserve previously approved treatment elsewhere.
@@ -94,20 +132,12 @@ under rule 8 and can remain within a board's topic block (rule 8b).
 
 ## 3. Open at full view
 
-Every board appears first as the complete, unmarked board, filling the frame
-with the house side bars if its shape needs them. Hold that full view for at
-least two seconds, or until the first item-level beat if that comes later.
-Never open a board already zoomed or already ringed.
-
-The full view comes from arriving early, not from a pause. A board arrives at
-the start of the narration that introduces it ("This chart maps out…", "Sometimes
-a teacher will allow…", "Say you snap a photo…"), replacing Notebook's stock
-for that sentence, so the whole board is on screen while the narrator sets it up.
-If a board has no spoken introduction and the narrator names the first card
-inside two seconds, the ring pops at the first item's onset in the full view and
-the dive waits; the board is still seen whole first. (Owner rule 2026-09-12: a
-pause is never inserted between a board's introduction and its first item; the
-earlier rule that did so is withdrawn.)
+Introduce a course board in a complete, unmarked view. Use the house side
+bars where needed. Bring the board in with the introductory sentence and keep
+it whole for at least two seconds. If the first item is named later, stay whole
+until then. If the first item arrives earlier, show the complete board first,
+bring in its ring on the spoken cue and defer the zoom until the two seconds
+have elapsed. Do not add a pause for the camera. Closing boards use §7.
 
 ## 4. Compact or dense: decided by text, not structure
 
@@ -140,10 +170,8 @@ full view, and the ring traces the bubble's own border, not the text inside it.
 - **Stroke weight is a fixed on-screen width** (owner rule 2026-09-26): 6 px at
   1080p, which is 4 px in the 1280x720 delivery frame, whatever the camera's zoom
   on the board — full view, dive, or pan. `ken_burns_path.ring_px(out_h)` is the
-  single source of truth. This replaces the 2026-09-21 rule (stroke scaled with the
-  artwork, 5 px at a full-width 1600 px board) and the earlier constant 5 px. Videos
-  shipped under either earlier rule are not rebuilt; apply this from the next build
-  onward.
+  single source of truth. Apply this to new builds and approved board changes.
+  Leave historical releases alone.
 - One ring per point being made. A whole-card ring traces the card's outer
   boundary. Two card layouts, two rules (owner, 2026-09-21): when the cards are
   columns inside one shared white box (Why Hallucinations Happen, Check the
@@ -205,14 +233,27 @@ without asking again unless the pause plan materially changes.
 
 ## 7. The standard close
 
-Use the current canonical closing JPG referenced by the page. For a video canvas,
+For lessons with a standard closing board, use the current canonical closing
+JPG referenced by the page. For a video canvas,
 `make_close_board.py --lesson <lesson-id>` reads that asset through
 `CLOSE_BOARD_ASSETS` and reads its matching closing copy from `CLOSE_BOARDS`; do not retype or
 recreate the pill/sticky, change the white background, or alter its proportions.
-The standard motion is a 48-frame hold, 150-frame push to 1.2x, and a settled hold
+The closing board has its own 48-frame hold, 150-frame push to 1.2x, and a settled hold
 at 30fps. Longer narration adds hold time, not more zoom. Preserve compliant closes
-in narrow repairs. Replace Notebook's close/outro in full production; the course
-close is the literal final frame. The AI Brain Break activity is exempt.
+in narrow repairs. Replace Notebook's own ending in full production. AI Brain
+Break is exempt from the closing board. An approved animated takeaway can
+serve as the lesson close, as in *What’s an LLM?*
+
+**All new course videos end with the same silent outro.** Finish the last
+line, allow a brief reading pause, then dissolve to [the full-screen navy
+card](assets/course-outro.png) over 0.30 seconds. Hold it still for three full
+seconds through the last frame. At 30 fps this is a nine-frame dissolve and a
+90-frame hold. Preserve the logo, course title, “AI Predicts. You Decide.”
+and BeSmarterThanTheTool.com exactly as approved. Keep the lesson title bar,
+music, speech, sound effects and captions off the outro. Use it only once.
+The two closing lines are the last words spoken. They do not include a URL
+or sign-off. Omit the outro on raw generation requests and scene previews.
+Leave the ending intact on a narrow repair unless the ending is in scope.
 
 ## 8. Preserve engaging Notebook graphics and animations (owner rule 2026-09-29)
 
@@ -257,23 +298,11 @@ topic blocks under rule 8b. Do not invent course-style boards for the video; a n
 supporting image follows the owner’s photographic preference in rule 8d. The
 Notebook stock-photo and mark cleanup rules still apply.
 
-The engine burns a "Gemini Notebook" mark into the bottom-right corner of every
-scene it renders (present on the September 4–9 rolls too; the audit of 2026-09-11
-found it on seven of eight Build Your Skills videos). Owner decision 2026-09-11: it never ships, for
-one reason: in a repaired video it blinks on at every cut back to Notebook and off
-at every board, which reads as a glitch. Google makes the visible mark optional
-(its help page: AI Pro and Ultra users can turn off "Visible watermarking" in the
-Gemini Notebook profile menu; SynthID stays embedded regardless, and nothing in
-Google's generative-AI terms requires the visible mark). David's account is Ultra
-and the toggle is off, **but it does not take effect** (verified 2026-09-20: both
-Fake Trap materials-test rolls carried the mark on every frame). So every roll is
-assumed to carry the mark, and a marked roll is not a generation mistake. The
-render loop in `editspec_build.py`
-removes it on every kept Notebook frame (`gemini_mark.py`): paper cloned from the
-same frame where the surround is paper, otherwise an inpaint of only the mark's
-glyph strokes, using a mask learned from that roll's own paper frames. Frames it
-declines are listed in the manifest and must be looked at. Board legs and the
-close never carry it.
+Inspect the actual source for a NotebookLM corner mark. Track its presence
+per roll. Kept scenes should transition cleanly to unmarked boards. Check the
+encoded result and inspect any frames the existing renderer flags. Preserve the
+course logo and intentional website credits. Historical observations about a
+generation setting do not establish the behavior of a new roll.
 
 ## 8b. Use supporting drawings to break up a board run (owner rule 2026-09-12)
 
@@ -307,7 +336,8 @@ a third under a drawn person); then the live video's own drawings when a reroll
 replaces it (Layers v3: the live animation under the scale beat). Donor drawings
 carry the same bans as the roll's own (no photographs or photorealistic imagery,
 logos, misleading numerical claims, recreated course boards;
-illustrated, cartoon, and stylized people are allowed, owner rule 2026-09-26).
+illustrated people may appear in the source under §8c). Screen the selected
+art for the high-school audience under §1a.
 Independent examples and animations explaining a board's idea are allowed under
 rule 8; matching the topic does not make a scene a recreated board.
 When available drawings are weak, repetitive, misleading, or missing, propose a
@@ -343,10 +373,12 @@ whether or not a person is in frame. Two earlier rolls surfaced Getty watermarks
 mid-span, so the source and license of any Notebook photograph is unknowable
 from the frames, and a public course video cannot carry that question.
 
-Notebook people rule (owner rule 2026-09-26): "No photos or photorealistic imagery. Illustrated, cartoon, and stylized people are allowed." A drawn,
-cartoon, or stylized person in a Notebook scene ships; a photographed or
-photorealistic one from Notebook never does. Every Notebook video prompt carries
-that sentence verbatim. The owner’s 2026-09-29 preference for newly generated
+Notebook source prompts keep this sentence verbatim (owner rule 2026-09-26).
+"No photos or photorealistic imagery. Illustrated, cartoon, and stylized people are allowed."
+At edit time, apply the high-school audience check in §1a. Keep appropriate
+drawings. Replace childlike characters and mascots with the action or example
+they represent. Photographs and photorealistic people from Notebook never ship.
+The owner’s 2026-09-29 preference for newly generated
 supporting images is different: realistic high school students, under rule 8d.
 That preference does not authorize unknown-source Notebook stock photographs.
 
@@ -377,7 +409,11 @@ targeted repair before a replacement. State the teaching benefit of the new
 illustration; visual consistency or polish alone is not a reason to replace an
 effective animation. Use canonical assets for actual course boards (rule 2).
 
-**Style for graphics we create (owner direction 2026-09-29):**
+These style rules apply to custom editorial inserts. Original animated
+demonstrations follow §1a. The prompt restrictions in §8c apply to NotebookLM
+source generations.
+
+**Style for custom editorial inserts (owner direction 2026-09-29)**
 
 - **People and settings:** use realistic, photographic-looking high-school-age
   students with natural proportions, expressions, and poses in believable school,
@@ -423,11 +459,22 @@ the canonical boards; they do not replace or restate them as newly designed boar
 
 ## 9. Narration changes and targeted repairs
 
-Outside approved pauses and narration repairs, audio is untouched. Narration
-cuts, moves, and grafts follow the approved scope and edit plan: identify exact
-source/replacement words, files, and timestamps. Reuse approval already given
-for the same repair; do not ask again. Approved grafts use coherent course
-narration from existing video rolls, level-matched and listed for listening.
+Default to no continuous background music in new productions. Keep cues
+sparse and tied to an action, such as a countdown, typing or a tap. The
+narration should remain clear throughout. The outro is silent. A visual-only
+repair preserves the approved audio, including any existing score.
+
+For new narration or an authorized correction, use the best suitable existing
+take, a fresh recording or a targeted synthetic line. Try an existing complete
+donor first when available. The revised definitions in *What’s an LLM?* used
+a locally generated Kokoro insert with existing NotebookLM narration. That
+example establishes an option for precise corrections. It does not require a
+particular voice, voice change or full reroll.
+
+Record the source, exact wording, timing and purpose of changes. Match pace,
+level and tone. Audition each join in context and check the full encoded mix.
+Update the graphics, answer timing and captions wherever the new line affects
+them. Reuse approval for the same work.
 
 **Best-of grafts (owner rule 2026-09-14).** When the review's best-of plan
 names a beat that the alternate roll teaches better, the candidate carries that
@@ -449,13 +496,20 @@ report broader checks not performed and any known pre-existing defects. A full p
 also completes the whole-file ship checklist.
 
 1. Decoded frame count equals the plan; each leg decodes its span exactly.
-2. `transition_guard.py` passed every declared boundary, and the strips were
-   inspected: the first frame after each boundary is already the destination.
+2. Run `transition_guard.py` on every declared boundary and inspect the strips.
+   A hard cut must land directly on the destination. For a planned wipe or
+   dissolve, check the whole transition and both settled frames against the
+   plan. Record each flagged interval, the detector result and the visual
+   finding separately. A verified intentional transition can pass manual review.
+   Investigate unexplained spikes and fix stray frames before shipping. Never
+   lower the threshold to hide a warning.
 3. Each edited pause measured against the approved selective-pause plan, with
    listening checks and any unverified transitions reported.
-4. Every settled ring frame inspected at full resolution: right card, complete
-   card inside the ring, nothing clipped, 5 px stroke at wide and dive cameras.
-5. Every board's density decision and full-view open confirmed by frame.
+4. For boards, check density and full-view openings, then inspect each settled
+   highlight at full resolution. Confirm bounds, complete cards and the fixed
+   stroke from §5 at each zoom.
+5. For animation, inspect the title bar, examples, timing and answer reveals.
+   Check the final words, captions and ending under §7 for all new videos.
 6. What was not auditioned. Transcripts and correlations never certify audio;
    the joins David must listen to are listed with timestamps.
-7. Anything left undone, with the reason. Live video and lesson unchanged.
+7. Record remaining issues, approvals and actual release status under the shared workflow.

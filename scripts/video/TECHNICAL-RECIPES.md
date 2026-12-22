@@ -11,6 +11,79 @@ or permission to edit/publish. Inspect the current scripts and source properties
 before adapting a recipe. Use source hashes and an explicit candidate output path.
 Existing boards are canonical JPGs; do not regenerate them from historical HTML.
 
+## Animated lesson production
+
+Use [Edit Spec §1a](EDIT-SPEC.md#1a-original-animated-lessons) and the installed
+*What’s an LLM?* as the visual reference. The following procedure starts at
+the repository root. Use a separate project per lesson and version outputs.
+
+1. Map the current reading, definitions and takeaway to the script. Record
+   voice sources and word timings. Use the approved narration and sparse cues
+   without a music bed. Keep a clean mix so changing one phrase does not
+   require another generation of the entire lesson.
+2. Generate the title strip using Node, `@napi-rs/canvas` and Georgia Italic.
+   On the production Mac the Codex runtime supplies the Node dependency.
+   The helper writes a fresh file and rejects overlapping titles.
+
+   ```sh
+   export NODE_PATH="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules"
+   mkdir -p output/example-animated
+   node scripts/video/render_title_bar.cjs "Lesson title" output/example-animated/bar.png
+   ```
+
+3. Render scenes from the timed script. Composite the 2560×160 strip at
+   1920×120 on the master or 1280×80 on the web copy. Keep it fixed during
+   scene transitions. Apply the full-screen outro below after this composite.
+4. Export the 1080p master and 720p web copy from the same timeline. Verify
+   caption timing at both sizes. Deliver the web MP4 with a same-stem English
+   WebVTT sidecar, including when captions are also embedded. Retain the
+   master, script, voice sources, graphics, timings and rebuild instructions.
+5. Review the encoded result and compare the version chosen for installation
+   with the approved candidate. Follow the [release checklist](README.md).
+
+The local reference project is `output/whats-an-llm-animated/`. Its
+`export_final.py` and `check_release.py` are specific to that recording.
+Earlier scripts and mixes in the project reproduce intermediate drafts. Never
+reuse their filenames, spoken words, fixed cue counts or fade time for another
+lesson.
+
+## Course outro
+
+Choose the render mode explicitly when editing an existing movie. The
+shared builder accepts a 1280×720, 30 fps timeline.
+
+| Call on the prepared build | Use |
+|---|---|
+| `build.render()` | Full production from a lesson without an outro. Adds the shared fade and hold. May reuse surplus closing room tone after speech and the closing movement. |
+| `build.render(mode="visual_repair")` | Keep the complete installed timeline, including any existing outro. Copy original MP4 audio and embedded subtitles. Preserve the matching VTT separately. |
+| `build.render(mode="edited_audio")` | An approved audio change with the ending already provided in the input timeline. Encode the edited mix without appending an outro. Retime and verify captions. |
+
+Use the returned manifest for the encoded frame count and duration. The
+pre-render manifest describes the input lesson. Review the final pause in
+context. Include all planned reading time in the lesson before the final
+room-tone row. For an existing ending, retain its frames in the timeline
+and avoid a replacement close spanning that ending. Run whole-file QA after
+assembly. A custom renderer bypasses these automatic steps.
+
+For a custom Python renderer, import `course_outro` from `scripts/video`.
+Use the original lesson picture as input 0 and the audio mix as input 1.
+Insert the following options after those two inputs and before the output
+codec options. Omit `captions` for a film without an embedded VTT track.
+
+```python
+timing = course_outro.plan(fade_start_frame, fps)
+args += course_outro.ffmpeg_args(fade_start_frame, width, height, fps,
+                                 captions=caption_path)
+```
+
+The helper maps picture, sound and optional subtitles. It trims the lesson
+and audio at the chosen frame, holds the last image for the dissolve and pads
+the ending with silence. Set the start after all speech, cues, captions and
+reading time. To retain the entire input, use its frame count. Leave off
+`-shortest`. Verify the encoded frame count equals `timing["end_frame"]`.
+Finish all close-board motion or repairs before this step. Skip it if a
+source already has the approved ending.
+
 ## Setup (once per machine)
 
 ```
@@ -19,8 +92,20 @@ bash scripts/video/env.sh
 
 Builds `.video-venv/` (gitignored) with opencv + the imageio-ffmpeg wheel — the
 wheel ships a full ffmpeg binary, no system ffmpeg needed — and self-tests `tpad`
-(silently broken in some wheel builds: zero padding, no error; the scripts here
-use the loop substitute regardless).
+(some builds silently omit padding). The outro uses a short clone for the
+dissolve. Run the actual render tests below before relying on a new environment.
+Install `faster-whisper` and its model for optional `grade_bundle.py`
+transcription. An animation project may have additional dependencies.
+
+```sh
+.video-venv/bin/python scripts/video/test_course_video.py
+python3 scripts/video/test_sync_gemini_notebook.py
+python3 scripts/video/sync_gemini_notebook.py --check
+python3 scripts/verify-lesson-names.py
+```
+
+On a new checkout, generate the ignored uploads with
+`python3 scripts/video/sync_gemini_notebook.py` before checking them.
 
 The common delivery format is H.264 1280×720 at 30fps with AAC audio; inspect
 actual inputs rather than assuming every roll is identical. Re-encode video once
@@ -30,7 +115,10 @@ audio changes. A typical video encode is
 
 ## Tools
 
-`PY=.video-venv/bin/python`
+The table uses filenames relative to `scripts/video/`. From the repository root
+set `PY=.video-venv/bin/python` and include the directory in commands, for
+example `"$PY" scripts/video/frames.py in.mp4 outdir`. Use the close-repair
+tools on the teaching close only. Keep the subsequent branded card intact.
 
 | Tool | Job |
 |---|---|
@@ -45,20 +133,18 @@ audio changes. A typical video encode is
 | `$PY excise_audio.py` | remove a stray spoken word from audio only (`--probe` RMS map first, then `--cut`) |
 | `$PY graft_scene.py` | move a scene between videos: `--insert` (full graft, incl. replace-the-ending via `--resume-at` past the end) or `--replace-visual` (donor visuals over a base span, audio untouched, auto trim/freeze-fill) |
 | `$PY splice_integrity.py` | compare a visual repair with its pristine source; enforce frames/FPS/audio, detect residual source-frame islands, and render every-frame boundary strips |
-| `$PY transition_guard.py` | audit output-timeline splice frames after any hybrid/audio-changing edit; fail on 1-6-frame intermediate visuals and render mandatory every-frame strips |
+| `$PY transition_guard.py` | audit output-timeline splice frames after any hybrid/audio-changing edit; flag possible 1–6-frame islands and inspect every-frame strips under Edit Spec §10 |
 | `$PY audio_gap_review.py` | build contextual WAV clips for manual KEEP / ATTENUATE / ROOM_TONE decisions; never edits the source |
 | `$PY replace_audio_with_room_tone.py` | replace a confirmed blip or stray syllable with equal-duration nearby room tone; video stream is copied and verified bit-identical |
 | `$PY make_standard_close_plan.py` | build the fixed standard close move: 48-frame full-board hold, 150-frame push to 1.2x, then a same-size settle for the remaining narration |
 
 ## Hard-won gotchas
 
-- **A visual-only retrofit must not ship `editspec_build`'s audio (2026-09-16, Training v3→v4):** `Build.keep()`
-  crossfades 5 ms of room tone at BOTH ends of every timeline row, and a board retrofit splits rows at the
-  board cuts, which land mid-sentence. Training's row edge at source 7212 sat inside the word "packaged"
-  and measured a 14,000-sample dip against the live track. When the audio is supposed to be untouched,
-  render with the framework, then remux: `-c:v copy` the candidate's video and supply the live track's
-  decoded PCM (plus any approved tail from `edited.wav`) as the audio; encode AAC once. Verify with a
-  sample-level diff against the live track (Training v4: corr 0.99999, no 10 ms window above codec noise).
+- **Preserve the approved soundtrack on visual repairs.** Use
+  `mode="visual_repair"` or map the approved source audio with `-c:a copy`.
+  `Build.keep()` adds short fades to the edited WAV. Using it for a picture-only
+  repair can damage a word that spans a picture cut. Verify copied audio by
+  stream hash. Any change to the audio or duration needs its own approved plan.
 - **Never borrow drawings from `course-assets/<lesson>/<lesson>.mp4` (2026-09-14, Why Learn AI v4):** `keep(..., video_src=)`
   frame numbers are tied to one specific file. The live filename changes contents at every ship, so a
   build that borrowed from "the live video" on 2026-09-13 borrowed from v3 itself a day later and put the
@@ -101,7 +187,7 @@ audio changes. A typical video encode is
   legs through the concat FILTER (or feed them as separate inputs to the final
   graph) so pixel formats are negotiated; verify by EYEBALLING frames after the
   junction, never by count alone.
-- **Never put `fps=30` after `loop`** — loop's cloned frames carry duplicate
+- **Reset timestamps between `loop` and any `fps` filter** — loop's cloned frames carry duplicate
   pts, and the fps filter silently DROPS every clone (same failure signature
   as broken tpad: container duration right, video stream short; hit 2026-07-24
   on the support-trap-v2 build, 322 frames gone, caught by frame count).
@@ -184,6 +270,8 @@ ffmpeg -y -t 223.76 -i course-assets/why-learn-ai/why-learn-ai.mp4 -i Prompts/wh
 **FREEZE-EXTEND** — extend the last frame only within the approved timing plan.
 If audio needs extending, use matched room tone rather than digital-zero padding.
 
+### Single-region illustration
+
 **ILLUSTRATION INSERT (historical recipe for non-board stills; course boards
 follow Edit Spec; owner call 2026-07-18, first shipped: probability-and-prediction Pascal & Fermat).** Drop
 a lesson illustration over a span between two original scene cuts, audio
@@ -253,7 +341,8 @@ the source is.
    rendering** — the failure mode is a window edge slicing through a heading
    ("AI Software" cut in half). Fix by moving the edge into a gap between rows.
 
-**Course-board highlights:** use the canonical JPG and post-crop 5px rings in
+**Course-board highlights:** use the canonical JPG and draw outlines after cropping.
+Use `ken_burns_path.ring_px(output_height)` under Edit Spec §5. See
 [Board Retrofit](RETROFIT-PLAYBOOK.md). Retired multi-state DOM captures, fixed
 902px wrappers, heading fills, and width changes are not the current method.
 Do not insert audio pauses to buy camera-motion time. Fit the move to the approved
@@ -364,7 +453,7 @@ semi-legible text span at full resolution; this is a course for 16-year-olds.
 
 ## Donor library
 
-During an active edit, a selected stable snapshot of a current video or retained source in `Prompts/` may supply a useful scene for graft_scene.py. Record its hash; do not bind frame numbers to a live file that shipping may overwrite. Do not keep rejected rolls as a permanent donor library. `--replace-visual` reuses a scene without changing the base narration. Pick all cut points at scene cuts inside narration pauses in both videos.
+During an active edit, a selected stable snapshot of a current video or retained source in `Prompts/` may supply a useful scene for graft_scene.py. Record its hash; do not bind frame numbers to a live file that shipping may overwrite. Do not keep rejected rolls as a permanent donor library. `--replace-visual` reuses a scene without changing the base narration. Map visual boundaries by frame. For audio edits, independently locate safe speech gaps. Keep the base audio in a visual-only replacement.
 
 ## Seam and grafting rules (owner preferences, learned the hard way)
 
@@ -380,7 +469,7 @@ During an active edit, a selected stable snapshot of a current video or retained
   all splice boundaries as integer frame numbers, not decimal seconds.
   Mandatory handoff QA: inspect the final replaced frame and the first restored
   frame individually at full resolution, plus a short frame sequence on both
-  sides. The first restored frame must already be the approved destination
+  sides. For a hard cut the first restored frame must already be the approved destination
   shot; zero frames from the superseded graphic may remain.
 - At a seam, land ON the destination board immediately — no transitional flash
   frames (a 1.5s bridge card was rejected; start-clone fixed it).

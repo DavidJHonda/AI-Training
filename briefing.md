@@ -3,6 +3,14 @@
 ## What this is
 An instructor-led AI education web app for high schoolers, built to be taught live but easily repurposed for self-paced use. Single HTML file (index.html) with inline React. Deployed via Vercel from GitHub repo "AI-Training". Owner: David. Audience: his twins and other 16-year-old students.
 
+## Course video workflow
+
+Start with [the shared production guide](scripts/video/README.md) for animation,
+NotebookLM edits, repairs and releases. *What’s an LLM?* is the approved
+reference for original animation. Use the current lesson for teaching content
+and the shared guide for production decisions. An installed video can still be
+awaiting batch deployment.
+
 ## Lesson map
 A snapshot of the current structure, in delivery order. Each lesson is `Displayed Label (internal id)`: the id is the React component key and navigation reference used in code; the label is what students see. **Regenerate order and membership from `SECTION_GROUPS` in index.html, and displayed labels from `SECTION_META`; do not infer either from old prose.** Structural history lives in Git.
 
@@ -192,7 +200,7 @@ Boundaries when building an exception, so it still reads as part of the course:
 
 An exception is never a reason to skip tokens or standard type. If you deliberately add a new custom shadow or other flagged pattern, bump its expected count in design-check.sh so the pre-ship check stays meaningful.
 
-- **What’s an LLM? (`aihistory`, 2026-10-08):** introductory lesson with three teaching boards (LLM definition, patterns, one-word-at-a-time) and the unchanged close. Keep training-before-use, context changing continuations, and the answer loop. Detailed training and probability are reserved for Understand AI. Both story activities remain. Current sources, assets, historical raw videos, and audit filenames use `whats-an-llm`. The filename migration map preserves the original paths.
+- **What’s an LLM? (`aihistory`)** uses the approved animated video. The reading has three teaching boards (LLM definition, patterns, one-word-at-a-time) and a closing message. The animation teaches those ideas in motion and finishes with the shared silent outro. Keep training-before-use, context changing continuations, and the answer loop. Detailed training and probability are reserved for Understand AI. Both story activities remain. Current sources, assets, historical raw videos, and audit filenames use `whats-an-llm`. The filename migration map preserves the original paths.
 
 ### In Your Hands consolidation (2026-10-22)
 The standalone `control` lesson was removed from Start Smarter. Loudest Voices now ends with the IN YOUR HANDS question, comparison board, energy-allocation sentence, and former In Your Hands closing. Three Moves Worth Your Energy, ControlStressGame, and the Prompetition directory entry are removed. Original prose is archived at `archive/lessons/in-your-hands-2026-10-22.md`. Old saved `control` progress continues at Does School Matter?; old `lesson:control` print links show Loudest Voices. Start Smarter packet now contains six learning lessons. Existing Loudest Voices video awaits revision.

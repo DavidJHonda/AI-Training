@@ -12,6 +12,12 @@ Read this with [Edit Spec](EDIT-SPEC.md), especially sections 5 and 8–8d.
 Edit Spec remains the authority for visual/audio treatment; this playbook makes
 the illustration workflow and its approved references easy to reuse.
 
+For original animated explanations, start with [Edit Spec §1a](EDIT-SPEC.md#1a-original-animated-lessons).
+Use this guide for supporting inserts. The photographic treatment below applies
+to newly created editorial scenes of people and places. NotebookLM prompt rules
+apply to that tool’s raw footage. A diagram or animated teaching example can use
+the approved illustrated style.
+
 ## The style to preserve
 
 - Ground scenes in recognizable student situations. For new people/settings,
@@ -39,7 +45,7 @@ the illustration workflow and its approved references easy to reuse.
   App's college comparison, does not reset the default style for new people scenes.
 - Keep course boards canonical. Supporting scenes complement them; they do not
   redesign, restate, or replace their teaching. Preserve complete-card highlights,
-  narration-timed banner emphasis, readable framing, and the standard close.
+  narration-timed banner emphasis, readable framing, and the lesson close. For a new production follow it with the shared outro.
 
 ## Repeatable process
 

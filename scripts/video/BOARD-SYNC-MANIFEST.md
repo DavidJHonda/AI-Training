@@ -1,6 +1,7 @@
 # Video Board Sync Manifest
 
-Use this manifest before repairing a section's videos. It connects the current lesson
+Use this manifest for actual board spans under [Edit Spec §§2–5](EDIT-SPEC.md#5-course-board-rings-ours-only).
+Map original animations by teaching beat under §1a. It connects the current lesson
 board to its exact video span, camera treatment, narration, and highlight states. The
 manifest is the review document; do not choose framing or colors while editing.
 
@@ -64,7 +65,7 @@ components, return to the complete unmarked board.
   "lesson_id": "example",
   "video_file": "course-assets/example/example.mp4",
   "board_order": 2,
-  "board_asset": "lessons/example-2-board.jpg",
+  "board_asset": "course-assets/example/example-board.jpg",
   "board_sha256": "<sha256>",
   "video_start": "01:12.400",
   "video_end": "01:38.900",
@@ -98,11 +99,12 @@ components, return to the complete unmarked board.
 
 Before approval, verify:
 
-1. The lesson asset and video board are pixel-identical before highlights.
+1. The board uses the exact current source image before padding, scaling and highlights.
 2. Every state begins when its target is spoken and ends when narration moves.
 3. Every accented component uses its stored token.
 4. Dense boards establish the full board, then show complete areas while panning.
 5. Compact boards remain fully visible.
 6. No Gemini Notebook highlighting, stale-board flashes, cropped borders, cut words,
    or audio blips remain.
-7. The standard closing board uses the standard closing movement and size.
+7. Where a closing board is used, it follows Edit Spec §7. The separate branded
+   card ends new productions. Visual repairs preserve the existing ending.

@@ -1,8 +1,10 @@
 # Video production workspace
 
-Keep raw video generations and versioned review candidates here. Use the next unused
+Start with the [shared workflow](../scripts/video/README.md). Keep NotebookLM
+generations and their versioned review candidates here. Original animation
+projects and previews live in `output/<slug>-animated/`. Use the next unused
 filename for every roll or rebuild. Approved videos ship to
-`course-assets/<lesson>/<lesson>.mp4` under the shared workflow.
+`course-assets/<lesson>/<lesson>.mp4` with matching `<lesson>.en.vtt` captions.
 
 Use the current lesson title slug for donor rolls as well as finished videos.
 Retitles apply to saved local rolls and their production references. Preserve

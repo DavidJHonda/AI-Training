@@ -27,15 +27,35 @@ assert.doesNotMatch(code,/MailApp|ScriptApp|openById|openByUrl|UrlFetchApp|funct
 const f=fixture();
 const html={setWidth(){return this;},setHeight(){return this;}};
 f.server.HtmlService={createHtmlOutput:()=>html};
-f.server.SpreadsheetApp.getUi=()=>({showModalDialog(){}});
 f.book.getName=()=>'Course Users';
 f.book.getId=()=>'test-only';
 vm.runInContext(code,f.server);
 assert.throws(()=>f.server.runCourseSurgeTest(),/blank/);
 f.book.getName=()=>'Course Surge Test';
+assert.throws(()=>f.server.startSyntheticRun(),/isolated/);
 f.server.runCourseSurgeTest();
 assert.throws(()=>f.server.runCourseSurgeTest(),/blank/);
+// Editor setup must succeed without a Sheets UI. Launch through the menu callback.
+let handler, dialogOpened = false;
+f.server.SpreadsheetApp.getUi=()=>({
+  createMenu(name) {
+    assert.equal(name,'Surge test');
+    return {
+      addItem(label, callback) {
+        assert.equal(label,'Start 32 test submissions');
+        handler=callback;
+        return this;
+      },
+      addToUi() {}
+    };
+  },
+  showModalDialog() { dialogOpened=true; }
+});
+f.server.onOpen();
+f.server[handler]();
+assert.ok(dialogOpened);
 for(let n=0;n<32;n++) f.server.syntheticSubmission(n);
+assert.throws(()=>f.server.startSyntheticRun(),/empty test tabs/);
 assert.match(f.server.verifySyntheticRows(),/^PASS/);
 assert.deepEqual(f.sent,[]);
 const folder=path.join(root,'tmp');

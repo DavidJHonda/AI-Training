@@ -1,6 +1,11 @@
 /** @OnlyCurrentDoc */
 // Test copy only. Paste the generated file into a new, blank spreadsheet named
-// Course Surge Test and run runCourseSurgeTest. Never deploy this as a web app.
+// Course Surge Test. Run setup, then use the Sheet menu. Never deploy this as a web app.
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu("Surge test")
+    .addItem("Start 32 test submissions", "startSyntheticRun").addToUi();
+}
+
 function runCourseSurgeTest() {
   var book = SpreadsheetApp.getActiveSpreadsheet();
   if (!book || book.getName() !== "Course Surge Test" || book.getSheets().length !== 1 ||
@@ -14,6 +19,15 @@ function runCourseSurgeTest() {
   getReviewSheet_();
   SpreadsheetApp.flush();
   PropertiesService.getScriptProperties().setProperty("testBook", book.getId());
+}
+
+// Launch from the spreadsheet. A standalone editor tab can lack a UI context.
+function startSyntheticRun() {
+  var book = testBook_();
+  var sheets = book.getSheets();
+  if (sheets.length !== 4 || sheets.some(function(sheet) { return sheet.getLastRow() !== 1; }) ||
+      !book.getSheetByName(COMPLETIONS_SHEET_NAME) || !book.getSheetByName(REVIEWS_SHEET_NAME) ||
+      !feedbackSheet_(book, false)) throw new Error("Expected four empty test tabs with headers.");
   var output = HtmlService.createHtmlOutput(`
     <p id="status" role="status">Running 32 synthetic submissions in four waves…</p>
     <script>

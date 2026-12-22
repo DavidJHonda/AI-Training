@@ -1493,6 +1493,31 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
   .ra-panel summary { display:flex; align-items:center; gap:9px; list-style:none; width:fit-content; min-height:42px; padding:0 4px; color:var(--primaryDeep); }
   .ra-panel summary::-webkit-details-marker { display:none; }
   .ra-panel summary:hover { text-decoration:underline; }
+  /* When folded, put the native transcript control beside the lesson heading. */
+  .lesson-video-expanded:has(.read-along) { container:lesson-player / inline-size; }
+  .lesson-video-expanded:has(.ra-panel:not([open])) {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:10px; margin-bottom:28px;
+  }
+  .read-along:has(.ra-panel:not([open])), .ra-pair:has(.ra-panel:not([open])) { display:contents; }
+  .lesson-video-expanded:has(.ra-panel:not([open])) > :not(.lesson-video-heading),
+  .ra-pair:has(.ra-panel:not([open])) > :not(.ra-panel) { grid-column:1 / -1; }
+  .lesson-video-expanded:has(.read-along) .lesson-video-heading { min-height:44px; align-items:center; margin-bottom:4px; }
+  .ra-panel:not([open]) { grid-area:1 / 2; align-self:center; margin-bottom:4px; }
+  .ra-panel:not([open]) summary { min-height:44px; padding:0; gap:6px; }
+  .ra-pair:has(.ra-panel:not([open])) .ra-credit { margin-top:10px; }
+  @container lesson-player (max-width:365px) {
+    .lesson-video-expanded .lesson-video-heading { gap:6px; }
+    .lesson-video-heading strong { font-size:15px; }
+    .lesson-video-heading span, .ra-panel:not([open]) summary { font-size:13px; }
+  }
+  @container lesson-player (max-width:310px) {
+    .ra-panel:not([open]) .ra-icon { display:none; }
+  }
+  @container lesson-player (max-width:280px) {
+    .lesson-video-expanded .lesson-video-heading { gap:4px; }
+    .lesson-video-heading strong { font-size:14px; }
+    .lesson-video-heading span, .ra-panel:not([open]) summary { font-size:12px; }
+  }
   .ra-panel .ra-expanded, .ra-panel[open] .ra-folded { display:none; }
   .ra-panel[open] .ra-expanded { display:inline; }
   .ra-panel[open] { grid-row:2; height:320px; border:1px solid var(--rule); border-radius:12px; overflow:hidden; background:var(--card); height:clamp(222px,min(44svh,100svh - 56.25cqw - 96px),390px); }
@@ -3393,9 +3418,9 @@ function ReadAlongPlayer({ video, player, credit }) {
     if (expanded) setBrowsing(false);
     requestAnimationFrame(() => {
       if (!panel.current) return;
-      const pair = panel.current.parentNode;
-      const bottom = expanded ? panel.current.getBoundingClientRect().bottom : pair.getBoundingClientRect().bottom;
-      const top = pair.getBoundingClientRect().top;
+      const film = playerRef.current.getBoundingClientRect();
+      const bottom = expanded ? panel.current.getBoundingClientRect().bottom : film.bottom;
+      const top = film.top;
       if (top < 70 || bottom > window.innerHeight - 12) {
         const margin = Math.max(70, Math.min(115, window.innerHeight - (bottom - top) - 14));
         window.scrollBy({top:top - margin, behavior:"instant"});

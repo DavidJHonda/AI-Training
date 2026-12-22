@@ -34,6 +34,16 @@ async function exercise(browser, width, height) {
   async function open(on) {
     await summary.waitFor();
     assert.equal(await panel.getAttribute('open'),null);
+    await page.evaluate(()=>document.fonts.ready);
+    const [heading,duration,button,film] = await Promise.all([
+      page.locator('.lesson-video-heading strong'),page.locator('.lesson-video-heading span'),summary,video
+    ].map(el=>el.boundingBox()));
+    assert(heading.height<30 && heading.x+heading.width<=duration.x && duration.x+duration.width<button.x,
+      'Heading, duration and transcript fit on one line');
+    assert(Math.abs(heading.y+heading.height/2-button.y-button.height/2)<2 && button.y+button.height<=film.y,
+      'Transcript sits beside the heading above the video');
+    assert(Math.abs(button.x+button.width-film.x-film.width)<1 && button.height>=44,
+      'Transcript aligns to the right edge with a full touch target');
     await summary.press('Enter');
     await rows.first().waitFor();
     await waitSwitch(on);
@@ -112,6 +122,6 @@ async function exercise(browser, width, height) {
 
 (async()=>{
   const browser = await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
-  try { await Promise.all([exercise(browser,1366,768),exercise(browser,390,844)]); }
+  try { await Promise.all([exercise(browser,1366,768),exercise(browser,390,844),exercise(browser,320,640)]); }
   finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -4,8 +4,6 @@
 
 AI makes mistakes. It uses the same confident voice whether the facts are right or wrong. But even an answer with no factual mistakes can fall short. A joke that isn’t funny. An explanation that leaves you confused. A plan that won’t work.
 
-One option is to ignore AI. Pretend it doesn’t exist. Nobody who’s made it this far in the course is doing that: AI is too powerful to leave on the shelf. To **Be Smarter Than the Tool**, you need the right skills to evaluate AI’s results.
-
 When you evaluate an answer, ask two questions: **Is it right?** **Is it good enough for what I need?**
 
 ### Board 1: How to Evaluate an AI Answer

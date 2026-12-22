@@ -82,9 +82,9 @@ const lessons = {
         assert.ok((await page.locator('#main-content').innerText()).includes('Know what to ask.'));
         await page.getByRole('button',{name:/^40 quintillion/}).click();assert.ok((await page.locator('#main-content').innerText()).includes('Click the button again to see a different celebration!'));
       } else {
-        const plans=page.locator('[data-phone-reading-board="unexpectedPlans"] .phone-reading-mobile');assert.deepEqual(await plans.locator('h4').allTextContents(),['Text Messaging','GPS','Cane Toads','Wider Highways']);
-        for(const phrase of ['Early SMS services sent short, one-way messages from mobile networks to subscribers.','Young people helped turn texting into an everyday way to stay in touch.','Australia imported cane toads to eat beetles destroying sugarcane.','They barely controlled the pests, poisoned native animals, and spread across the country.'])assert.ok((await plans.innerText()).includes(phrase),phrase);
-        assert.equal(await plans.getByText('Unexpected Result',{exact:true}).count(),4);
+        const plans=page.locator('[data-phone-reading-board="unexpectedPlans"] .phone-reading-mobile');assert.deepEqual(await plans.locator('h4').allTextContents(),['Text Messaging','GPS','Wider Highways']);
+        for(const phrase of ['Early SMS services sent short, one-way messages from mobile networks to subscribers.','Young people helped turn texting into an everyday way to stay in touch.','GPS was built to help the military pinpoint locations and navigate around the world.','Houston spent $2.8 billion widening the Katy Freeway to ease congestion.'])assert.ok((await plans.innerText()).includes(phrase),phrase);
+        assert.equal(await plans.getByText('Unexpected Result',{exact:true}).count(),3);
         for(const answer of ['A rat had been killed','They smuggled rats in from outside the city','Temperature regulation','Fewer rats living in the city','Students can explain and solve problems on their own'])await page.getByRole('button',{name:answer,exact:true}).click();
         for(const phrase of ['Officials treated each tail as evidence of a dead rat.','rat import business.','about 17% of its heat loss','The goal was fewer rats.','The goal is learning.'])assert.ok((await page.locator('#main-content').innerText()).includes(phrase),phrase);
         assert.equal(await page.getByRole('button',{name:'Play The Hanoi Rat Story (optional video, 4 minutes 28 seconds)',exact:true}).count(),1);

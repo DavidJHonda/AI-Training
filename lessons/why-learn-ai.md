@@ -58,13 +58,7 @@ Start now.
 
 Build skills you’ll carry into whatever comes next.
 
-## THIS HAS HAPPENED BEFORE
-
-The printing press and desktop publishing are part of a larger pattern: new tools change how people work.
-
-AI isn’t the first technology to transform how people work. The steam engine did it for physical labor, electricity for factories, and the internet for information.
-
-AI could do it across almost everything.
+## HOW BIG COULD THE CHANGE BE?
 
 In July 2025, the White House released an official national strategy document, Winning the Race: America’s AI Action Plan. Here’s how it describes what AI makes possible:
 

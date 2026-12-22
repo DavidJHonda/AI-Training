@@ -2,7 +2,7 @@
 
 # Prompting Matters
 
-In Questions Matter you learned what makes a question good, and that the skill is older than computers. When Socrates asked his famous questions, he aimed every one of them at a person.
+In Questions Matter, you learned how to ask a better question. What changes when you ask AI instead of a person?
 
 A person meets your question halfway. Your teacher already knows what class you’re in. Your friend knows what happened last weekend. With AI, don’t assume it knows those details or will ask for them.
 

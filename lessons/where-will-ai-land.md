@@ -14,7 +14,7 @@ Some rat entrepreneurs went even further. They started rat farms. You probably k
 
 ## Unexpected Results
 
-In these four stories, compare what people expected with what happened next.
+In these three stories, compare what people expected with what happened next.
 
 ### Board 1: Beyond the Plan
 
@@ -35,12 +35,6 @@ GPS. GPS was built to help the military pinpoint locations and navigate around t
 **Unexpected Result**
 
 Helps people find rides and get deliveries. Its precise timing also helps keep phone networks, banks, and power grids running.
-
-Cane Toads. Australia imported cane toads to eat beetles destroying sugarcane.
-
-**Unexpected Result**
-
-They barely controlled the pests, poisoned native animals, and spread across the country.
 
 Wider Highways. Houston spent $2.8 billion widening the Katy Freeway to ease congestion.
 

@@ -42,8 +42,6 @@ Answers got cheap. Questions didn’t.
 
 ## What Makes a Good Question?
 
-Asking good questions is one of humanity’s oldest skills. Socrates taught by doing almost nothing but asking. The scientific method doesn’t start with an answer; it starts with a question worth testing. Someone once said that with an hour to save the world, they’d spend the first 55 minutes finding the right question.
-
 So what separates a good question from a weak one? Four qualities, and none of them mention AI.
 
 ### Board 3A: Four Qualities of a Good Question

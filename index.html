@@ -3246,7 +3246,14 @@ function WatchPill(props) {
 // Reads a LESSON_VIDEOS entry: { src } plays a local/hosted mp4; { youtubeId } embeds
 // an unlisted YouTube video via the privacy-enhanced, distraction-suppressed player.
 function captionSource(video) {
-  return video.src.replace(/\.mp4(?=\?|$)/, ".en.vtt");
+  const url = video.src.replace(/\.mp4(?=\?|$)/, ".en.vtt");
+  // Direct file previews cannot fetch a neighboring VTT. Use the same embedded
+  // text for the native caption track and both kinds of transcript.
+  if (location.protocol === "file:" && window.localCourseCaptions) {
+    const text = window.localCourseCaptions[url.split("?")[0]];
+    if (text) return "data:text/vtt;charset=utf-8," + encodeURIComponent(text);
+  }
+  return url;
 }
 
 // Our VTT files use plain-text cues. Load the transcript only on request,
@@ -17517,7 +17524,17 @@ window.addEventListener("error", function(event) {
   if (event.message) showCourseError(event.error, event.message, event.filename, event.lineno);
 });
 window.addEventListener("unhandledrejection", function(event) { showCourseError(event.reason, "An asynchronous action failed."); });
-ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(LLMExplorer));
+function mountCourse() {
+  ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(LLMExplorer));
+}
+if (location.protocol === "file:") {
+  const captions = document.createElement("script");
+  captions.src = "local-captions.js";
+  captions.onload = captions.onerror = mountCourse;
+  document.head.appendChild(captions);
+} else {
+  mountCourse();
+}
 </script>
 </body>
 </html>

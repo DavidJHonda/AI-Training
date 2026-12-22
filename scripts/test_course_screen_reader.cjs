@@ -134,7 +134,8 @@ async function checkLinks(main, context, opened) {
         await child.waitForLoadState('load');
         assert.match(await link.getAttribute('aria-label') || await link.innerText(), /pdf/i);
       } else {
-        await child.waitForLoadState('domcontentloaded');
+        // The new tab can still be on its initial empty document.
+        await child.waitForURL(url, {waitUntil:'domcontentloaded'});
         await checkGroup(child);
       }
       opened.add(key);
@@ -351,7 +352,9 @@ async function checkCaptions(video, transcript) {
     assert.ok(start >= previous && start < end && end <= duration + 0.05, text);
     const lines = text.split('\n');
     assert.ok(text.trim() && lines.length <= 2 && lines.every(line => line.length <= 42), text);
-    assert.ok(end - start >= 0.99 && text.length / (end - start) <= 24, 'Caption reading time: ' + text);
+    // Compare the original millisecond timestamps so a 990 ms cue stays exactly 990 ms.
+    const durationMs = Math.round(end * 1000) - Math.round(start * 1000);
+    assert.ok(durationMs >= 990 && text.length * 1000 <= 24 * durationMs, 'Caption reading time: ' + text);
     previous = end;
   }
   await video.evaluate((el, time) => { el.currentTime = time; }, (cues[0][0] + cues[0][1]) / 2);

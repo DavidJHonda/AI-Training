@@ -10,8 +10,6 @@ Think about it like this. In-N-Out and McDonald’s both sell cheeseburgers, bui
 
 The big three AI apps are like that. They all use AI models that learn patterns during training. But each company makes different choices about how to train its models and what to build into its app.
 
-Those choices shape much of how each app differs: how it feels, what it’s good at, and how it acts when it’s not sure. Underneath, each one is built around a different core philosophy.
-
 ### Board 1: The Big Three, Side by Side
 
 **Image file:** `your-home-base-big-three.jpg`
@@ -34,19 +32,17 @@ Honest answer: for most of what you’ll do, any of the three can do the job if 
 
 Claude currently requires users to be 18. We include it here because knowing your options matters, even before you can use them.
 
-For this course, ChatGPT is your hands-on home base. Learn it well: its settings, its features, its quirks. Knowing one app deeply beats dabbling in all three.
-
-### Board 2: Pick a Home Base. Learn It Deeply.
+### Board 2: For this course, ChatGPT is your home base.
 
 **Image file:** `your-home-base-home-base.jpg`
 
-![Pick a Home Base. Learn It Deeply.](your-home-base-home-base.jpg)
+![For this course, ChatGPT is your home base.](your-home-base-home-base.jpg)
 
 **Teaching content:**
 
-Three workstations: Claude on the left, ChatGPT in the center beneath the two students, and Gemini on the right. Pick one and learn it deeply. The skills transfer. The app is where you practice them.
+Three workstations: Claude on the left, ChatGPT in the center beneath the two students, and Gemini on the right. For this course, ChatGPT is your home base.
 
-A power move for later: ask the same question in a second app. It may catch something the first app missed or suggest a different approach. If they disagree, you have something to investigate. But agreement doesn’t guarantee they’re right.
+Later, try asking a second app the same question. It may catch something the first app missed or suggest a different approach. Even if both agree, check the answer against the original source.
 
 ### Close
 
@@ -55,7 +51,5 @@ A power move for later: ask the same question in a second app. It may catch some
 ![Close board](your-home-base-close.jpg)
 
 ## Closing Message
-
-Pick a home base. Learn it deeply.
 
 The skills transfer. The app is just where you practice them.

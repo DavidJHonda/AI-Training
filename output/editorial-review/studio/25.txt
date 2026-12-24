@@ -1,0 +1,54 @@
+0.000 3.160 When you ask a question, the system first processes your words together.
+3.680 7.940 Then, it faces a new problem. How does it actually begin an answer?
+8.340 11.880 We'll show words as single tokens to make this example much easier to follow.
+12.420 16.780 Imagine you ask, what should I name my new dog? Before the answer begins,
+17.100 19.500 the question goes through four steps you've already seen.
+19.960 24.920 Tokens. Breaks the question into pieces. Positions. Marks where each piece belongs.
+24.960 29.620 Starting vectors. Turns each token into numbers that carry its starting meaning.
+30.100 33.720 And finally, through layers, where attention and transformation work
+33.720 37.960 together to update those numbers. As the tokens pass through the layers,
+38.100 42.220 each token's vector is updated using information from the tokens before it.
+42.360 44.740 In this simplified example, let's follow the last
+44.740 47.480 token in the question, what should I name my new dog?
+47.580 50.900 It begins with a starting vector representing a question mark.
+50.940 54.760 As it passes through the layers, those numbers change to reflect your question
+54.760 57.720 about naming a dog. After running through all the layers,
+57.840 61.100 the question mark’s vector reflects the context of your specific question.
+61.820 64.660 Looking at naming a dog versus choosing dinner,
+64.920 68.740 we see the identical final token gets different updated vectors,
+68.900 71.780 because the different contexts change the question mark’s numbers.
+72.160 75.440 For naming your new dog, the question mark’s updated vector reflects
+75.440 78.680 the context of your whole question. For choosing your dinner,
+78.760 82.320 the exact same question mark now has a completely different updated vector,
+82.320 85.760 reflecting this different question. Why is this important?
+86.560 90.860 AI uses the final token's updated vector to predict the first token of its answer.
+91.180 95.740 Think about peanut butter “and” and salt “and”. Now, both end with and.
+96.320 99.580 But its updated vector reflects different words before it.
+99.740 103.520 So using patterns learned during training, an AI would
+103.520 108.100 likely give jelly a high probability after peanut butter “and”,
+108.100 111.080 pepper a high probability after salt “and”.
+111.080 114.400 And the prediction depends on the context reflected in those numbers.
+114.720 118.080 It adds the chosen token to the context and then predicts the next one.
+118.220 122.300 That's exactly how our response is built, using your question and the answer so far.
+122.860 125.740 For the dog naming question, the answer has no tokens yet.
+125.960 131.660 AI predicts possible starts to its reply, which include “You” at 18%, “A” at 14%,
+131.660 136.340 and “Great” at 9%, with other tokens together accounting for 59%.
+136.340 140.760 AI selected “You.” “You” is now the last token.
+141.680 144.160 The last token's updated vector reflects both your
+144.160 146.820 question and everything the AI has written so far.
+147.420 150.220 Now, the context includes part of the answer, too.
+150.440 154.780 Its updated vector reflects the question plus the one-word answer, “You”.
+155.140 158.360 The system uses those numbers to predict exactly what comes next.
+159.180 163.260 To continue the growing reply, AI adds the word could to the sequence.
+163.840 169.160 Next, AI adds the word name. Then, AI adds the word him.
+169.400 173.780 Each added token becomes part of the context. Him is now the last token.
+174.020 176.700 And its updated vector reflects the question plus all
+176.700 181.280 four answer words to predict a dog name. A dog name is now a highly likely choice.
+181.700 185.900 Possibilities include Spot at 22%, Max at 17%,
+185.900 189.980 and Buddy at 14%, with other tokens accounting for 47%.
+189.980 194.160 AI selected Spot to build this answer, but it is important to note
+194.160 196.513 that another run could select a different name entirely.
+196.960 199.180 The answer now reads, you could name him Spot.
+199.860 204.040 Finishing the reply, AI adds a period, then an end-of-answer token.
+204.900 208.100 A special end-of-answer token signals that the reply is complete.
+209.080 214.180 Every answer is built one token at a time. The whole run is called inference.

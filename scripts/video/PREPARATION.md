@@ -56,6 +56,10 @@ or reroll; a flowchart is not required for every lesson.
    the lesson or repeating the full explanation.
 5. **Read the narration without the boards.** The student should still understand
    the progression and essential relationships. Fix gaps in the source before rolling.
+6. **Check what each return adds.** Follow the
+   [redundancy guidance](EDIT-SPEC.md#redundancy-and-reinforcement).
+   Give repeated examples a fresh purpose and let the two required closing
+   lines deliver the lesson's single ending.
 
 These connections must express teaching already present in the current lesson's
 prose or visuals. They do not authorize new claims or an unapproved lesson restructure.
@@ -94,7 +98,10 @@ and its registry entry. Where's the Line? is the same recipe on a lesson with no
      on screen for as long as the text under it runs, so prose folded into a board section
      becomes a long board hold with no drawings for those beats (Understand AI opener,
      2026-09-22: a 24 s card and a 21 s illustration hold, both our own instruction).
-   - Introduce a board in a natural spoken sentence. In the five openers,
+   - Follow the [conversational narration standard](EDIT-SPEC.md#conversational-narration).
+     Introduce the idea directly. Mention the board only when it helps
+     students locate evidence. Include the full source material in Markdown
+     even when illustrative list items can be read silently. In the five openers,
      use only the shared introduction above before the three questions.
      Retire the older roadmap introduction and row-by-row walkthrough.
    - A banner line goes in the Markdown like every other board point, but into the

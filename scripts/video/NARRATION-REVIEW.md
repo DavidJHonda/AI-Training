@@ -67,6 +67,11 @@ A review that skips the lesson or the full transcript is not a review.
    be a candidate lesson edit. Weaker or distracting outside material is flagged.
 4. Read worked examples aloud in your head against the transcript: the narration
    must actually read or explain the sentence, values, or comparison.
+   Apply the [conversational narration standard](EDIT-SPEC.md#conversational-narration).
+   Illustrative extras such as sample essay topics can appear silently when
+   the spoken explanation stands on its own. Flag unnecessary introductions,
+   graphic announcements and rushed reveals in the editing notes. Treat
+   optional polish separately from missing or incorrect teaching.
 5. Check the lesson arc without relying on the boards. Does the narration carry
    the student from the opening problem to the takeaway, with the essential
    connections spoken? Where there is an overview, does it orient the student
@@ -74,7 +79,11 @@ A review that skips the lesson or the full transcript is not a review.
    or unclear essential connections among the teaching points above. A smoother
    optional transition is a suggestion, not a failed teaching point; no flowchart
    or fixed narrative structure is required for every lesson.
-6. Give the verdict.
+6. Apply the [redundancy check](EDIT-SPEC.md#redundancy-and-reinforcement).
+   For each proposed cut, identify what students already learned and check
+   the surrounding lines together. Keep useful reinforcement and required
+   wording. Record optional trims separately from gaps in the teaching.
+7. Give the verdict.
 
 ## Verdict
 

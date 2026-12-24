@@ -1,0 +1,54 @@
+0 When you ask a question, the system first processes your words together.
+3.68 Then, it faces a new problem. How does it actually begin an answer?
+8.34 We'll show words as single tokens to make this example much easier to follow.
+12.42 Imagine you ask, what should I name my new dog? Before the answer begins,
+17.1 the question goes through four steps you've already seen.
+19.96 Tokens. Breaks the question into pieces. Positions. Marks where each piece belongs.
+24.96 Starting vectors. Turns each token into numbers that carry its starting meaning.
+30.1 And finally, through layers, where attention and transformation work
+33.72 together to update those numbers. As the tokens pass through the layers,
+38.1 each token's vector is updated using information from the tokens before it.
+42.36 In this simplified example, let's follow the last
+44.74 token in the question, what should I name my new dog?
+47.58 It begins with a starting vector representing a question mark.
+50.94 As it passes through the layers, those numbers change to reflect your question
+54.76 about naming a dog. After running through all the layers,
+57.84 the question mark’s vector reflects the context of your specific question.
+61.82 Looking at naming a dog versus choosing dinner,
+64.92 we see the identical final token gets different updated vectors,
+68.9 because the different contexts change the question mark’s numbers.
+72.16 For naming your new dog, the question mark’s updated vector reflects
+75.44 the context of your whole question. For choosing your dinner,
+78.76 the exact same question mark now has a completely different updated vector,
+82.32 reflecting this different question. Why is this important?
+86.56 AI uses the final token's updated vector to predict the first token of its answer.
+91.18 Think about peanut butter “and” and salt “and”. Now, both end with and.
+96.32 But its updated vector reflects different words before it.
+99.74 So using patterns learned during training, an AI would
+103.52 likely give jelly a high probability after peanut butter “and”,
+108.1 pepper a high probability after salt “and”.
+111.08 And the prediction depends on the context reflected in those numbers.
+114.72 It adds the chosen token to the context and then predicts the next one.
+118.22 That's exactly how our response is built, using your question and the answer so far.
+122.86 For the dog naming question, the answer has no tokens yet.
+125.96 AI predicts possible starts to its reply, which include “You” at 18%, “A” at 14%,
+131.66 and “Great” at 9%, with other tokens together accounting for 59%.
+136.34 AI selected “You.” “You” is now the last token.
+141.68 The last token's updated vector reflects both your
+144.16 question and everything the AI has written so far.
+147.42 Now, the context includes part of the answer, too.
+150.44 Its updated vector reflects the question plus the one-word answer, “You”.
+155.14 The system uses those numbers to predict exactly what comes next.
+159.18 To continue the growing reply, AI adds the word could to the sequence.
+163.84 Next, AI adds the word name. Then, AI adds the word him.
+169.4 Each added token becomes part of the context. Him is now the last token.
+174.02 And its updated vector reflects the question plus all
+176.7 four answer words to predict a dog name. A dog name is now a highly likely choice.
+181.7 Possibilities include Spot at 22%, Max at 17%,
+185.9 and Buddy at 14%, with other tokens accounting for 47%.
+189.98 AI selected Spot to build this answer, but it is important to note
+194.16 that another run could select a different name entirely.
+196.96 The answer now reads, you could name him Spot.
+199.86 Finishing the reply, AI adds a period, then an end-of-answer token.
+204.9 A special end-of-answer token signals that the reply is complete.
+209.08 Every answer is built one token at a time. The whole run is called inference.

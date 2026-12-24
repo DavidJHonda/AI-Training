@@ -35,16 +35,182 @@ from the owner's authorization to ship locally or publish a batch.
 
 ## 1a. Original animated lessons
 
-The approved *What’s an LLM?* cut sets the style for new original animations.
-Use its design and pacing as a reference, then choose examples from the new
-lesson. The lunch counter, food examples and specific voices belong to that
-lesson. For hybrid edits apply these directions to original animated scenes.
+The approved *What’s an LLM?* cut sets the animation style. Use the original
+*Start Smarter* illustrations, expressive type, textured color and timing as
+design references. Choose imagery specific to the lesson. For hybrid edits
+apply these directions to original animated scenes.
 
-- **Teach through motion.** Start with a question, example or problem a student
-  can picture. Show what changes and why. Give viewers time to read the result.
-  A brief prediction pause or countdown can help when the answer follows within
-  the video. Leave room for the viewer to think before the reveal. Check the
-  captions for spoilers. Keep course activities on the page.
+**Let the narration explain. Let the animation make the idea memorable.**
+For revisions, start with the published cut and its source project. Identify
+what already works before changing a scene. Keep its imagery, questions,
+visual metaphors and rhythm unless a specific teaching or production problem
+calls for a change. Carry forward agreed fixes individually. Compare the
+same spoken passage in both cuts and retain the original treatment whenever
+it communicates the idea as well or better.
+
+### Work With AI visual reference
+
+For the remaining *Work With AI* videos, use the
+[Where AI Works Best opening cut](../../output/editorial-review/work-with-ai/direct-opening/where-ai-works-best.mp4)
+alongside the original *Start Smarter* animations. The reference opens with
+“AI does some things better than others.” and runs 2:18. Start each revision
+from that lesson’s own published project.
+
+- Watch the first 13 seconds. The main idea lands before the examples.
+  Each grade gets its own moment, with expressive type and one familiar object.
+- Around 0:18–0:33, two short questions carry the comparison. The button
+  loads and the notebook entries change order. Use an equally clear action
+  suited to the new lesson. Preserve the texture, contrast and timing without
+  repeating the props or imposing one layout.
+- Compare an ordinary teaching scene at phone size with this reference.
+  Keep the prompt or sentence intact when students need the actual wording.
+  Give the narration room to explain the rest.
+
+### Brand and visual variety
+
+- **Keep the course recognizable.** Retain the logo and navy title bar,
+  typography, core color palette, conversational narration, music-free
+  soundtrack and standard silent URL outro. See §§7 and 9 for the outro
+  and occasional sound cues.
+- **Teach through motion.** Start with a question, object or problem a
+  student can picture. A button that changes to “Loaded” and a pencil
+  moving the conclusion of a draft can show the difference between testing
+  code and judging a lesson. Let each question land. Show one task at a
+  time unless the comparison needs both. Reuse a setting when it works.
+- **Use documents, dashboards, chat windows and comparison boards when
+  students need to examine their contents.** Avoid making them the default
+  setting for explanations. A moving highlight, click or checkmark can
+  direct attention, but students should also see what changed and why.
+  A simple sketch and a choice can carry an example.
+- **Check neighboring lessons when planning.** If a headline, cards and
+  recap keep appearing in the same order, try demonstrating the idea
+  directly. Reuse a familiar layout when it helps students track a change
+  or compare examples. Keep effective scenes and respect the scope of a
+  narrow repair.
+
+### Keep the example easy to read
+
+Apply these rules to every original scene, including inserts and revisions.
+The navy course bar is the only persistent frame.
+
+- Use one scene title when it helps students follow the idea. For a series
+  of skills, make each skill easy to spot as it is introduced. A question
+  can take its place as the example unfolds. Leave out secondary headings,
+  right-hand category labels and duplicate window bars by default. Keep
+  labels that distinguish speakers, steps or sides of a comparison.
+  Make the teaching point stand out through scale, contrast and spacing.
+  At phone size, check that students can distinguish the skill from the
+  example question at a glance, without adding another title bar.
+- Give the example the full area below the course bar. Extend the background
+  to the edges. Remove decorative bottom strips and never reserve space for
+  an absent footer. Rebalance the example when removing labels.
+- Use a footer only when it adds a distinct teaching point. If it competes
+  with the demonstration, give the point its own moment. Keep important
+  words clear of captions and playback controls.
+- Put the student's words and AI's reply in the conversation itself.
+  Follow the [prompt timing rule](#teaching-clarity) below. Simplify the
+  surrounding frame first.
+- Match the layout to the work. A conversation, a marked-up draft and a
+  basketball court need different arrangements. Repeat a structure when it
+  helps students compare examples.
+
+During review, pause on an ordinary teaching scene from every lesson at
+phone size with controls and captions visible. Check that the eye goes
+first to the work and that no essential text is covered.
+
+### Visual variety across a section
+
+- **Choose a memorable moment for each lesson.** Identify the image or
+  action students should remember a week later. In *AI is Different*, the
+  marked-up playlist makes unstructured data tangible. In *Document Trap*,
+  finding the buried tournament exception can be the moment of discovery.
+- **Choose a setting that fits the work.** The entire area below the navy
+  bar can become a document, court, photograph, blueprint or chat window.
+  Use a checkerboard when it helps organize the scene. Use Post-its for
+  ideas students might move, sort or group. Mark up an essay on the page
+  and compare chat replies in their original setting.
+- **Vary the treatment and pace.** Consider photography, editorial
+  illustration, technical diagrams, handwritten annotations, realistic
+  interfaces and animated type. Preserve the high-school tone, contrast
+  and readability. A quick sequence can show the range of examples.
+  A difficult comparison deserves a longer hold. A strong still can
+  carry the narration on its own.
+
+**Before section approval**, make one contact sheet with representative
+frames from every video in course order. Include ordinary teaching scenes
+alongside memorable moments. Skip transitions and the shared outro. Hide
+lesson titles on the review copy and compare neighboring rows. Can you
+tell the lessons apart by the work students see? Flag repeated staging
+that obscures the differences. Keep recurring examples that help students
+follow an idea across lessons. Check pacing in playback.
+
+This is a section-level design review. It leaves narration verdicts,
+canonical board requirements and narrow repair scope unchanged.
+
+### Teaching clarity
+
+Watch the scene with narration at normal speed. Can a student follow the
+idea and remember the image? Reserve a readable pause for wording or evidence
+students need to inspect, compare or reuse. Keep captions complete throughout.
+
+- **Explain in complete thoughts.** Use a full sentence for a definition,
+  cause, distinction or exception when shortening it would lose meaning.
+  Short labels work for categories, steps and parts of a diagram. A clear
+  visual can show a relationship on its own.
+- **Reveal spoken text in complete thoughts.** For prompts, replies and
+  other examples students read along with, show each complete sentence
+  as the narrator begins it. For a long sentence, reveal one meaningful
+  phrase at a time. Show all lines of a thought together, even when the
+  text wraps. Keep earlier lines visible and stationary as the example
+  builds. Reserve typing effects for demonstrations where the act of
+  typing teaches the skill. Skip letter-by-letter animation, word-by-word
+  builds and wipes across the text in other examples.
+  In *Thinking & Research*, “Help us divide this project among four people.”
+  appears together. In the college prompt, “undergraduate research
+  opportunities” appears as a single phrase.
+- **Keep the example visible through the explanation.** When the answer
+  depends on context, highlight the clues in place. Keep the original
+  question or sentence, the relevant clues and the result together long
+  enough to compare them, even if the example appeared earlier.
+- **Show reusable wording in full.** Give students time to read and copy
+  a prompt, sample question or instruction. Make room by removing decoration,
+  shortening headings or revealing one example at a time. Preserve legible
+  type and keep the answer hidden until the intended reveal.
+
+In *Transformer*, keep “Please turn on the light.” and “The empty suitcase
+felt light.” visible as the narrator explains the two meanings. Highlight
+“turn on” and “empty” within their sentences, then connect each “light” to
+its meaning, “brightness” or “not heavy.” Keep both completed rows visible
+for comparison. In the next example, trace each “it” back to “cat” or
+“milk” within its own sentence.
+
+### Visual storytelling
+
+Pick the simplest treatment that makes the idea stick. A single image,
+an animated question or a well-timed reveal may be enough. These are
+options, with no required sequence or quota of examples.
+
+1. **Demonstrate the change.** Show the starting situation, the action
+   and its effect. In *Prompting Matters*, edit a weak prompt in place
+   and show which part of the response improves.
+2. **Illustrate the relationship.** Use a diagram, comparison or worked
+   example when it makes the pattern easier to see. In *Embeddings*, keep
+   the two identical cola rows aligned as the citrus scores appear. Let
+   students see which value separates the drinks.
+3. **Explain what the picture leaves open.** Use clear narration and
+   complete on-screen wording for the reasoning, qualifications or
+   instructions students need. If a comparison already makes the point
+   clear, give students time to study it and leave out redundant text.
+
+When students have enough evidence to predict the answer, occasionally
+give them a beat to try. In *Curiosity*, freeze the basketball replay,
+ask where the opening is, then trace the defender’s movement and reveal
+the gap. Check that highlights, narration and captions preserve the
+surprise. Give students time to read the result. Keep course activities
+on the page.
+
+### Teaching and production
+
 - **Design for high school.** Use bold, legible type, strong contrast, clear
   illustrations and purposeful motion. Skip smiling objects, stars with faces,
   decorative sparkles, exaggerated bouncing, nursery-rhyme imagery and cute
@@ -205,8 +371,8 @@ full view, and the ring traces the bubble's own border, not the text inside it.
 ## 6. Pauses: selective breathing room (owner rule, 2026-09-15)
 
 This replaces the automatic one-second pause at every major idea boundary.
-Review transitions by listening: add a pause only when the narration moves on
-before a student has time to absorb the preceding point. Preserve transitions
+Listen at normal speed. Add a pause only when students need time to absorb
+an idea, read, compare examples or predict an answer. Preserve transitions
 that already feel natural. A new heading, section, or board is a place to review,
 not an instruction to add silence.
 
@@ -459,7 +625,62 @@ the canonical boards; they do not replace or restate them as newly designed boar
 
 ## 9. Narration changes and targeted repairs
 
-Default to no continuous background music in new productions. Keep cues
+### Conversational narration
+
+Write and edit as a teacher talking to one capable high school student.
+Apply these principles across the course, including original animations
+and NotebookLM edits.
+
+1. **Direct attention to evidence.** Skip announcements such as “This
+   graphic shows…” Keep a cue like “Notice the center column” when it helps
+   students find the starting odds before the values change.
+2. **Get to the idea.** Ask the question or begin the example directly.
+   Keep transitions that explain why the next idea follows, identify a
+   speaker or orient the listener. Preserve required wording, including
+   the shared section opener introduction and the closing lines.
+3. **Ask questions students can think through.** When the two cola scores
+   match, ask “If the numbers are identical, how can we tell these drinks
+   apart?” Let students consider the evidence before revealing citrus.
+   Use questions selectively.
+4. **Let students read illustrative details.** In *What Is AI?*, let the
+   essay topics appear without reading the whole list. Speak the essential
+   teaching, worked examples, qualifications and conclusions so listeners
+   can follow the lesson with the screen out of view.
+5. **Leave room to think.** Give students time to read a reply, compare
+   results or anticipate an answer. Hold the relevant visual and check
+   the timing with captions on. Follow §6 for selective pauses.
+
+### Redundancy and reinforcement
+
+Ask **“If we removed this, what would the student lose?”** Keep repetition
+that helps students understand, remember or apply the idea. If nothing
+meaningful would be lost, propose a cut. Set no target runtime or percentage
+reduction.
+
+- Keep a demonstration after a definition, a second example that exposes
+  an exception, or a summary that connects ideas. In *Embeddings*, returning
+  to the two colas with a citrus score lets students distinguish them.
+- When an example returns, give students a new task. In *Transformer*,
+  keep the full sentences visible and let students work out what “it”
+  refers to before revealing the connections.
+- Trim repeated introductions, explanations that merely describe a visible
+  action, extra examples that prove the same point and recaps that just
+  repeat a list. Preserve essential spoken reasoning, context, reading time
+  and repeated safety instructions, especially in *Support Trap*.
+- **Give the lesson one ending.** Treat the two required closing lines as
+  one takeaway. Remove earlier conclusions that compete with it. Follow
+  [the standard close](#7-the-standard-close) for the reading pause and
+  silent URL outro. Preserve approved exceptions for activities.
+
+### Editing existing audio
+
+Preserve the approved voice and delivery wherever possible. Try a precise
+cut or timing adjustment first. Within the same take, remove a word or
+phrase only if the remaining sentence is clear and the join sounds natural.
+Use a new recording when it materially improves the lesson. The separate
+rules for combining takes still apply.
+
+Leave background music out of new productions. Keep cues
 sparse and tied to an action, such as a countdown, typing or a tap. The
 narration should remain clear throughout. The outro is silent. A visual-only
 repair preserves the approved audio, including any existing score.

@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.160
+When you ask a question, the system
+first processes your words together.
+
+00:00:03.680 --> 00:00:07.940
+Then, it faces a new problem.
+How does it actually begin an answer?
+
+00:00:08.340 --> 00:00:11.880
+We'll show words as single tokens to
+make this example much easier to follow.
+
+00:00:12.420 --> 00:00:16.780
+Imagine you ask, what should I name
+my new dog? Before the answer begins,
+
+00:00:17.100 --> 00:00:19.500
+the question goes through four
+steps you've already seen.
+
+00:00:19.960 --> 00:00:24.920
+Tokens. Breaks the question into pieces.
+Positions. Marks where each piece belongs.
+
+00:00:24.960 --> 00:00:29.620
+Starting vectors. Turns each token into
+numbers that carry its starting meaning.
+
+00:00:30.100 --> 00:00:33.720
+And finally, through layers, where
+attention and transformation work
+
+00:00:33.720 --> 00:00:37.960
+together to update those numbers.
+As the tokens pass through the layers,
+
+00:00:38.100 --> 00:00:42.220
+each token's vector is updated using
+information from the tokens before it.
+
+00:00:42.360 --> 00:00:44.740
+In this simplified example,
+let's follow the last
+
+00:00:44.740 --> 00:00:47.480
+token in the question,
+what should I name my new dog?
+
+00:00:47.580 --> 00:00:50.900
+It begins with a starting vector
+representing a question mark.
+
+00:00:50.940 --> 00:00:54.760
+As it passes through the layers, those
+numbers change to reflect your question
+
+00:00:54.760 --> 00:00:57.720
+about naming a dog. After
+running through all the layers,
+
+00:00:57.840 --> 00:01:01.100
+the question mark’s vector reflects
+the context of your specific question.
+
+00:01:01.820 --> 00:01:04.660
+Looking at naming a dog
+versus choosing dinner,
+
+00:01:04.920 --> 00:01:08.740
+we see the identical final token
+gets different updated vectors,
+
+00:01:08.900 --> 00:01:11.780
+because the different contexts
+change the question mark’s numbers.
+
+00:01:12.160 --> 00:01:15.440
+For naming your new dog, the question
+mark’s updated vector reflects
+
+00:01:15.440 --> 00:01:18.680
+the context of your whole question.
+For choosing your dinner,
+
+00:01:18.760 --> 00:01:22.320
+the exact same question mark now has a
+completely different updated vector,
+
+00:01:22.320 --> 00:01:25.760
+reflecting this different question.
+Why is this important?
+
+00:01:26.560 --> 00:01:30.860
+AI uses the final token's updated vector
+to predict the first token of its answer.
+
+00:01:31.180 --> 00:01:35.740
+Think about peanut butter “and” and
+salt “and”. Now, both end with and.
+
+00:01:36.320 --> 00:01:39.580
+But its updated vector reflects
+different words before it.
+
+00:01:39.740 --> 00:01:43.520
+So using patterns learned
+during training, an AI would
+
+00:01:43.520 --> 00:01:48.100
+likely give jelly a high probability
+after peanut butter “and”,
+
+00:01:48.100 --> 00:01:51.080
+pepper a high probability
+after salt “and”.
+
+00:01:51.080 --> 00:01:54.400
+And the prediction depends on the
+context reflected in those numbers.
+
+00:01:54.720 --> 00:01:58.080
+It adds the chosen token to the context
+and then predicts the next one.
+
+00:01:58.220 --> 00:02:02.300
+That's exactly how our response is built,
+using your question and the answer so far.
+
+00:02:02.860 --> 00:02:05.740
+For the dog naming question,
+the answer has no tokens yet.
+
+00:02:05.960 --> 00:02:11.660
+AI predicts possible starts to its reply,
+which include “You” at 18%, “A” at 14%,
+
+00:02:11.660 --> 00:02:16.340
+and “Great” at 9%, with other
+tokens together accounting for 59%.
+
+00:02:16.340 --> 00:02:20.760
+AI selected “You.”
+“You” is now the last token.
+
+00:02:21.680 --> 00:02:24.160
+The last token's updated
+vector reflects both your
+
+00:02:24.160 --> 00:02:26.820
+question and everything
+the AI has written so far.
+
+00:02:27.420 --> 00:02:30.220
+Now, the context includes
+part of the answer, too.
+
+00:02:30.440 --> 00:02:34.780
+Its updated vector reflects the question
+plus the one-word answer, “You”.
+
+00:02:35.140 --> 00:02:38.360
+The system uses those numbers to
+predict exactly what comes next.
+
+00:02:39.180 --> 00:02:43.260
+To continue the growing reply,
+AI adds the word could to the sequence.
+
+00:02:43.840 --> 00:02:49.160
+Next, AI adds the word name.
+Then, AI adds the word him.
+
+00:02:49.400 --> 00:02:53.780
+Each added token becomes part of the
+context. Him is now the last token.
+
+00:02:54.020 --> 00:02:56.700
+And its updated vector
+reflects the question plus all
+
+00:02:56.700 --> 00:03:01.280
+four answer words to predict a dog name.
+A dog name is now a highly likely choice.
+
+00:03:01.700 --> 00:03:05.900
+Possibilities include
+Spot at 22%, Max at 17%,
+
+00:03:05.900 --> 00:03:09.980
+and Buddy at 14%, with other
+tokens accounting for 47%.
+
+00:03:09.980 --> 00:03:14.160
+AI selected Spot to build this answer,
+but it is important to note
+
+00:03:14.160 --> 00:03:16.513
+that another run could select
+a different name entirely.
+
+00:03:16.960 --> 00:03:19.180
+The answer now reads,
+you could name him Spot.
+
+00:03:19.860 --> 00:03:24.040
+Finishing the reply, AI adds a period,
+then an end-of-answer token.
+
+00:03:24.900 --> 00:03:28.100
+A special end-of-answer token
+signals that the reply is complete.
+
+00:03:29.080 --> 00:03:34.180
+Every answer is built one token at a time.
+The whole run is called inference.

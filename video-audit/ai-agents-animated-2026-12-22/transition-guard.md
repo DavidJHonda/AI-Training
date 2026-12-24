@@ -1,0 +1,56 @@
+# Transition guard
+
+- Result: FAIL
+- Video: `ai-agents/AI-Agents-v1-720p.mp4`
+- Decoded frames: 6150
+- Short visual-island limit: 6 frames
+- Manual every-frame strip review: REQUIRED
+
+## Boundaries
+
+- PASS — f194 `cut` — [`boundary-000194-cut.jpg`](boundary-000194-cut.jpg)
+- PASS — f407 `cut` — [`boundary-000407-cut.jpg`](boundary-000407-cut.jpg)
+- PASS — f590 `cut` — [`boundary-000590-cut.jpg`](boundary-000590-cut.jpg)
+- PASS — f700 `cut` — [`boundary-000700-cut.jpg`](boundary-000700-cut.jpg)
+- PASS — f835 `cut` — [`boundary-000835-cut.jpg`](boundary-000835-cut.jpg)
+- PASS — f1055 `cut` — [`boundary-001055-cut.jpg`](boundary-001055-cut.jpg)
+- PASS — f1273 `cut` — [`boundary-001273-cut.jpg`](boundary-001273-cut.jpg)
+- PASS — f1387 `cut` — [`boundary-001387-cut.jpg`](boundary-001387-cut.jpg)
+- PASS — f1641 `cut` — [`boundary-001641-cut.jpg`](boundary-001641-cut.jpg)
+- FAIL — f1789 `wipe` — [`boundary-001789-wipe.jpg`](boundary-001789-wipe.jpg)
+  - Possible stale visual: f1785 to f1786 (1 frames)
+  - Possible stale visual: f1786 to f1787 (1 frames)
+  - Possible stale visual: f1787 to f1788 (1 frames)
+  - Possible stale visual: f1788 to f1789 (1 frames)
+  - Possible stale visual: f1789 to f1791 (2 frames)
+  - Possible stale visual: f1791 to f1792 (1 frames)
+  - Possible stale visual: f1792 to f1793 (1 frames)
+  - Possible stale visual: f1793 to f1794 (1 frames)
+- PASS — f1999 `cut` — [`boundary-001999-cut.jpg`](boundary-001999-cut.jpg)
+- PASS — f2340 `cut` — [`boundary-002340-cut.jpg`](boundary-002340-cut.jpg)
+- PASS — f2521 `cut` — [`boundary-002521-cut.jpg`](boundary-002521-cut.jpg)
+- PASS — f2803 `cut` — [`boundary-002803-cut.jpg`](boundary-002803-cut.jpg)
+- PASS — f3063 `cut` — [`boundary-003063-cut.jpg`](boundary-003063-cut.jpg)
+- PASS — f3284 `cut` — [`boundary-003284-cut.jpg`](boundary-003284-cut.jpg)
+- PASS — f3438 `cut` — [`boundary-003438-cut.jpg`](boundary-003438-cut.jpg)
+- PASS — f3663 `cut` — [`boundary-003663-cut.jpg`](boundary-003663-cut.jpg)
+- PASS — f3940 `cut` — [`boundary-003940-cut.jpg`](boundary-003940-cut.jpg)
+- PASS — f4065 `cut` — [`boundary-004065-cut.jpg`](boundary-004065-cut.jpg)
+- FAIL — f4279 `wipe` — [`boundary-004279-wipe.jpg`](boundary-004279-wipe.jpg)
+  - Possible stale visual: f4275 to f4276 (1 frames)
+  - Possible stale visual: f4276 to f4277 (1 frames)
+  - Possible stale visual: f4277 to f4278 (1 frames)
+  - Possible stale visual: f4278 to f4280 (2 frames)
+  - Possible stale visual: f4280 to f4281 (1 frames)
+  - Possible stale visual: f4281 to f4282 (1 frames)
+  - Possible stale visual: f4282 to f4283 (1 frames)
+  - Possible stale visual: f4283 to f4284 (1 frames)
+- PASS — f4410 `cut` — [`boundary-004410-cut.jpg`](boundary-004410-cut.jpg)
+- PASS — f4600 `cut` — [`boundary-004600-cut.jpg`](boundary-004600-cut.jpg)
+- PASS — f4822 `cut` — [`boundary-004822-cut.jpg`](boundary-004822-cut.jpg)
+- PASS — f5036 `cut` — [`boundary-005036-cut.jpg`](boundary-005036-cut.jpg)
+- PASS — f5270 `cut` — [`boundary-005270-cut.jpg`](boundary-005270-cut.jpg)
+- PASS — f5486 `cut` — [`boundary-005486-cut.jpg`](boundary-005486-cut.jpg)
+- PASS — f5716 `cut` — [`boundary-005716-cut.jpg`](boundary-005716-cut.jpg)
+- PASS — f5904 `cut` — [`boundary-005904-cut.jpg`](boundary-005904-cut.jpg)
+- PASS — f6051 `outro` — [`boundary-006051-outro.jpg`](boundary-006051-outro.jpg)

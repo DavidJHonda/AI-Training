@@ -1,0 +1,11 @@
+# Where AI Works Best · 2026-12-23
+
+Shipped locally in `ed3a9f957ce53e9a75bae2b34e80a8616a25aedd` and queued for batch deployment. The approved 2:18 [review copy](../../output/editorial-review/work-with-ai/direct-opening/where-ai-works-best.mp4) is the visual reference for the remaining Work With AI videos. The 1080p master and editable project remain beside that copy.
+
+## Approval and checks
+
+KEEP. The published project supplied the expressive type, monitor, notebook and distinct button and lesson questions. The new cut starts with “AI does some things better than others.” The existing quiet between the statement and the course example measures about half a second. The grades appear separately, the conclusion moves to the end, and the student picks the bus. The takeaway finishes before the silent URL card. The navy course bar and illustrations are clear. No new people, stock imagery or music.
+
+Listened to the entire soundtrack in consecutive segments. No additional joins need owner listening review. See the [edit list](../../output/editorial-review/work-with-ai/direct-opening/manifest.json) for the timing of the opening replacement, direction removal, takeaway move, examples, experiment, inventory and closing. Checked sampled visuals and every [boundary strip](transition-guard.md). The detector reported eight planned wipes at frames 67, 1009, 1234, 1765, 2134, 2611, 3142 and 3916. Manual review passed. The color bands travel across each boundary with no unrelated frames. The other 13 boundaries passed automatically. The dissolve starts at 4051 and the card holds through frame 4149.
+
+The approved, installed, staged build and committed video match at 22,674,185 bytes. SHA-256 `83c66d79c5435bb78fee4f576cfbd7da8f9b91a8606e2a39f64d903fcc26d345`. The caption file SHA-256 is `307fb7bb3bbec3173b476d99cae7acdd18f1c32420b9d18f155ebf77f1b6134d`. Full 720p decode passed at 4,150 frames and 30 fps. Verified 39 captions against the embedded track, transcript wording, credit, visual description, 2:18 runtime, seeking, highlighting and playback through the end. The 1366px source and 390px staged build passed. Asset migration hashes, layout and the 522-file public site test passed. The staged build excludes unrelated pending changes to Thinking & Research. Cleanup dry run found no scratch files. No remote push.

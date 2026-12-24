@@ -1,0 +1,7 @@
+# Your Home Base · 2026-12-23
+
+Shipped locally in `4ddc9acb1bac811933823d650b52298d32f98eb6` and queued for batch deployment. No push. The approved [2:45 review cut](../../output/editorial-review/work-with-ai/home-base-transfer/your-home-base.mp4) and caption file match the installed, staged build and committed assets. The 1080p master remains in the same project.
+
+The video is 24,365,452 bytes with SHA-256 `d5d9562c21920f8d75b69d141a99a7c347815ed3d56c29e394263b8c6322586c`. English captions SHA-256 `e5aae4b0f04dc36f9eeb3c756aacef43f96f41e8387009218b204c187601e30d`.
+
+KEEP. Listened to the full final soundtrack in consecutive segments. The voice carries through all four edits and no further listening checks are pending. See the [edit review](../../output/editorial-review/work-with-ai/home-base-transfer/REVIEW.md) for timestamps and [transition report](../../output/editorial-review/work-with-ai/home-base-transfer/transitions/transition-guard.md) for all twelve boundaries. Reviewed flagged wipes manually. Sampled visuals, full frame decode, 43 embedded cues, transcript, credit, duration, seeking and end playback passed. Checked 1366px source and 390px built players, the matching lesson and reading graphics, the migration audit, lesson layout and 522 public files in an isolated staged build. Unrelated Thinking & Research changes remain outside the commit. Scratch cleanup dry run found zero files.

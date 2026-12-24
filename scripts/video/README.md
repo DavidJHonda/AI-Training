@@ -18,10 +18,20 @@ not by itself change the rules for the next.
 | Install an approved export | [Local shipping](#local-shipping-and-batch-deployment-owner-rule-2026-09-29) | Verify and install that exact movie and its matching captions. Skip generation and editing. |
 
 The installed [What’s an LLM?](../../course-assets/whats-an-llm/whats-an-llm.mp4)
-is the reference for the approved animation style. Keep the narration conversational,
-give students time to think, and leave out continuous background music in new
-productions. Use the shared silent outro once. Preserve existing audio in a
-visual-only repair.
+sets the approved animation style, including illustration, expressive
+typography, texture, color and pacing. **Let the narration explain. Let
+the animation make the idea memorable.** For an existing lesson, start
+with its published video and original project. Keep successful scenes
+and apply agreed fixes selectively. Follow the
+[brand and visual variety standard](EDIT-SPEC.md#brand-and-visual-variety)
+when choosing how to demonstrate each lesson. Give students time to think,
+leave background music out of new productions and use the shared silent
+outro once. Preserve existing audio in a visual-only repair.
+
+For remaining **Work With AI** videos, follow the
+[Where AI Works Best visual reference](EDIT-SPEC.md#work-with-ai-visual-reference)
+alongside the original *Start Smarter* animations. Use the 2:18 version that
+opens directly on the lesson’s central idea.
 
 ## Which instructions to read
 
@@ -120,6 +130,20 @@ finished videos alone unless an update is requested.
 
 ## Workflow
 
+**Review shared decisions before detailed edits.** For a course or section
+review, start with the course-wide guidelines, then decide what students
+should see or do across the section. Apply those decisions when reviewing
+individual lessons. Choose the demonstration before fine-tuning narration,
+transitions and timing. Reuse decisions already made and keep narrow repairs
+within their agreed scope.
+
+For each lesson, name the moment students should remember. Before approving
+a section, compare the videos using the
+[section contact sheet](EDIT-SPEC.md#visual-variety-across-a-section).
+Use [the frame audit tool](frames.py) to sample each candidate, then group
+selected frames by lesson. Keep timestamps and a key to the source videos
+so you can revisit any scene with its narration.
+
 1. **Confirm the task and sources.** Read the current lesson, identify the exact
    candidate/source files, and check the latest relevant review. Distinguish a
    full production pass from a narrow repair; see Edit Spec section 1.
@@ -128,9 +152,22 @@ finished videos alone unless an update is requested.
    [lesson-arc pass](PREPARATION.md#prepare-the-lesson-arc): progression,
    essential bridges, diagram relationships, and distinct overview/detail roles.
    For original animation, plan visuals and narration directly from the lesson.
+   Follow the [scene design guidelines](EDIT-SPEC.md#brand-and-visual-variety).
+   Name the image, question or action students should remember. If the scene
+   uses a board or interface, identify what students need to inspect there.
+   Use the [visual storytelling guide](EDIT-SPEC.md#visual-storytelling)
+   to choose what to demonstrate, what to illustrate and what needs words.
+   Describe what students should notice and when they can predict the result.
+   Identify any exact wording or comparisons students need to study using
+   the [teaching clarity standard](EDIT-SPEC.md#teaching-clarity).
    For an existing-video repair, do not regenerate
    materials or reroll solely because a visual needs fixing.
 3. **Evaluate the teaching.** Use KEEP / REPAIR / REROLL from Narration Review.
+   Apply the [conversational narration standard](EDIT-SPEC.md#conversational-narration)
+   when drafting or editing the script. Preserve useful cues and essential
+   explanations when trimming repeated introductions or read-aloud lists.
+   Use the [redundancy check](EDIT-SPEC.md#redundancy-and-reinforcement)
+   before proposing cuts. State what each return adds for students.
    Good narration with repairable visuals is useful. Compare multiple rolls by
    teaching point, preserving the best explanations, examples, conclusions, and
    the connections that make them a coherent lesson.
@@ -213,6 +250,27 @@ For a repair, use the scope rules in Edit Spec §1.
 
 - Narration on the exact candidate earns KEEP under Narration Review. Watch/listen
   to the finished video end to end; do not claim completion from a transcript alone.
+- Check [conversational narration](EDIT-SPEC.md#conversational-narration)
+  at normal speed. Listen for natural joins and clear references. Confirm
+  students have time to read, compare and think before the next idea.
+- For original animation, check [brand and visual variety](EDIT-SPEC.md#brand-and-visual-variety).
+  Confirm the shared branding and that the demonstration makes the teaching
+  point clear. Check any repeated layout against its purpose in nearby lessons.
+  For a section review, record what the [contact sheet](EDIT-SPEC.md#visual-variety-across-a-section)
+  revealed and which repeated elements help students make connections.
+- Review [visual storytelling](EDIT-SPEC.md#visual-storytelling) at normal
+  speed. Can students follow what changed and why? For a prediction, check
+  that they can see the clues before the answer appears or is spoken.
+  Check that each setting serves the example, that repeated screens earn
+  their place, and that a skill heading stands out from the example on a phone.
+- Check [teaching clarity](EDIT-SPEC.md#teaching-clarity) at web size with
+  narration. For revisions, compare matching passages against the published
+  cut. Keep the stronger imagery and timing. Check that reusable prompts and instructions appear
+  in full and stay readable long enough to copy.
+- Watch a spoken prompt at normal speed on a phone. Check that each sentence
+  or meaningful phrase appears in full as the narrator starts it and earlier
+  lines stay in place. Use a typing effect only when typing itself is being
+  taught.
 - Compare narration, visible definitions, examples and takeaway with the current
   lesson. Check animation timing and title-bar clearance at web size. For actual
   boards check canonical artwork, full-view openings, framing and outlines under
@@ -230,6 +288,9 @@ For a repair, use the scope rules in Edit Spec §1.
   No unlicensed/watermarked stock photographs,
   legible profanity, or inappropriate source imagery remains. Apply Edit Spec's
   stock-photo and engine-corner-mark treatment, and inspect its results.
+- Check [reinforcement and the ending](EDIT-SPEC.md#redundancy-and-reinforcement).
+  Listen through each cut for missing reasoning or safety guidance. Check
+  that the lesson reaches one conclusion and preserves the required close.
 - For new productions, check the lesson close completes before one silent dissolve into the
   approved course outro. Verify the URL remains readable through the last
   frame, with a full three-second hold and no captions over the card.

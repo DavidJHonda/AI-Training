@@ -4,7 +4,7 @@
 
 Most people think AI works like this: you type the perfect prompt, and AI returns the perfect answer. That’s only the start.
 
-Think back to the best group project you’ve ever done in history class. Your group didn’t start with the perfect finished project. You shared ideas, figured out what was missing, and improved it together. That’s the same way you should work with AI. The group is smaller, just you and AI, but the best result still takes a conversation and several rounds of improvement.
+Think back to the best group project you’ve ever done in history class. Your group didn’t start with the perfect finished project. You shared ideas, figured out what was missing, and improved it together. That’s the same way you should work with AI. The group is smaller, just you and AI, but the best result still takes a conversation and several rounds of improvement. There are four distinct moves to this process.
 
 ## 1. Thought Partner
 
@@ -46,7 +46,7 @@ Learn with AI.
 
 The student says: “I might start a business this summer mowing lawns. What is profit, and how do I calculate it? Explain it using simple numbers that apply to a lawn-mowing business.”
 
-AI answers: “Profit is the money left after you subtract every cost from your sales. For example, your sales are $300. Your total costs are $150, leaving you with $150 in profit. The formula is: Sales minus Costs equals Profit.”
+AI answers: “Profit is the money left after you subtract every cost from your sales. For example, your sales are $300. Your total costs are $150, leaving you with $150 in profit.”
 
 Ask AI to explain the idea using a situation you know.
 
@@ -96,6 +96,6 @@ AI answers: “Let’s pressure-test it. How will you quote lawn sizes? What hap
 
 ## Closing Message
 
-The next level starts after the first answer.
+The first answer is just the beginning.
 
-Explore ideas, build understanding, and improve together.
+What’s your next question?

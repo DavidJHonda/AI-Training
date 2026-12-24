@@ -82,7 +82,7 @@ BOARDS = (
         title="Learn With AI",
         turns=(
             Turn("YOU", "I might start a business this summer mowing lawns. What is profit, and how do I calculate it? Explain it using simple numbers that apply to a lawn-mowing business."),
-            Turn("AI", "Profit is the money left after you subtract every cost from your sales. For example, your sales are $300. Your total costs are $150, leaving you with $150 in profit. The formula is: Sales − Costs = Profit."),
+            Turn("AI", "Profit is the money left after you subtract every cost from your sales. For example, your sales are $300. Your total costs are $150, leaving you with $150 in profit."),
         ),
         takeaway="Ask AI to explain the idea using a situation you know.",
     ),

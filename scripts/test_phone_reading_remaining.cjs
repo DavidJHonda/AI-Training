@@ -60,7 +60,6 @@ const lessons={
     "learn-with-ai-four-moves"
   ],
   "choosemodel": [
-    "when-you-need-more-choose-tool",
     "when-you-need-more-thinking",
     "when-you-need-more-research"
   ],

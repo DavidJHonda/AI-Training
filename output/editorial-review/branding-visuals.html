@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer · Compare video branding</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f3;color:#132951;font:16px/1.45 system-ui,sans-serif}main{width:min(100% - 32px,1060px,140vh);margin:clamp(16px,3vh,34px) auto}
+h1{font:600 clamp(24px,3vw,36px)/1.1 Georgia,serif;margin:0}header,section,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}header span{color:#286356;font-weight:650;font-size:15px}
+nav{margin:18px 0 12px;gap:8px}button{font:inherit;font-weight:650;cursor:pointer;background:white;border:1px solid #c4ccd5;border-radius:9px;color:inherit;padding:9px 13px}nav button{flex:1}button[aria-pressed=true],#play{background:#112f70;color:#fff;border-color:#112f70}button:focus-visible,input:focus-visible{outline:3px solid #e6a115;outline-offset:3px}
+#stage{aspect-ratio:16/9;position:relative;border-radius:12px;overflow:hidden;background:#141432}video{width:100%;height:100%;position:absolute;inset:0;opacity:0;pointer-events:none}video.active{opacity:1;pointer-events:auto}
+section{margin:14px 0}label{cursor:pointer;display:flex;gap:6px;align-items:center}input{accent-color:#0b6357}input[type=checkbox]{width:18px;height:18px}input[type=range]{min-width:80px;flex:1}#play{min-width:90px}output{font-variant-numeric:tabular-nums}p{color:#475872;margin:10px 0;font-size:15px}
+@media(max-width:690px){nav{display:grid;grid-template-columns:1fr 1fr}main{width:calc(100% - 20px)}section{gap:8px}button{font-size:14px;padding:10px 6px}header{gap:6px}label{font-size:14px}#time{margin-right:3px}#play{min-width:65px}section div{flex-basis:100%;height:0}}
+</style>
+<main>
+<header><h1>Transformer</h1><span>Branding study · 2:13–2:33</span></header>
+<nav aria-label="Compare branding"></nav>
+<div id="stage"></div>
+<section>
+<button id="play">Play</button><input aria-label="Lesson time" id="seek" min="0" max="19.96" step=".01" value="12" type="range"><output id="time">2:25</output><div></div>
+<label><input type="checkbox" id="cc">Captions</label>
+<label><input type="checkbox" id="controls">Player controls</label>
+</section>
+<p>Switch layouts at the same moment. Turn on player controls to see what students see when they pause.</p>
+<p>The smaller bars are 30% shorter. The lettering and logo are 20% smaller. The example and narration stay the same.</p>
+</main>
+<script>
+const $=q=>document.querySelector(q), player=$('#stage'), nav=$('nav'), cc=$('#cc'), controls=$('#controls'), seek=$('#seek'), play=$('#play'), mark=$('#time');
+let active;
+function update(){if(!active)return;const t=active.currentTime;seek.value=t;mark.textContent='2:'+String(Math.floor(13+t)).padStart(2,'0');play.textContent=active.paused?'Play':'Pause'}
+function select(v){
+ if(active===v)return;
+ const t=active?active.currentTime:12,resume=active&&!active.paused;
+ if(active){active.pause();active.className='';active.controls=false}
+ active=v;v.className='active';v.controls=controls.checked;v.currentTime=t;
+ for(const x of nav.children)x.setAttribute('aria-pressed',String(x===v.button));
+ v.textTracks[0].mode=cc.checked?'showing':'hidden';if(resume)v.play();update()
+}
+for(const [name,title] of [['current','Current header'],['slim','Slim header'],['footer','Slim footer'],['clean','No bar']]){
+ const v=document.createElement('video'); v.preload='auto';v.playsInline=true;v.loop=true;v.src='branding-study/'+name+'.mp4#t=12';v.setAttribute('aria-label',title);
+ const t=document.createElement('track'); t.kind='captions';t.src='branding-study/study.vtt';t.srclang='en';t.label='English';v.append(t);player.append(v);t.track.mode='hidden';
+ v.button=document.createElement('button');v.button.textContent=title;v.button.onclick=()=>select(v);nav.append(v.button);
+ for(const event of ['timeupdate','pause','play','loadedmetadata'])v.addEventListener(event,()=>{if(v===active)update()});
+ v.onclick=()=>{if(!v.controls)play.click()};
+ if(name==='footer')select(v);
+}
+for(const x of nav.children)x.setAttribute('aria-pressed',String(x===active.button));
+seek.oninput=()=>{active.currentTime=Number(seek.value);update()};
+play.onclick=()=>active.paused?active.play():active.pause();
+cc.onchange=()=>{active.textTracks[0].mode=cc.checked?'showing':'hidden'};
+controls.onchange=()=>{active.controls=controls.checked};
+</script></html>

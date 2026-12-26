@@ -21,19 +21,24 @@ the repository root. Use a separate project per lesson and version outputs.
    voice sources and word timings. Use the approved narration and sparse cues
    without a music bed. Keep a clean mix so changing one phrase does not
    require another generation of the entire lesson.
-2. Generate the title strip using Node, `@napi-rs/canvas` and Georgia Italic.
+2. Generate the [slim footer](EDIT-SPEC.md#slim-course-footer) using Node, `@napi-rs/canvas` and Georgia Italic.
    On the production Mac the Codex runtime supplies the Node dependency.
    The helper writes a fresh file and rejects overlapping titles.
 
    ```sh
    export NODE_PATH="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules"
+   node scripts/video/test_lesson_footer.cjs
    mkdir -p output/example-animated
-   node scripts/video/render_title_bar.cjs "Lesson title" output/example-animated/bar.png
+   node scripts/video/render_title_bar.cjs --footer "Lesson title" output/example-animated/footer.png
    ```
 
-3. Render scenes from the timed script. Composite the 2560×160 strip at
-   1920×120 on the master or 1280×80 on the web copy. Keep it fixed during
-   scene transitions. Apply the full-screen outro below after this composite.
+3. Render the full scene from source without the old top bar. Composite the
+   2560×112 footer at the bottom at 1920×84 (y=996) on the master or 1280×56
+   (y=664) on the web copy. Keep the footer fixed above scene transitions.
+   Skip this composite for an approved full-screen scene. Apply the full-screen
+   outro after the branding pass. The legacy two-argument renderer reproduces
+   old headers for archival builds. A legacy compositor also needs its position
+   and dimensions updated before it can use the new asset.
 4. Export the 1080p master and 720p web copy from the same timeline. Verify
    caption timing at both sizes. Deliver the web MP4 with a same-stem English
    WebVTT sidecar, including when captions are also embedded. Retain the

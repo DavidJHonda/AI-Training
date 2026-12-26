@@ -1,6 +1,7 @@
 """Point the local review player at verified second cuts. Run after rebuild.py."""
 from rebuild import *
 from html import escape
+from copy import deepcopy
 import base64,io
 def clock(t):return '%d:%02d'%divmod(int(t),60)
 def pic(image,width=784):
@@ -25,6 +26,12 @@ def update():
  'Use the scene buttons for the revised visuals. Existing personal notes and decisions keep their original identifiers. Each revised video has its own review checkbox.']
  for key,(desc,points,snaps) in json.loads((B/'guide.json').read_text()).items():
   i=int(key);d,w,prior,out=files(i);f=obj['films'][i-1]
+  # Keep archived comparisons from overwriting newer cuts or their transcripts.
+  archived=f.get('spaceReview') or f.get('spaceInstalled')
+  if archived:
+   f=deepcopy(f)
+   f['previous']=os.path.relpath(src(i),E)
+   f['queued']=False
   master=d/'review-v2.mp4'
   record=B/(out.stem+'.json')
   if i in (18,20,21):
@@ -53,12 +60,14 @@ def update():
             captionLines=[[79.9,106,23.2],[109,120,12.2],[120,124.9,41.7],[124.9,159.5,50],[159.5,171,21.9],[171,179,12.2]],
             timeline=[[0,start,0],[44.1025,46.8025,0],[a+.2,b+.2,0]],
             editLog=[[0,0,'Start with “AI converts”',start-earlierDrop],[a-start-2.5,a-earlierDrop-2.5,'Go straight to the two rows',b-a]])
-  if i in (18,20,21):
+  if archived:
+   f.update(vtt=out.with_suffix(".en.vtt").read_text(),length=clock(round(info["seconds"])))
+  elif i in (18,20,21):
    trFile=E/'transcripts'/f'{i}.txt'
    lines=[trFile.read_text().splitlines()[0]]+[clock(int(a))+'   '+' '.join(line.split()) for a,b,line in rows(f['vtt'])]
    replace_file(trFile,'\n\n'.join(lines)+'\n')
   assert info['captions']==sha(out.with_suffix('.en.vtt')) and f['vtt'].strip()==out.with_suffix('.en.vtt').read_text().strip()
-  tr=(E/'transcripts'/f'{i}.txt').read_text()
+  tr=f['vtt'] if archived else (E/'transcripts'/f'{i}.txt').read_text()
   for a,b,line in rows(f['vtt']):assert ' '.join(line.split()) in ' '.join(tr.split()),(i,line)
   assert f['previous']==os.path.relpath(src(i),E)
   f.update(priorReview=str(prior.relative_to(E)),src=str(out.relative_to(E)),reviewKey='understandVisualDone',revised=desc,jumps=points,snapshotTime=int(snaps[1]))
@@ -102,7 +111,7 @@ const all=[...sectionItems""")
  html=html.replace('Style review · Compare course, tracker and phone views ↗','Compare the earlier and revised scenes ↗')
  html=html.replace("d.detail?'What changed after your review':'What changed'", "d.detail?'What changed after your review':d.reviewKey==='understandVisualDone'?'Revised animation':'What changed'")
  html=html.replace("over.append(el('span',group+' · Review cuts'))","over.append(el('span',group+(group==='Understand AI'?' · Revised animations':' · Review cuts')))")
- if 'All 18 visual recommendations' not in html:
+ if 'All 18 visual recommendations' not in html and not any(d.get('layoutVersion') for d in obj['films'][16:26]):
   pos="   for(const d of films.filter(d=>d.g===group))over.append"
   html=html.replace(pos,"   if(group==='Understand AI')over.append(el('p','All 18 visual recommendations are in the revised animations. Each scene guide links to the earlier review and the published version.'));\n"+pos)
  replace_file(B/'manifest.json',json.dumps(proof,ensure_ascii=False,indent=2)+'\n')

@@ -68,7 +68,7 @@ from that lesson’s own published project.
 
 ### Brand and visual variety
 
-- **Keep the course recognizable.** Retain the logo and navy title bar,
+- **Keep the course recognizable.** Use the [slim navy footer](#slim-course-footer),
   typography, core color palette, conversational narration, music-free
   soundtrack and standard silent URL outro. See §§7 and 9 for the outro
   and occasional sound cues.
@@ -88,10 +88,33 @@ from that lesson’s own published project.
   or compare examples. Keep effective scenes and respect the scope of a
   narrow repair.
 
+### Slim course footer
+
+Use the slim navy footer as the default for new course videos and branding
+revisions. The [Transformer comparison](../../output/editorial-review/branding-visuals.html)
+shows the approved **Slim footer** at 2:25. Earlier reference films still guide
+motion, illustration and pacing. Preserve the existing branding on unrelated
+narrow repairs.
+
+- Place the course mark and “Be Smarter Than the Tool” at left and the lesson
+  title at right on navy (#0f2e7a). Use the [shared renderer](TECHNICAL-RECIPES.md#animated-lesson-production).
+  The strip is 56 px high at 720p and 84 px at 1080p. Its logo and lettering
+  are 80% of the former header size. Keep the teaching text at reading size.
+- Use one branding strip at the bottom. Remove the former header and its
+  reserved space. Extend the scene to the top edge. Keep the footer still
+  through transitions and the narrated close. The silent URL outro replaces
+  the entire picture, including the footer.
+- An occasional full-screen animation may omit the footer when the extra
+  space makes the action or comparison easier to follow. Use the whole frame
+  for that scene and restore the footer at the next scene boundary.
+- Keep teaching points, labels and captions clear of the footer and player
+  controls. The controls may temporarily cover the branding while paused.
+  Check desktop and phone playback with captions and controls both on and off.
+
 ### Keep the example easy to read
 
 Apply these rules to every original scene, including inserts and revisions.
-The navy course bar is the only persistent frame.
+The [slim course footer](#slim-course-footer) is the only persistent branding.
 
 - Use one scene title when it helps students follow the idea. For a series
   of skills, make each skill easy to spot as it is introduced. A question
@@ -101,17 +124,17 @@ The navy course bar is the only persistent frame.
   Make the teaching point stand out through scale, contrast and spacing.
   At phone size, check that students can distinguish the skill from the
   example question at a glance, without adding another title bar.
-- Give the example the full area below the course bar. Extend the background
-  to the edges. Remove decorative bottom strips and never reserve space for
-  an absent footer. Rebalance the example when removing labels.
+- Give the example the full area above the slim footer. Extend the background
+  to the edges. Remove decorative strips and rebalance the example when
+  removing labels.
 - **Use the space for what students see now.** Center and enlarge a stand-alone
-  example within the readable area below the title bar. When a second element
+  example within the readable teaching area. When a second element
   arrives, move the first one up smoothly as the new one enters. Rebalance the
   frame when something leaves. Keep comparison points fixed when moving them
   would make the change harder to follow. Check the opening, reveal and settled
   frame at phone size with captions and controls visible. Leave enough room for
   those overlays without leaving the lower half empty for most of a scene.
-- Use a footer only when it adds a distinct teaching point. If it competes
+- Add a takeaway line only for a distinct teaching point. If it competes
   with the demonstration, give the point its own moment. Keep important
   words clear of captions and playback controls.
 - Put the student's words and AI's reply in the conversation itself.
@@ -230,11 +253,8 @@ on the page.
   screens. If a person is essential to the explanation, use natural proportions
   and restrained expressions. A neutral scan icon can explain face recognition.
   Check every return to the example, including cutaways and recap graphics.
-- **Keep the approved header.** Use the course mark and “Be Smarter Than the Tool”
-  on the navy title bar with the current lesson title at right. The bar occupies
-  the top 80 px at 720p or 120 px at 1080p. Reserve the space through transitions,
-  including near labels and pencils. Check captions and player controls below.
-  The outro replaces the full image, including the header.
+- **Use the [slim course footer](#slim-course-footer).** Check the logo,
+  lesson title and clearance for moving elements through every transition.
 - **Write for the ear.** Use a conversational voice that respects a capable
   beginner. Preserve the meaning, definitions, qualifications, worked examples
   and required closing words. Align the page, audio, graphics and transcript.
@@ -431,7 +451,7 @@ line, allow a brief reading pause, then dissolve to [the full-screen navy
 card](assets/course-outro.png) over 0.30 seconds. Hold it still for three full
 seconds through the last frame. At 30 fps this is a nine-frame dissolve and a
 90-frame hold. Preserve the logo, course title, “AI Predicts. You Decide.”
-and BeSmarterThanTheTool.com exactly as approved. Keep the lesson title bar,
+and BeSmarterThanTheTool.com exactly as approved. Keep the branding strip,
 music, speech, sound effects and captions off the outro. Use it only once.
 The two closing lines are the last words spoken. They do not include a URL
 or sign-off. Omit the outro on raw generation requests and scene previews.
@@ -745,7 +765,7 @@ also completes the whole-file ship checklist.
 4. For boards, check density and full-view openings, then inspect each settled
    highlight at full resolution. Confirm bounds, complete cards and the fixed
    stroke from §5 at each zoom.
-5. For animation, inspect the title bar, examples, timing and answer reveals.
+5. For animation, inspect the slim footer, examples, timing and answer reveals.
    Check the final words, captions and ending under §7 for all new videos.
 6. What was not auditioned. Transcripts and correlations never certify audio;
    the joins David must listen to are listed with timestamps.

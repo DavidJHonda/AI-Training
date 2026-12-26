@@ -11,7 +11,7 @@ pending={
 51: (12,'Curiosity and What’s Next? both open on basketball. Consider opening What’s Next? on a league sign-up deadline, then cutting to the team. Keep the new drama club commitment at the end.'),
 53: (138,'The comparison is now on screen and in the transcript. Give listeners the same explanation before Goodhart’s law. “Once people were paid for tails, the count stopped telling officials how many rats were gone.”')}
 principles=[
- ['Course identity','Keep the course logo, title bar, conversational voice and silent URL outro. Leave background music out.'],
+ ['Course identity','Use the slim navy footer with the course logo and lesson title. Omit it for an occasional full-screen animation when that helps students see the example. Keep the conversational voice and silent URL outro. Leave background music out.'],
  ['Teaching clarity','Use the complete sentence when students need to repeat a prompt, explain a cause, distinguish two ideas or remember an exception. Give them time to read it.'],
  ['Visual storytelling','Use the picture to show what changed. Let students inspect the evidence or make a choice before revealing the answer.'],
  ['Narration','Lead with the idea. Keep spoken directions when they help students locate evidence. Make the lesson understandable by listening alone.'],

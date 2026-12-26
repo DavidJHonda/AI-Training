@@ -28,6 +28,11 @@ when choosing how to demonstrate each lesson. Give students time to think,
 leave background music out of new productions and use the shared silent
 outro once. Preserve existing audio in a visual-only repair.
 
+Use the [slim course footer](EDIT-SPEC.md#slim-course-footer) for new videos
+and branding revisions. Older reference videos show the previous header.
+A full-screen animation may omit the footer when it helps students see the
+example more clearly.
+
 For remaining **Work With AI** videos, follow the
 [Where AI Works Best visual reference](EDIT-SPEC.md#work-with-ai-visual-reference)
 alongside the original *Start Smarter* animations. Use the 2:18 version that
@@ -72,7 +77,7 @@ copies of a few rendering tools, including that file.
 Finish each new video with the [approved navy end card](assets/course-outro.png).
 After the final teaching point, dissolve into the card over 0.30 seconds and
 hold it in silence for three seconds. Keep the URL on the card and leave the
-lesson title bar off it. This applies to animations, NotebookLM edits and
+branding strip off it. This applies to animations, NotebookLM edits and
 activities, including those without a closing board. See [Edit Spec §7](EDIT-SPEC.md#7-the-standard-close).
 
 The default production mode of `editspec_build.Build.render()` adds it
@@ -254,7 +259,8 @@ For a repair, use the scope rules in Edit Spec §1.
   at normal speed. Listen for natural joins and clear references. Confirm
   students have time to read, compare and think before the next idea.
 - For original animation, check [brand and visual variety](EDIT-SPEC.md#brand-and-visual-variety).
-  Confirm the shared branding and that the demonstration makes the teaching
+  Check the [slim course footer](EDIT-SPEC.md#slim-course-footer) and any
+  full-screen exceptions. Confirm that the demonstration makes the teaching
   point clear. Check any repeated layout against its purpose in nearby lessons.
   For a section review, record what the [contact sheet](EDIT-SPEC.md#visual-variety-across-a-section)
   revealed and which repeated elements help students make connections.
@@ -275,7 +281,7 @@ For a repair, use the scope rules in Edit Spec §1.
   lines stay in place. Use a typing effect only when typing itself is being
   taught.
 - Compare narration, visible definitions, examples and takeaway with the current
-  lesson. Check animation timing and title-bar clearance at web size. For actual
+  lesson. Check animation timing and footer clearance at web size. For actual
   boards check canonical artwork, full-view openings, framing and outlines under
   [Edit Spec §§2–5](EDIT-SPEC.md#5-course-board-rings-ours-only).
 - Review every appearance of people, including thumbnails and repeated scenes,

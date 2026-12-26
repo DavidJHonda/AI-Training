@@ -1,0 +1,40 @@
+from vector_cut import *
+from check import verify_footer,packets
+movie=D/source.name
+master=D/'vector-space-master-1080p.mp4'
+caption=movie.with_suffix('.en.vtt')
+guide=[(11,'No exact match'),(32,'U.S. map'),(35.3,'Dallas'),(46,'Which city?'),(49,'Point A'),(56,'Point B'),(67,'Distance'),(68.1,'Two coordinates'),(71.6,'More numbers'),(73.55,'AI embeddings'),(89.1,'Context'),(93.74,'The sentence'),(104,'Follow “It”'),(110.7,'Separate tokens'),(118.96,'Closing message')]
+snaps=[34,44,54,61,72.7,76.5,101,112]
+def verify():
+ cues=list(rows(caption.read_text()))
+ assert len(cues)==33 and all(a<b<=z for (a,b,_),(z,_,_) in zip(cues,cues[1:]))
+ for path,w in [(movie,1280),(master,1920)]:
+  with av.open(str(path)) as f:
+   v=f.streams.video[0]
+   assert v.average_rate==30 and v.width==w and v.height==w*9//16 and v.frames==frames
+   assert f.streams.subtitles[0].metadata['language']=='eng'
+   print(path.name,frames,f.duration/1e6,flush=True)
+  side=sp.check_output([F,'-v','error','-i',str(path),'-map','0:s:0','-f','webvtt','-']).decode()
+  def norm(s):return ' '.join(s.split())
+  assert [norm(a) for a in side.splitlines() if a and '-->' not in a and a!='WEBVTT']==[norm(a) for a in caption.read_text().splitlines() if a and '-->' not in a and a!='WEBVTT']
+  actual=[float(a*1e3) for a,d,h in packets(path,'subtitles') if d]
+  texts=[(float(p.pts*p.time_base),float(p.duration*p.time_base),bytes(p)[2:].decode()) for c in [av.open(str(path))] for p in c.demux(c.streams.subtitles[0]) if p.size>2]
+  assert len(texts)==len(cues)
+  for (a,b,wrd),(t,d,line) in zip(cues,texts):
+   assert abs(a-t)<.002 and abs(b-t-d)<.002 and norm(wrd)==norm(line)
+  verify_footer(path,frames,U/'vector-space-footer.png')
+  for t in [frames/30-2.91,frames/30-.1]:
+   d=np.abs(np.array(grab(path,t).resize((320,180)),float)-np.array(grab(source,t+delta/30).resize((320,180)),float)).mean()
+   assert d<3,d
+ assert packets(master,'audio')==packets(movie,'audio')
+ def mono(p):return np.frombuffer(sp.check_output([F,'-v','error','-i',str(p),'-ac','1','-ar','48000','-f','f32le','-']),dtype='float32')
+ prior=mono(source);y=mono(movie)
+ assert abs(len(y)/48000-frames/30)<.04
+ x=np.r_[prior[:cut_in*1600],prior[cut_out*1600:]]
+ n=min(len(x),len(y))
+ corr=float(np.corrcoef(x[:n],y[:n])[0,1])
+ print('Audio correlation',corr,flush=True);assert corr>.99
+ assert np.max(abs(y[-140000:]))<.001
+ record=dict(id=24,frames=frames,seconds=frames/30,cues=len(cues),sha256=sha(movie),prior=sha(source),master=sha(master),captions=sha(caption),audioCorrelation=corr,reviewCut=[cut_in/30,cut_out/30],captionRoom=True,captionLines=[[0,frames/30,1]],scenes=snaps)
+ (D/'manifest.json').write_text(json.dumps(record,indent=2)+'\n')
+if __name__=='__main__':verify()

@@ -2,7 +2,21 @@
 
 [Open the review tracker](index.html) · [Understand AI revisions](understand-ai-revised-visuals.html) · [Original editorial audit](Review.md)
 
-Start Smarter includes the detailed review edits already pushed. The Work With AI opener, Where AI Works Best, Your Home Base, Questions Matter, Prompting Matters, Context Matters, Evaluation Matters, Beyond the First Answer and Thinking & Research are [published and verified](../../video-audit/batch-release-2026-12-24/RELEASE.md). Thinking & Research now has a new review copy for the two prompt changes. The Understand AI opener (`912c97b1`), Probability & Prediction (`5561a262`), How AI Learns (`7a391cf5`), Tokens (`ee0523a3`) and Embeddings (`034e03da`) shipped locally and are queued for deployment. The remaining videos are local review copies. Use the scene buttons for the current times. Earlier personal notes may refer to the previous cuts.
+[Compare the seven Start Smarter slim footers](start-footer-visuals.html). All seven shipped locally in `e0dba499` and are queued for batch deployment.
+
+[Compare the nine Work With AI slim footers](work-footer-visuals.html). The opener and eight lessons shipped locally in `87082f07` and are queued for batch deployment. Thinking & Research includes the two revised prompts.
+
+[Compare the first six Understand AI slim footers](understand-footer-visuals.html). The opener through Embeddings shipped locally in c34b8ff5. Transformer shipped in a72e5bcf. All six are queued for batch deployment.
+
+[Layers](understand-layout-visuals.html#lesson-23) shipped locally in 8f9c35ac and is queued for batch deployment.
+
+[Vector Space](understand-layout-visuals.html#lesson-24) shipped locally in f958d232 and is queued for batch deployment.
+
+[Resume review with How AI Answers](index.html?lesson=25&revision=space&at=0), followed by Why Answers Vary. Earlier personal notes may refer to the previous cuts.
+
+[See the earlier spacing comparisons](screen-space-visuals.html) for lessons 15 and 17–20. The earlier Beyond the First Answer layout is preserved for comparison. The course now uses its slim footer revision.
+
+[Compare the previous headers and slim footers](understand-layout-visuals.html) for Transformer through Why Answers Vary. Transformer, Layers and Vector Space are installed locally. The other two are review copies. Vector Space cuts the taste test and goes straight from the map to AI. The on-page exercise remains available.
 
 Open **Video transcript** below the video. Select any line to start playback there. Turn off **Auto-scroll** to read ahead or use **Open text** to read the whole transcript separately.
 
@@ -16,50 +30,50 @@ Checks cover playback, caption timing, the transcript controls, selected audio e
 
 ## Start Smarter
 
-[View frames](start-smarter-visuals.html) · [Section notes](start-smarter/detail/REVIEW.md)
+[View frames](start-footer-visuals.html) · [Section notes](start-smarter/detail/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 1 | [What Is AI?](start-smarter/detail/what-is-ai.mp4) | 2:18 | [Transcript](transcripts/01.txt) · [VTT](start-smarter/detail/what-is-ai.en.vtt) |
-| 2 | [Why Learn AI?](start-smarter/detail/why-learn-ai.mp4) | 2:22 | [Transcript](transcripts/02.txt) · [VTT](start-smarter/detail/why-learn-ai.en.vtt) |
-| 3 | [AI is Different](start-smarter/detail/ai-is-different.mp4) | 3:34 | [Transcript](transcripts/03.txt) · [VTT](start-smarter/detail/ai-is-different.en.vtt) |
-| 4 | [What’s an LLM?](start-smarter/detail/whats-an-llm.mp4) | 2:28 | [Transcript](transcripts/04.txt) · [VTT](start-smarter/detail/whats-an-llm.en.vtt) |
-| 5 | [Does AI Think?](start-smarter/detail/does-ai-think.mp4) | 3:03 | [Transcript](transcripts/05.txt) · [VTT](start-smarter/detail/does-ai-think.en.vtt) |
-| 6 | [Does School Matter?](start-smarter/detail/does-school-matter.mp4) | 2:52 | [Transcript](transcripts/06.txt) · [VTT](start-smarter/detail/does-school-matter.en.vtt) |
-| 7 | [Learn with AI](start-smarter/detail/learn-with-ai.mp4) | 3:34 | [Transcript](transcripts/07.txt) · [VTT](start-smarter/detail/learn-with-ai.en.vtt) |
+| 1 | [What Is AI?](start-smarter/footer/what-is-ai.mp4) | 2:18 | [Transcript](transcripts/01.txt) · [VTT](start-smarter/footer/what-is-ai.en.vtt) |
+| 2 | [Why Learn AI?](start-smarter/footer/why-learn-ai.mp4) | 2:22 | [Transcript](transcripts/02.txt) · [VTT](start-smarter/footer/why-learn-ai.en.vtt) |
+| 3 | [AI is Different](start-smarter/footer/ai-is-different.mp4) | 3:34 | [Transcript](transcripts/03.txt) · [VTT](start-smarter/footer/ai-is-different.en.vtt) |
+| 4 | [What’s an LLM?](start-smarter/footer/whats-an-llm.mp4) | 2:28 | [Transcript](transcripts/04.txt) · [VTT](start-smarter/footer/whats-an-llm.en.vtt) |
+| 5 | [Does AI Think?](start-smarter/footer/does-ai-think.mp4) | 3:03 | [Transcript](transcripts/05.txt) · [VTT](start-smarter/footer/does-ai-think.en.vtt) |
+| 6 | [Does School Matter?](start-smarter/footer/does-school-matter.mp4) | 2:52 | [Transcript](transcripts/06.txt) · [VTT](start-smarter/footer/does-school-matter.en.vtt) |
+| 7 | [Learn with AI](start-smarter/footer/learn-with-ai.mp4) | 3:34 | [Transcript](transcripts/07.txt) · [VTT](start-smarter/footer/learn-with-ai.en.vtt) |
 
 ## Work With AI
 
-[View frames](work-with-ai-visuals.html) · [Section notes](work-with-ai/REVIEW.md)
+[View frames](work-footer-visuals.html) · [Section notes](work-with-ai/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 8 | [Work With AI](work-with-ai/opener-connection/work-with-ai-opener.mp4) | 1:27 | [Transcript](transcripts/08.txt) · [VTT](work-with-ai/opener-connection/work-with-ai-opener.en.vtt) |
-| 9 | [Where AI Works Best](work-with-ai/direct-opening/where-ai-works-best.mp4) | 2:18 | [Transcript](transcripts/09.txt) · [VTT](work-with-ai/direct-opening/where-ai-works-best.en.vtt) |
-| 10 | [Your Home Base](work-with-ai/home-base-transfer/your-home-base.mp4) | 2:45 | [Transcript](transcripts/10.txt) · [VTT](work-with-ai/home-base-transfer/your-home-base.en.vtt) |
-| 11 | [Questions Matter](work-with-ai/questions-original/questions-matter.mp4) | 2:46 | [Transcript](transcripts/11.txt) · [VTT](work-with-ai/questions-original/questions-matter.en.vtt) |
-| 12 | [Prompting Matters](work-with-ai/prompting-pauses/prompting-matters.mp4) | 3:03 | [Transcript](transcripts/12.txt) · [VTT](work-with-ai/prompting-pauses/prompting-matters.en.vtt) |
-| 13 | [Context Matters](work-with-ai/context-original/context-matters.mp4) | 3:35 | [Transcript](transcripts/13.txt) · [VTT](work-with-ai/context-original/context-matters.en.vtt) |
-| 14 | [Evaluation Matters](work-with-ai/evaluation-dig-deeper/evaluation-matters.mp4) | 3:28 | [Transcript](transcripts/14.txt) · [VTT](work-with-ai/evaluation-dig-deeper/evaluation-matters.en.vtt) |
-| 15 | [Beyond the First Answer](work-with-ai/beyond-notebook/beyond-the-first-answer.mp4) | 3:21 | [Transcript](transcripts/15.txt) · [VTT](work-with-ai/beyond-notebook/beyond-the-first-answer.en.vtt) |
-| 16 | [Thinking & Research](work-with-ai/thinking-phrases/thinking-and-research.mp4) | 2:22 | [Transcript](transcripts/16.txt) · [VTT](work-with-ai/thinking-phrases/thinking-and-research.en.vtt) |
+| 8 | [Work With AI](work-with-ai/footer/work-with-ai-opener.mp4) | 1:27 | [Transcript](transcripts/08.txt) · [VTT](work-with-ai/footer/work-with-ai-opener.en.vtt) |
+| 9 | [Where AI Works Best](work-with-ai/footer/where-ai-works-best.mp4) | 2:18 | [Transcript](transcripts/09.txt) · [VTT](work-with-ai/footer/where-ai-works-best.en.vtt) |
+| 10 | [Your Home Base](work-with-ai/footer/your-home-base.mp4) | 2:45 | [Transcript](transcripts/10.txt) · [VTT](work-with-ai/footer/your-home-base.en.vtt) |
+| 11 | [Questions Matter](work-with-ai/footer/questions-matter.mp4) | 2:46 | [Transcript](transcripts/11.txt) · [VTT](work-with-ai/footer/questions-matter.en.vtt) |
+| 12 | [Prompting Matters](work-with-ai/footer/prompting-matters.mp4) | 3:03 | [Transcript](transcripts/12.txt) · [VTT](work-with-ai/footer/prompting-matters.en.vtt) |
+| 13 | [Context Matters](work-with-ai/footer/context-matters.mp4) | 3:35 | [Transcript](transcripts/13.txt) · [VTT](work-with-ai/footer/context-matters.en.vtt) |
+| 14 | [Evaluation Matters](work-with-ai/footer/evaluation-matters.mp4) | 3:28 | [Transcript](transcripts/14.txt) · [VTT](work-with-ai/footer/evaluation-matters.en.vtt) |
+| 15 | [Beyond the First Answer](work-with-ai/footer/beyond-the-first-answer.mp4) | 3:21 | [Transcript](transcripts/15.txt) · [VTT](work-with-ai/footer/beyond-the-first-answer.en.vtt) |
+| 16 | [Thinking & Research](work-with-ai/footer/thinking-and-research.mp4) | 2:22 | [Transcript](transcripts/16.txt) · [VTT](work-with-ai/footer/thinking-and-research.en.vtt) |
 
 ## Understand AI
 
-[View frames](understand-ai-visuals.html) · [Section notes](understand-ai/second/REVIEW.md)
+[View frames](understand-footer-visuals.html) · [Section notes](understand-ai/second/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 17 | [Understand AI](understand-ai/second/understand-ai-opener.mp4) | 1:15 | [Transcript](transcripts/17.txt) · [VTT](understand-ai/second/understand-ai-opener.en.vtt) |
-| 18 | [Probability & Prediction](understand-ai/probability-detail/probability-and-prediction.mp4) | 2:21 | [Transcript](transcripts/18.txt) · [VTT](understand-ai/probability-detail/probability-and-prediction.en.vtt) |
-| 19 | [How AI Learns](understand-ai/second/how-ai-learns.mp4) | 3:19 | [Transcript](transcripts/19.txt) · [VTT](understand-ai/second/how-ai-learns.en.vtt) |
-| 20 | [Tokens](understand-ai/tokens-detail/tokens.mp4) | 2:54 | [Transcript](transcripts/20.txt) · [VTT](understand-ai/tokens-detail/tokens.en.vtt) |
-| 21 | [Embeddings](understand-ai/embeddings-rows/embeddings.mp4) | 3:03 | [Transcript](transcripts/21.txt) · [VTT](understand-ai/embeddings-rows/embeddings.en.vtt) |
-| 22 | [Transformer](understand-ai/second/transformer.mp4) | 4:19 | [Transcript](transcripts/22.txt) · [VTT](understand-ai/second/transformer.en.vtt) |
-| 23 | [Layers](understand-ai/second/layers.mp4) | 2:56 | [Transcript](transcripts/23.txt) · [VTT](understand-ai/second/layers.en.vtt) |
-| 24 | [Vector Space](understand-ai/second/vector-space.mp4) | 3:24 | [Transcript](transcripts/24.txt) · [VTT](understand-ai/second/vector-space.en.vtt) |
-| 25 | [How AI Answers](understand-ai/second/how-ai-answers.mp4) | 3:27 | [Transcript](transcripts/25.txt) · [VTT](understand-ai/second/how-ai-answers.en.vtt) |
-| 26 | [Why Answers Vary](understand-ai/second/why-answers-vary.mp4) | 3:05 | [Transcript](transcripts/26.txt) · [VTT](understand-ai/second/why-answers-vary.en.vtt) |
+| 17 | [Understand AI](understand-ai/footer/understand-ai-opener.mp4) | 1:15 | [Transcript](transcripts/17.txt) · [VTT](understand-ai/footer/understand-ai-opener.en.vtt) |
+| 18 | [Probability & Prediction](understand-ai/footer/probability-and-prediction.mp4) | 2:21 | [Transcript](transcripts/18.txt) · [VTT](understand-ai/footer/probability-and-prediction.en.vtt) |
+| 19 | [How AI Learns](understand-ai/footer/how-ai-learns.mp4) | 3:19 | [Transcript](transcripts/19.txt) · [VTT](understand-ai/footer/how-ai-learns.en.vtt) |
+| 20 | [Tokens](understand-ai/footer/tokens.mp4) | 2:54 | [Transcript](transcripts/20.txt) · [VTT](understand-ai/footer/tokens.en.vtt) |
+| 21 | [Embeddings](understand-ai/footer/embeddings.mp4) | 3:03 | [Transcript](transcripts/21.txt) · [VTT](understand-ai/footer/embeddings.en.vtt) |
+| 22 | [Transformer](understand-ai/layout/transformer.mp4) | 4:19 | [Transcript](transcripts/22.txt) · [VTT](understand-ai/layout/transformer.en.vtt) |
+| 23 | [Layers](understand-ai/layout/layers.mp4) | 2:56 | [Transcript](transcripts/23.txt) · [VTT](understand-ai/layout/layers.en.vtt) |
+| 24 | [Vector Space](understand-ai/vector-cut/vector-space.mp4) | 2:09 | [Transcript](transcripts/24.txt) · [VTT](understand-ai/vector-cut/vector-space.en.vtt) |
+| 25 | [How AI Answers](understand-ai/layout/how-ai-answers.mp4) | 3:27 | [Transcript](transcripts/25.txt) · [VTT](understand-ai/layout/how-ai-answers.en.vtt) |
+| 26 | [Why Answers Vary](understand-ai/layout/why-answers-vary.mp4) | 3:05 | [Transcript](transcripts/26.txt) · [VTT](understand-ai/layout/why-answers-vary.en.vtt) |
 
 ## Avoid Traps
 

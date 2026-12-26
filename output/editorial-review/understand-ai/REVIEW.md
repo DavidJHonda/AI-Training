@@ -1,6 +1,6 @@
-# Understand AI · Review cuts
+# Understand AI · Earlier review cuts
 
-[Open tracker](../index.html) · [Compare frames](../understand-ai-visuals.html) · [Edit and verification records](manifest.json)
+[Revised cuts](second/REVIEW.md) · [Open tracker](../index.html?lesson=17&revision=second) · [Original style review and phone checks](../understand-ai-style-visuals.html) · [Compare frames](../understand-ai-visuals.html) · [Edit and verification records](manifest.json)
 
 Local review copies. The published course is unchanged. These checks cover file decoding, synchronized English captions, audio alignment, selected scenes and transitions. A continuous editorial watch-through remains. Timing in personal notes may refer to the previous cuts.
 

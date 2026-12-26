@@ -263,6 +263,9 @@ For a repair, use the scope rules in Edit Spec §1.
   that they can see the clues before the answer appears or is spoken.
   Check that each setting serves the example, that repeated screens earn
   their place, and that a skill heading stands out from the example on a phone.
+- Check the use of screen space before and after each reveal. Center and
+  enlarge single examples, move them as new material arrives, and check the
+  final composition on a phone with captions and player controls visible.
 - Check [teaching clarity](EDIT-SPEC.md#teaching-clarity) at web size with
   narration. For revisions, compare matching passages against the published
   cut. Keep the stronger imagery and timing. Check that reusable prompts and instructions appear
@@ -291,6 +294,9 @@ For a repair, use the scope rules in Edit Spec §1.
 - Check [reinforcement and the ending](EDIT-SPEC.md#redundancy-and-reinforcement).
   Listen through each cut for missing reasoning or safety guidance. Check
   that the lesson reaches one conclusion and preserves the required close.
+- Play the [closing graphic](EDIT-SPEC.md#7-the-standard-close) with captions
+  on at phone size. Verify that the graphic and captions match the final
+  narration word for word, in order, and that both remain readable.
 - For new productions, check the lesson close completes before one silent dissolve into the
   approved course outro. Verify the URL remains readable through the last
   frame, with a full three-second hold and no captions over the card.

@@ -5,6 +5,8 @@ workflow](README.md) covers original animation, repairs and installation.
 The instructions here apply to the raw source. The editor adds approved
 branding and the silent outro in post-production. The final spoken words are
 the lesson’s closing lines. Keep the website address out of the narration.
+Use the same approved wording for the narration and the
+[closing graphic](EDIT-SPEC.md#7-the-standard-close).
 
 [Edit Spec](EDIT-SPEC.md) governs production and
 [Narration Review](NARRATION-REVIEW.md) governs teaching verdicts.

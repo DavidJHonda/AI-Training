@@ -1,8 +1,8 @@
 # Be Smarter Than the Tool · Video review
 
-[Open the review tracker](index.html) · [Original editorial audit](Review.md)
+[Open the review tracker](index.html) · [Understand AI revisions](understand-ai-revised-visuals.html) · [Original editorial audit](Review.md)
 
-Start Smarter includes the detailed review edits already pushed. The Work With AI opener, Where AI Works Best, Your Home Base, Questions Matter, Prompting Matters, Context Matters, Evaluation Matters, Beyond the First Answer and Thinking & Research have shipped locally and await batch deployment. Thinking & Research now has a new review copy for the two prompt changes. The remaining videos are local review copies. Use the scene buttons for the current times. Earlier personal notes may refer to the previous cuts.
+Start Smarter includes the detailed review edits already pushed. The Work With AI opener, Where AI Works Best, Your Home Base, Questions Matter, Prompting Matters, Context Matters, Evaluation Matters, Beyond the First Answer and Thinking & Research are [published and verified](../../video-audit/batch-release-2026-12-24/RELEASE.md). Thinking & Research now has a new review copy for the two prompt changes. The Understand AI opener (`912c97b1`), Probability & Prediction (`5561a262`), How AI Learns (`7a391cf5`), Tokens (`ee0523a3`) and Embeddings (`034e03da`) shipped locally and are queued for deployment. The remaining videos are local review copies. Use the scene buttons for the current times. Earlier personal notes may refer to the previous cuts.
 
 Open **Video transcript** below the video. Select any line to start playback there. Turn off **Auto-scroll** to read ahead or use **Open text** to read the whole transcript separately.
 
@@ -10,7 +10,7 @@ The new cuts keep the existing lesson voices. The menu reader and the school rad
 
 The tracker keeps existing review choices in the same browser. Export your notes before moving to another browser or clearing site data.
 
-All 53 videos · 2 hours 41 minutes · 2,502 English cues
+All 53 videos · 2 hours 40 minutes · 2,492 English cues
 
 Checks cover playback, caption timing, the transcript controls, selected audio edits and visual comparisons. A continuous editorial watch-through remains.
 
@@ -46,20 +46,20 @@ Checks cover playback, caption timing, the transcript controls, selected audio e
 
 ## Understand AI
 
-[View frames](understand-ai-visuals.html) · [Section notes](understand-ai/REVIEW.md)
+[View frames](understand-ai-visuals.html) · [Section notes](understand-ai/second/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 17 | [Understand AI](understand-ai/understand-ai-opener.mp4) | 1:15 | [Transcript](transcripts/17.txt) · [VTT](understand-ai/understand-ai-opener.en.vtt) |
-| 18 | [Probability & Prediction](understand-ai/probability-and-prediction.mp4) | 2:42 | [Transcript](transcripts/18.txt) · [VTT](understand-ai/probability-and-prediction.en.vtt) |
-| 19 | [How AI Learns](understand-ai/how-ai-learns.mp4) | 3:19 | [Transcript](transcripts/19.txt) · [VTT](understand-ai/how-ai-learns.en.vtt) |
-| 20 | [Tokens](understand-ai/tokens.mp4) | 3:16 | [Transcript](transcripts/20.txt) · [VTT](understand-ai/tokens.en.vtt) |
-| 21 | [Embeddings](understand-ai/embeddings.mp4) | 3:12 | [Transcript](transcripts/21.txt) · [VTT](understand-ai/embeddings.en.vtt) |
-| 22 | [Transformer](understand-ai/transformer.mp4) | 4:19 | [Transcript](transcripts/22.txt) · [VTT](understand-ai/transformer.en.vtt) |
-| 23 | [Layers](understand-ai/layers.mp4) | 2:56 | [Transcript](transcripts/23.txt) · [VTT](understand-ai/layers.en.vtt) |
-| 24 | [Vector Space](understand-ai/vector-space.mp4) | 3:24 | [Transcript](transcripts/24.txt) · [VTT](understand-ai/vector-space.en.vtt) |
-| 25 | [How AI Answers](understand-ai/how-ai-answers.mp4) | 3:27 | [Transcript](transcripts/25.txt) · [VTT](understand-ai/how-ai-answers.en.vtt) |
-| 26 | [Why Answers Vary](understand-ai/why-answers-vary.mp4) | 3:05 | [Transcript](transcripts/26.txt) · [VTT](understand-ai/why-answers-vary.en.vtt) |
+| 17 | [Understand AI](understand-ai/second/understand-ai-opener.mp4) | 1:15 | [Transcript](transcripts/17.txt) · [VTT](understand-ai/second/understand-ai-opener.en.vtt) |
+| 18 | [Probability & Prediction](understand-ai/probability-detail/probability-and-prediction.mp4) | 2:21 | [Transcript](transcripts/18.txt) · [VTT](understand-ai/probability-detail/probability-and-prediction.en.vtt) |
+| 19 | [How AI Learns](understand-ai/second/how-ai-learns.mp4) | 3:19 | [Transcript](transcripts/19.txt) · [VTT](understand-ai/second/how-ai-learns.en.vtt) |
+| 20 | [Tokens](understand-ai/tokens-detail/tokens.mp4) | 2:54 | [Transcript](transcripts/20.txt) · [VTT](understand-ai/tokens-detail/tokens.en.vtt) |
+| 21 | [Embeddings](understand-ai/embeddings-rows/embeddings.mp4) | 3:03 | [Transcript](transcripts/21.txt) · [VTT](understand-ai/embeddings-rows/embeddings.en.vtt) |
+| 22 | [Transformer](understand-ai/second/transformer.mp4) | 4:19 | [Transcript](transcripts/22.txt) · [VTT](understand-ai/second/transformer.en.vtt) |
+| 23 | [Layers](understand-ai/second/layers.mp4) | 2:56 | [Transcript](transcripts/23.txt) · [VTT](understand-ai/second/layers.en.vtt) |
+| 24 | [Vector Space](understand-ai/second/vector-space.mp4) | 3:24 | [Transcript](transcripts/24.txt) · [VTT](understand-ai/second/vector-space.en.vtt) |
+| 25 | [How AI Answers](understand-ai/second/how-ai-answers.mp4) | 3:27 | [Transcript](transcripts/25.txt) · [VTT](understand-ai/second/how-ai-answers.en.vtt) |
+| 26 | [Why Answers Vary](understand-ai/second/why-answers-vary.mp4) | 3:05 | [Transcript](transcripts/26.txt) · [VTT](understand-ai/second/why-answers-vary.en.vtt) |
 
 ## Avoid Traps
 

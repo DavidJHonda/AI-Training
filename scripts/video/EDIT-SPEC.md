@@ -104,6 +104,13 @@ The navy course bar is the only persistent frame.
 - Give the example the full area below the course bar. Extend the background
   to the edges. Remove decorative bottom strips and never reserve space for
   an absent footer. Rebalance the example when removing labels.
+- **Use the space for what students see now.** Center and enlarge a stand-alone
+  example within the readable area below the title bar. When a second element
+  arrives, move the first one up smoothly as the new one enters. Rebalance the
+  frame when something leaves. Keep comparison points fixed when moving them
+  would make the change harder to follow. Check the opening, reveal and settled
+  frame at phone size with captions and controls visible. Leave enough room for
+  those overlays without leaving the lower half empty for most of a scene.
 - Use a footer only when it adds a distinct teaching point. If it competes
   with the demonstration, give the point its own moment. Keep important
   words clear of captions and playback controls.
@@ -398,6 +405,15 @@ without asking again unless the pause plan materially changes.
   audible noise-floor cliff. State any listening that remains undone.
 
 ## 7. The standard close
+
+**Match the closing graphic to the narration.** For every new or revised
+lesson close, show the approved takeaway word for word, in the order students
+hear it. Check the final voice track, graphic and captions against one another.
+If the recorded words and the approved lesson copy differ, resolve the wording
+before rendering. Wrap lines for phone readability and keep each complete
+thought visible long enough to read with captions on. Leave out paraphrases,
+extra badges and second summaries. This applies to standard boards and
+animated takeaways. The silent URL card follows separately.
 
 For lessons with a standard closing board, use the current canonical closing
 JPG referenced by the page. For a video canvas,

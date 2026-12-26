@@ -1,22 +1,24 @@
 # Be Smarter Than the Tool · Video review
 
+[December 26 publication checks](../../video-audit/batch-release-2026-12-26/RELEASE.md) · 24 videos and 24 English caption files verified.
+
 [Open the review tracker](index.html) · [Understand AI revisions](understand-ai-revised-visuals.html) · [Original editorial audit](Review.md)
 
-[Compare the seven Start Smarter slim footers](start-footer-visuals.html). All seven shipped locally in `e0dba499` and are queued for batch deployment.
+[Compare the seven Start Smarter slim footers](start-footer-visuals.html). All seven shipped locally in `e0dba499` and have been verified on the public site.
 
-[Compare the nine Work With AI slim footers](work-footer-visuals.html). The opener and eight lessons shipped locally in `87082f07` and are queued for batch deployment. Thinking & Research includes the two revised prompts.
+[Compare the nine Work With AI slim footers](work-footer-visuals.html). The opener and eight lessons shipped locally in `87082f07` and have been verified on the public site. Thinking & Research includes the two revised prompts.
 
-[Compare the first six Understand AI slim footers](understand-footer-visuals.html). The opener through Embeddings shipped locally in c34b8ff5. Transformer shipped in a72e5bcf. All six are queued for batch deployment.
+[Compare the first six Understand AI slim footers](understand-footer-visuals.html). The opener through Embeddings shipped locally in c34b8ff5. Transformer shipped in a72e5bcf. All six are published and verified.
 
-[Layers](understand-layout-visuals.html#lesson-23) shipped locally in 8f9c35ac and is queued for batch deployment.
+[Layers](understand-layout-visuals.html#lesson-23) shipped locally in 8f9c35ac and has been verified on the public site.
 
-[Vector Space](understand-layout-visuals.html#lesson-24) shipped locally in f958d232 and is queued for batch deployment.
+[Vector Space](understand-layout-visuals.html#lesson-24) shipped locally in f958d232 and has been verified on the public site.
 
 [Resume review with How AI Answers](index.html?lesson=25&revision=space&at=0), followed by Why Answers Vary. Earlier personal notes may refer to the previous cuts.
 
 [See the earlier spacing comparisons](screen-space-visuals.html) for lessons 15 and 17–20. The earlier Beyond the First Answer layout is preserved for comparison. The course now uses its slim footer revision.
 
-[Compare the previous headers and slim footers](understand-layout-visuals.html) for Transformer through Why Answers Vary. Transformer, Layers and Vector Space are installed locally. The other two are review copies. Vector Space cuts the taste test and goes straight from the map to AI. The on-page exercise remains available.
+[Compare the previous headers and slim footers](understand-layout-visuals.html) for Transformer through Why Answers Vary. Transformer, Layers and Vector Space are published. The other two are review copies. Vector Space cuts the taste test and goes straight from the map to AI. The on-page exercise remains available.
 
 Open **Video transcript** below the video. Select any line to start playback there. Turn off **Auto-scroll** to read ahead or use **Open text** to read the whole transcript separately.
 

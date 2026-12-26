@@ -1,6 +1,6 @@
 # Understand AI screen space reviews
 
-Transformer shipped locally in `a72e5bcf` and awaits batch deployment. Layers shipped locally in 8f9c35ac and is also queued. The [revised Vector Space cut](../vector-cut/README.md) supersedes the export here. How AI Answers and Why Answers Vary are review copies. Each uses the timing, audio, embedded subtitles and English WebVTT file from the corresponding cut in `../second/`. Only the picture and on-screen caption placement change.
+Transformer shipped locally in `a72e5bcf` and is published and verified. Layers shipped locally in 8f9c35ac and is also published. The [revised Vector Space cut](../vector-cut/README.md) supersedes the export here. How AI Answers and Why Answers Vary are review copies. Each uses the timing, audio, embedded subtitles and English WebVTT file from the corresponding cut in `../second/`. Only the picture and on-screen caption placement change.
 
 To regenerate all five on the production Mac, run these commands from the repository root.
 

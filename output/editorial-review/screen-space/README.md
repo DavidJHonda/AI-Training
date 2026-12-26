@@ -1,6 +1,6 @@
 # Screen space review
 
-[Compare 25 moments](../screen-space-visuals.html) or [open the tracker](../index.html?lesson=17&revision=space). These are the approved layouts for the Understand AI opener, Probability & Prediction, How AI Learns, Tokens and Beyond the First Answer. The Understand AI opener shipped locally in `a2b01233`. The remaining four shipped locally in `f120dd97`. All five are queued for batch deployment.
+[Compare 25 moments](../screen-space-visuals.html) or [open the tracker](../index.html?lesson=17&revision=space). These are the approved layouts for the Understand AI opener, Probability & Prediction, How AI Learns, Tokens and Beyond the First Answer. The Understand AI opener shipped locally in `a2b01233`. The remaining four shipped locally in `f120dd97`. The slim footer versions superseded these layouts before deployment.
 
 ## Rebuild from the installed cuts
 

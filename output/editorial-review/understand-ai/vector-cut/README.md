@@ -2,7 +2,7 @@
 
 [Open the revised video](../../index.html?lesson=24&revision=space&at=0) · [Compare matching scenes](../../understand-layout-visuals.html#lesson-24)
 
-Installed in f958d232. The lesson reading and interactive drink exercise are unchanged.
+Installed in f958d232 and verified on the public site. The lesson reading and interactive drink exercise are unchanged.
 
 The [previous 3:24 review](../layout/vector-space.mp4) supplies the voice track and English captions. The cut removes frames 2204 through 4474 inclusive from that review, including the prediction pause in the drink exercise. The original source clock had no such pause. The cut keeps the end of “more than two numbers” and joins at a quiet point before “AI uses this idea.” The new runtime is 3,862 frames at 30 fps, including the shared 99-frame ending.
 

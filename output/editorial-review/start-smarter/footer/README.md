@@ -1,6 +1,6 @@
 # Start Smarter · Slim footer reviews
 
-These seven cuts keep the published edit timelines, audio and English captions. Review them in the [tracker](../../index.html?lesson=1&revision=space&at=0) or [compare matching frames](../../start-footer-visuals.html). All seven shipped locally in `e0dba499` and are queued for batch deployment.
+These seven cuts keep the published edit timelines, audio and English captions. Review them in the [tracker](../../index.html?lesson=1&revision=space&at=0) or [compare matching frames](../../start-footer-visuals.html). All seven shipped locally in `e0dba499` and have been verified on the public site.
 
 ## Rendering
 

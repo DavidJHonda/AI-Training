@@ -1,6 +1,6 @@
 # Work With AI · Slim footer review
 
-[Start with the opener](../../index.html?lesson=8&revision=space&at=0) or [compare the previous and revised frames](../../work-footer-visuals.html). All nine slim footer videos shipped locally in `87082f07` and are queued for batch deployment.
+[Start with the opener](../../index.html?lesson=8&revision=space&at=0) or [compare the previous and revised frames](../../work-footer-visuals.html). All nine slim footer videos shipped locally in `87082f07` and have been verified on the public site.
 
 Each scene moves up 56 px on the 1280 × 720 design canvas. The old header was 80 px high, so 24 px of the original artwork becomes visible above the composition. The footer stays in place through transitions and the narrated close. Only the silent URL card fills the entire picture. The tracker opens room above the picture when captions are enabled.
 

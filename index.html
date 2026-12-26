@@ -1973,7 +1973,7 @@ const LESSON_VIDEOS = {
   training: { src: "course-assets/how-ai-learns/how-ai-learns.mp4?v=20261226-7e2d606c", duration: "3:19", title: "How AI Learns", caption: "We animated this lesson with OpenAI Codex and used narration from NotebookLM.", visuals: "A basketball shot illustrates learning from feedback. The training example compares the guess “cloud” with the answer “jelly.” Two sliders move as training adjusts the weights. Later, they stay fixed while the chat adds details about a dog named Spot." },
   aiismath: { src: "course-assets/probability-and-prediction/probability-and-prediction.mp4?v=20261226-745f40f0", duration: "2:21", title: "Probability & Prediction", caption: "We animated this lesson with OpenAI Codex and used narration from NotebookLM.", visuals: "Two coin flips give four possible outcomes. Seeing heads on the first flip rules out both pairs starting with tails. The chance of two heads rises from one in four to one in two. When Spot joins the sentence, the example probabilities change to show what might come next." },
   tokens: { src: "course-assets/tokens/tokens.mp4?v=20261226-04becc28", duration: "2:54", title: "Tokens", caption: "We animated this lesson with OpenAI Codex and used narration from NotebookLM.", visuals: "In this example, “unbelievable” splits into three tokens, “un,” “belie” and “vable.” Each gets a number. The token “un” also appears at the start of “unusual” and “unmatchable.”" },
-  embeddings: { src: "course-assets/embeddings/embeddings.mp4?v=20261222understand1", duration: "3:12", title: "Embeddings", caption: "We animated this lesson with OpenAI Codex and used narration from NotebookLM.", visuals: "In the example table, Coke and Pepsi have the same six ratings. Adding a seventh rating, citrus, separates them. Coke scores 1 and Pepsi scores 10." },
+  embeddings: { src: "course-assets/embeddings/embeddings.mp4?v=20261226-10beb4ab", duration: "3:03", title: "Embeddings", caption: "We animated this lesson with OpenAI Codex and used narration from NotebookLM.", visuals: "Coke and Pepsi have the same six ratings. For citrus, Coke scores 1 and Pepsi scores 10. The green row shows ratings for Coke. The purple row shows learned values for the token “cat.”", captionLines: [[79.9, 106, 23.2], [109, 120, 12.2], [120, 124.9, 41.7], [124.9, 159.5, 50], [159.5, 171, 21.9], [171, 179, 12.2]] },
   attention: { src: "course-assets/transformer/transformer.mp4?v=20261222understand1", duration: "4:30", title: "Transformer", caption: "We animated this lesson with OpenAI Codex and used narration from NotebookLM.", visuals: "The word “light” refers to brightness in one sentence and weight in another. Numbered positions show who bites whom in “dog bites man” and “man bites dog.”" },
   layers: { src: "course-assets/layers/layers.mp4?v=20261222understand1", duration: "2:56", title: "Layers", caption: "We animated this lesson with OpenAI Codex and used narration from NotebookLM.", visuals: "The phrase “raced past the barn” describes which horse fell. Later, two numbers for the token “it” change across layers as the model connects the pronoun to the cat." },
   vectorspace: { src: "course-assets/vector-space/vector-space.mp4?v=20261222understand1", duration: "3:22", title: "Vector Space", caption: "We animated this lesson with OpenAI Codex and used narration from NotebookLM.", visuals: "On the drink map, Mystery A falls near Coke and Pepsi. Mystery B falls closest to hot coffee. A second map shows “it” moving closer to “cat” as the model uses context." },
@@ -3514,7 +3514,23 @@ function WatchPlayer(props) {
       })
     : E("video", { "aria-label": v.title || "Lesson video", tabIndex: 0, controls: true, autoPlay: !!v.autoplay, preload: "metadata", style: { position: "absolute", top: 0, left: 0, width: "100%", height: "100%", background: "#000" } },
         E("source", { src: v.src, type: "video/mp4" }),
-        E("track", { kind: "captions", label: "English (auto-generated)", srcLang: "en", src: captionSource(v) }));
+        E("track", { kind: "captions", label: "English (auto-generated)", srcLang: "en", src: captionSource(v),
+          // Each range gives the start, end (seconds) and vertical position (%) for the scene.
+          ref: v.captionLines ? track => {
+            if (!track) return;
+            function positionCaptions() {
+              for (const cue of track.track.cues || []) {
+                const range = v.captionLines.find(([from, to]) => cue.startTime >= from && cue.startTime < to);
+                if (range) {
+                  cue.snapToLines = false;
+                  cue.line = range[2];
+                }
+              }
+            }
+            track.onload = positionCaptions;
+            if (track.readyState === 2) positionCaptions();
+          } : undefined
+        }));
   if (props.readAlong && !v.youtubeId && !props.separateTranscript) {
     return E(ReadAlongPlayer, { key:v.src, video:v, player:player, credit:caption });
   }

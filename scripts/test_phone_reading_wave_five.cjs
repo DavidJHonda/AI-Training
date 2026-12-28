@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8796';
 const lessons = {
-  training: ['trainingSetup','trainingPhases','trainingLoop','pretrainingDetails','instructionDetails','preferenceDetails'],
+  training: ['trainingLoop','trainingSetup','trainingPhases','pretrainingDetails','instructionDetails','preferenceDetails'],
   embeddings: ['studentIdentity','tasteAndAI'],
   vectorspace: ['contextPosition']
 };
@@ -54,7 +54,10 @@ const lessons = {
       await page.setViewportSize({ width: 390, height: 850 });
       if (id === 'training') {
         assert.deepEqual(await page.locator('[data-phone-reading-board="trainingPhases"] h4').allTextContents(),['1Pretraining','2Instruction Tuning','3Preference Tuning']);
-        const loop=await page.locator('[data-phone-reading-board="trainingLoop"] .phone-reading-mobile').innerText();for(const word of ['Guess','Check','Adjust','cloud','jelly','Adjust → Guess','Repeat with more examples. The patterns build.'])assert.ok(loop.includes(word));
+        assert.deepEqual(await page.locator('[data-phone-reading-board="trainingSetup"] h4').allTextContents(),['A Model','Training Data']);
+        assert.deepEqual(await page.locator('[data-phone-reading-board="trainingLoop"] h4').allTextContents(),['Guess','Check','Adjust']);
+        assert.equal(await page.locator('[data-phone-reading-board="trainingLoop"] .phone-reading-number, [data-phone-reading-board="trainingSetup"] .phone-reading-number').count(),0);
+        const loop=await page.locator('[data-phone-reading-board="trainingLoop"] .phone-reading-mobile').innerText();for(const word of ['Guess','Check','Adjust','cloud','jelly','Adjust → Guess','The loop repeats with more examples. The model learns patterns.'])assert.ok(loop.includes(word));
         const pre=await page.locator('[data-phone-reading-board="pretrainingDetails"] .phone-reading-mobile').innerText();assert.ok(pre.includes('1,000 lifetimes'));
         assert.equal(await page.locator('[data-phone-reading-board] .phone-reading-mobile').getByText('What Still Needs Work',{exact:true}).count(),3);
       } else if (id === 'embeddings') {

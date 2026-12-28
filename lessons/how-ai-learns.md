@@ -4,49 +4,13 @@
 
 AI can explain chemistry, write code, and help you improve an essay. How did it learn to do those things?
 
-Think about learning to shoot a basketball. You try, see how you did, and make an adjustment.
+Think about learning to shoot a basketball. Your shot hits the front of the rim, so you give the next shot a little more power. You try, see what happened, and adjust.
 
-AI also learns through repeated attempts. Let’s follow the process from preparation to a model that is ready to use.
+AI learns through a similar loop.
 
-### Board 1: Before Training Starts
+Let’s see how it works when a language model learns to predict the next word.
 
-**Image file:** `how-ai-learns-before-starts.jpg`
-
-![Before Training Starts](how-ai-learns-before-starts.jpg)
-
-**Teaching content:**
-
-Two things happen before training starts.
-
-First, set up the system. Engineers design the model and give its internal numbers starting values. Training will adjust those numbers as the model learns.
-
-Second, gather the data. Teams collect books, websites, conversations, code, images, audio, and video. This becomes the curriculum.
-
-The model’s internal numbers are called **weights**. Training adjusts these numbers to change its future predictions.
-
-## Three Phases
-
-Training builds different abilities in three main phases. Here’s what each phase adds.
-
-### Board 2: Three Phases of Training
-
-**Image file:** `how-ai-learns-three-phases.jpg`
-
-![Three Phases of Training](how-ai-learns-three-phases.jpg)
-
-**Teaching content:**
-
-Phase 1 is Pretraining. Learn patterns from data.
-
-Phase 2 is Instruction Tuning. Learn to follow instructions.
-
-Phase 3 is Preference Tuning. Improve responses through feedback.
-
-## A Shared Training Loop
-
-Training repeatedly predicts, checks, and adjusts. The example below shows how this works when predicting text. Later phases use different examples and feedback.
-
-### Board 3: The Training Loop
+### Board 1: The Training Loop
 
 **Image file:** `how-ai-learns-guess-check-adjust.jpg`
 
@@ -54,19 +18,55 @@ Training repeatedly predicts, checks, and adjusts. The example below shows how t
 
 **Teaching content:**
 
-Here is one training example: the phrase “Peanut butter and jelly.”
+What comes next after “peanut butter and”? Let’s say the model guesses “cloud.”
 
-Step one is Guess. Given ‘Peanut butter and ___,’ the model guesses cloud.
+How do you check that guess? The word in the training example is “jelly.” The system compares the model’s prediction with that word.
 
-Step two is Check. The example says jelly. Compare the guess with that word.
+Then comes the adjustment. Training changes the model’s internal numbers so “jelly” becomes more likely in this context.
 
-Step three is Adjust. Adjust the model’s internal numbers to make jelly more likely in this situation.
+The loop repeats with more examples. The model learns patterns.
 
-Then repeat. The loop runs again on the next example.
+## What AI Needs to Learn
 
-## From the Loop to Pretraining
+For that loop to work, AI needs a model with internal numbers it can adjust and examples it can learn from.
 
-Pretraining builds a foundation of language and information patterns.
+### Board 2: What AI Needs to Learn
+
+**Image file:** `how-ai-learns-before-starts.jpg`
+
+![What AI Needs to Learn](how-ai-learns-before-starts.jpg)
+
+**Teaching content:**
+
+Engineers give the model’s internal numbers starting values.
+
+These numbers are called weights.
+
+Training adjusts them.
+
+The examples are the training data. They can come from books, websites, conversations, and code. Some models also learn from images, audio, and video.
+
+## What Changes During Training
+
+In our example, “peanut butter and jelly” is part of the training data. Changing the weights changes what the model is likely to predict next.
+
+The same basic loop runs through three phases of training.
+
+In each phase, different examples and feedback help the model learn a new skill.
+
+### Board 3: Three Phases of Training
+
+**Image file:** `how-ai-learns-three-phases.jpg`
+
+![Three Phases of Training](how-ai-learns-three-phases.jpg)
+
+**Teaching content:**
+
+In phase one, pretraining, the model learns patterns from data. In phase two, instruction tuning, it learns to follow instructions. In phase three, preference tuning, it improves its responses through feedback.
+
+## From a Single Prediction to Patterns
+
+Predicting what comes after “peanut butter and” is an example of pretraining.
 
 ### Board 4: 1 · Pretraining
 
@@ -76,17 +76,15 @@ Pretraining builds a foundation of language and information patterns.
 
 **Teaching content:**
 
-Here is what pretraining builds.
+In phase one, the model learns from more text than you could read in 1,000 lifetimes.
 
-Learning from more text than you could read in 1,000 lifetimes.
+Across vast amounts of text and code, the model learns patterns in language and information. These patterns help it write sentences, explain ideas, and produce code. That gives later training a foundation to build on.
 
-Across vast amounts of text and code, the model learns patterns in language and information. These patterns help it write sentences, explain ideas, and produce code. The result is a broad foundation that later training can shape into a more useful assistant.
-
-What still needs work: the model can produce fluent text, but it doesn’t reliably follow your instructions yet.
+The model can produce fluent text, but it doesn’t reliably follow your instructions yet.
 
 ## From Patterns to Instructions
 
-Next, examples of good responses teach the model to follow requests.
+So how does the model go from predicting words to following a request? It practices with examples of helpful answers.
 
 ### Board 5: 2 · Instruction Tuning
 
@@ -96,15 +94,13 @@ Next, examples of good responses teach the model to follow requests.
 
 **Teaching content:**
 
-Phase 2 is Instruction Tuning. In this phase, the model will learn to follow instructions.
+That’s phase two, instruction tuning. People provide questions paired with helpful example answers. The model practices answering those questions, comparing its guesses with the examples. Training adjusts its weights so its answers become more like those examples.
 
-People provide questions paired with helpful example answers. The model practices answering those questions, comparing its guesses with the examples. Training adjusts its weights so its answers become more like those examples.
-
-What still needs work: the model can follow a request, but its answer may still be unclear, incomplete, or unhelpful.
+The model can follow a request, but its answer may still be unclear, incomplete, or unhelpful.
 
 ## From Instructions to Feedback
 
-Then, feedback helps shape which responses the model is more likely to give.
+Two answers can both follow your instructions. How does the model learn which one is more helpful? People compare them.
 
 ### Board 6: 3 · Preference Tuning
 
@@ -114,11 +110,7 @@ Then, feedback helps shape which responses the model is more likely to give.
 
 **Teaching content:**
 
-Phase 3 is Preference Tuning. In this phase, the model will learn from feedback.
-
-People provide a question, and the model produces several answers. People compare the answers and select the one they think is best, looking for clear, useful, and accurate information. Training adjusts the model’s weights to make answers like the selected one more likely.
-
-What still needs work:
+That’s phase three, preference tuning. People provide a question, and the model produces several answers. People compare the answers and select the one they think is best, looking for clear, useful, and accurate information. Training adjusts the model’s weights to make answers like the selected one more likely.
 
 Feedback helps improve the answers, but AI can still give a wrong answer that sounds right.
 
@@ -133,9 +125,3 @@ It can work with new information you give it, but your conversation does not cha
 AI learns from examples and feedback.
 
 Guess. Check. Adjust. Repeat.
-
-## Kitchen Helper
-
-[Interactive activity: Train a Kitchen Helper]
-
-Your choices shaped the helper’s answers to new questions. That’s the idea behind preference tuning: feedback guides future responses.

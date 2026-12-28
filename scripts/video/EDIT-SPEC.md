@@ -128,7 +128,10 @@ The [slim course footer](#slim-course-footer) is the only persistent branding.
   to the edges. Remove decorative strips and rebalance the example when
   removing labels.
 - **Use the space for what students see now.** Center and enlarge a stand-alone
-  example within the readable teaching area. When a second element
+  example within the readable teaching area. When a heading is present,
+  vertically center the teaching content in the available space beneath it.
+  Keep the heading steady and move the illustration, prompt and callouts
+  together. Allow for the footer, captions and controls. When a second element
   arrives, move the first one up smoothly as the new one enters. Rebalance the
   frame when something leaves. Keep comparison points fixed when moving them
   would make the change harder to follow. Check the opening, reveal and settled
@@ -168,6 +171,12 @@ first to the work and that no essential text is covered.
   Bring them in and take them out together. A set can start directly with
   its first point. Skip extra overview screens, title bars or spoken counts
   added solely for numbering.
+- **Give standalone lists room for their own design.** When questions,
+  actions or section names share one screen and stay there, keep a strong
+  existing layout. Cards, color and staggered reveals can guide the reader.
+  In the *Work With AI* opener at 1:00 and 1:14, keep the colored numbers
+  and the question cards. Use the shared yellow circles when students
+  follow the same points across separate scenes.
 - **Use the circle from *Does AI Think?* at 2:13.** Place a bold, dark
   numeral in a solid yellow circle immediately left of the heading. Center
   the pair as a unit, or align circles in a column for a list. Use the

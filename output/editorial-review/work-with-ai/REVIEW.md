@@ -1,4 +1,10 @@
-# Work With AI · Detailed review
+# Work With AI · Video review
+
+Review complete. All eight revised videos shipped locally and are queued for batch deployment. Thinking & Research keeps its published cut.
+
+[Beyond the First Answer](../index.html?lesson=15&at=32) · [Before and after](../work-numbers-visuals.html) · [Changes by lesson](numbers/README.md)
+
+## Earlier detailed review
 
 [Open tracker](../index.html?lesson=16&revision=phrases) · [Compare frames](../work-with-ai-visuals.html)
 

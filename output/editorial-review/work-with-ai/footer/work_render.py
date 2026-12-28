@@ -35,8 +35,8 @@ def footer_code(s):
   assert s.count(a)==1,a
   s=s.replace(a,b)
  return s
-def prepare(i):
- w=K/str(i);w.mkdir(exist_ok=True,parents=True);d=projects[i]
+def prepare(i, scratch=K, edit=None):
+ w=scratch/str(i);w.mkdir(exist_ok=True,parents=True);d=projects[i]
  if not bar(i).exists():
   env=dict(os.environ,NODE_PATH=str(Path.home()/'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'))
   sp.run(['node','scripts/video/render_title_bar.cjs','--footer',films[i]['title'],str(bar(i))],cwd=R,env=env,check=True)
@@ -48,6 +48,7 @@ def prepare(i):
   s=(d/'motion.h').read_text().replace('#include "layout15.h"','')
   (w/'motion.h').write_text(s.replace('void thought(){','#include "layout15.h"\nvoid thought(){\n if(T>=58.56&&T<76.72){ exchange();return; }'))
  (w/'render.h').write_text(footer_code((d/'render.h').read_text()))
+ if edit:edit(i,w)
  for mode in sorted(set(p[0] for p in spans(i))):
   folder=Y/'simple' if mode=='early' else d
   code=(folder/('film.cpp' if mode=='film' else 'reel.cpp')).read_text()
@@ -56,15 +57,15 @@ def prepare(i):
   (w/(mode+'.cpp')).write_text(code)
   sp.run(['clang++','-std=c++17','-O3','-ffast-math','-I',str(folder),'-I',str(E/'screen-space'),'-I',str(R/'output'/('build-your-skills-animated' if mode=='film' and i==8 else 'work-with-ai-animated')),'-framework','CoreText','-framework','CoreGraphics','-framework','CoreFoundation',mode+'.cpp','-o',mode],cwd=w,check=True)
  return w
-def render(i):
- w=prepare(i);n=count(i)-99
- prior=original(i);out=review(i);master=X/(prior.stem+'-master-1080p.mp4')
+def render(i, output=X, baseline=None, scratch=K, edit=None, sequence=None):
+ w=prepare(i,scratch,edit);n=count(i)-99
+ prior=baseline or original(i);out=output/prior.name;master=output/(prior.stem+'-master-1080p.mp4')
  start=time.time()
  print('Drawing',i,n,flush=True)
  args=course_outro.ffmpeg_args(n,1920,1080)
  fc=args[args.index('-filter_complex')+1].split(';[1:a]')[0]
  with sp.Popen([F,'-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s','1920x1080','-r','30','-i','pipe:0','-i',str(prior),*args[:args.index('-filter_complex')],'-filter_complex_threads','3','-filter_complex',fc,'-map','[v]','-map','1:a:0','-map','1:s:0','-map_metadata','1','-c:a','copy','-c:s','copy','-disposition:s:0','0','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-c:v','libx264','-preset','veryfast','-crf','17','-threads','4','-movflags','+faststart',str(master)],stdin=sp.PIPE) as enc:
-  for mode,a,length in spans(i):
+  for mode,a,length in (sequence or spans(i)):
    sp.run(['./'+mode,'1920',str(a/30),str(length),'30','8'],cwd=w,stdout=enc.stdin,check=True)
   enc.stdin.close()
   assert enc.wait()==0

@@ -270,15 +270,17 @@ For a repair, use the scope rules in Edit Spec §1.
   Check that each setting serves the example, that repeated screens earn
   their place, and that a skill heading stands out from the example on a phone.
 - Check the use of screen space before and after each reveal. Center and
-  enlarge single examples, move them as new material arrives, and check the
-  final composition on a phone with captions and player controls visible.
+  enlarge single examples. With a heading, check that the example is vertically
+  centered in the usable space below it. Rebalance as new material arrives and
+  check the final composition on a phone with captions and player controls visible.
 - Check [teaching clarity](EDIT-SPEC.md#teaching-clarity) at web size with
   narration. For revisions, compare matching passages against the published
   cut. Keep the stronger imagery and timing. Check that reusable prompts and instructions appear
   in full and stay readable long enough to copy.
 - Check [numbered teaching points](EDIT-SPEC.md#number-connected-teaching-points)
   at phone size. Follow each set from its first point through any recap.
-  Verify the same number, yellow circle and wording travel together, clear
+  Standalone lists can keep their own cards, colors and reveals. Across
+  scenes, verify the number, yellow circle and wording travel together, clear
   of the example, captions and player controls. Show one primary count at a
   time. Use checks or bullets for supporting actions, arrows for loops and
   process diagrams, and ordinary numerals for data.

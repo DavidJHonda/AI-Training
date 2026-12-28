@@ -52,18 +52,18 @@ Checks cover playback, caption timing, the transcript controls, selected audio e
 
 ## Work With AI
 
-[View frames](work-footer-visuals.html) · [Section notes](work-with-ai/REVIEW.md)
+Review complete. The eight revised videos shipped locally and are queued for batch deployment. Thinking & Research keeps its published cut. [Beyond the First Answer](index.html?lesson=15&at=32) · [Compare frames](work-numbers-visuals.html) · [Earlier footer comparisons](work-footer-visuals.html) · [Section notes](work-with-ai/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 8 | [Work With AI](work-with-ai/footer/work-with-ai-opener.mp4) | 1:27 | [Transcript](transcripts/08.txt) · [VTT](work-with-ai/footer/work-with-ai-opener.en.vtt) |
-| 9 | [Where AI Works Best](work-with-ai/footer/where-ai-works-best.mp4) | 2:18 | [Transcript](transcripts/09.txt) · [VTT](work-with-ai/footer/where-ai-works-best.en.vtt) |
-| 10 | [Your Home Base](work-with-ai/footer/your-home-base.mp4) | 2:45 | [Transcript](transcripts/10.txt) · [VTT](work-with-ai/footer/your-home-base.en.vtt) |
-| 11 | [Questions Matter](work-with-ai/footer/questions-matter.mp4) | 2:46 | [Transcript](transcripts/11.txt) · [VTT](work-with-ai/footer/questions-matter.en.vtt) |
-| 12 | [Prompting Matters](work-with-ai/footer/prompting-matters.mp4) | 3:03 | [Transcript](transcripts/12.txt) · [VTT](work-with-ai/footer/prompting-matters.en.vtt) |
-| 13 | [Context Matters](work-with-ai/footer/context-matters.mp4) | 3:35 | [Transcript](transcripts/13.txt) · [VTT](work-with-ai/footer/context-matters.en.vtt) |
-| 14 | [Evaluation Matters](work-with-ai/footer/evaluation-matters.mp4) | 3:28 | [Transcript](transcripts/14.txt) · [VTT](work-with-ai/footer/evaluation-matters.en.vtt) |
-| 15 | [Beyond the First Answer](work-with-ai/footer/beyond-the-first-answer.mp4) | 3:21 | [Transcript](transcripts/15.txt) · [VTT](work-with-ai/footer/beyond-the-first-answer.en.vtt) |
+| 8 | [Work With AI](work-with-ai/numbers/work-with-ai-opener.mp4) | 1:27 | [Transcript](transcripts/08.txt) · [VTT](work-with-ai/numbers/work-with-ai-opener.en.vtt) |
+| 9 | [Where AI Works Best](work-with-ai/numbers/where-ai-works-best.mp4) | 2:18 | [Transcript](transcripts/09.txt) · [VTT](work-with-ai/numbers/where-ai-works-best.en.vtt) |
+| 10 | [Your Home Base](work-with-ai/numbers/your-home-base.mp4) | 2:45 | [Transcript](transcripts/10.txt) · [VTT](work-with-ai/numbers/your-home-base.en.vtt) |
+| 11 | [Questions Matter](work-with-ai/numbers/questions-matter.mp4) | 2:46 | [Transcript](transcripts/11.txt) · [VTT](work-with-ai/numbers/questions-matter.en.vtt) |
+| 12 | [Prompting Matters](work-with-ai/numbers/prompting-matters.mp4) | 3:03 | [Transcript](transcripts/12.txt) · [VTT](work-with-ai/numbers/prompting-matters.en.vtt) |
+| 13 | [Context Matters](work-with-ai/numbers/context-matters.mp4) | 3:35 | [Transcript](transcripts/13.txt) · [VTT](work-with-ai/numbers/context-matters.en.vtt) |
+| 14 | [Evaluation Matters](work-with-ai/numbers/evaluation-matters.mp4) | 3:28 | [Transcript](transcripts/14.txt) · [VTT](work-with-ai/numbers/evaluation-matters.en.vtt) |
+| 15 | [Beyond the First Answer](work-with-ai/numbers/beyond-the-first-answer.mp4) | 3:21 | [Transcript](transcripts/15.txt) · [VTT](work-with-ai/numbers/beyond-the-first-answer.en.vtt) |
 | 16 | [Thinking & Research](work-with-ai/footer/thinking-and-research.mp4) | 2:22 | [Transcript](transcripts/16.txt) · [VTT](work-with-ai/footer/thinking-and-research.en.vtt) |
 
 ## Understand AI

@@ -55,7 +55,7 @@ def update():
   md=md.replace(prior.removesuffix('.mp4')+'.',src.removesuffix('.mp4')+'.')
  lines.append('</html>\n')
  rule=next(r for r in obj['summary'] if r[0]=='Number connected teaching points')
- rule[1]='Use one primary numbering sequence at a time. Number related steps, moves, checks, reasons and comparison points in teaching order, starting at 1. Pair a dark numeral in a yellow circle with the heading, as in “2 Word choice” in Does AI Think? Keep the number and wording together through the overview, examples and recap. Use checkmarks or bullets for supporting actions, arrows for processes and loops, and plain numbers for data and positions.'
+ rule[1]='Use one primary numbering sequence at a time. Number related steps, moves, checks, reasons and comparison points in teaching order, starting at 1. Pair a dark numeral in a yellow circle with the heading, as in “2 Word choice” in Does AI Think? Keep the number and wording together through the overview, examples and recap. Use checkmarks or bullets for supporting actions, arrows for processes and loops, and plain numbers for data and positions. Standalone lists of questions, actions or sections can keep their own cards, colors and staggered reveals.'
  html=html.replace(raw,json.dumps(obj,ensure_ascii=False).replace('</','<\\/'),1)
  if 'function reviewLabel(d)' not in html:
   html=html.replace('function changesFor(d){',"""function reviewLabel(d){

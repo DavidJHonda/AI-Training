@@ -3,9 +3,9 @@ from work_render import *
 sys.path.insert(0,str(E/'start-smarter/footer'))
 from verify import verify_footer,packets,rows,grab,np
 U=X
-def check(i):
- old=original(i)
- movie=U/old.name;master=U/(old.stem+'-master-1080p.mp4')
+def check(i, output=U, baseline=None):
+ old=baseline or original(i)
+ movie=output/old.name;master=output/(old.stem+'-master-1080p.mp4')
  cap=movie.with_suffix('.en.vtt')
  assert sha(cap)==sha(old.with_suffix('.en.vtt'))
  with av.open(str(old)) as f:n=f.streams.video[0].frames

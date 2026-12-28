@@ -174,6 +174,8 @@ void staff(double x,double y,double scale,double p){
  int notes[]={3,2,0,1,-1,2,1,-1};for(int j=0;j<8;j++){double k=ease(p*9-j);if(k>0)note(-155+43*j,10*notes[j]+8,k*.77,j<4?ink:blue);}
  if(p<1)line(-170+p*342,-52,-170+p*342,52,coral,5);end();
 }
+#include "../start-smarter-animated/points.h"
+const string kinds[]={"Recommendation AI","Generative AI"};
 void compare(bool recap){
  bg(dark,2);
  if(!recap){title("Different AI, different jobs.",640,181,60);}
@@ -182,10 +184,14 @@ void compare(bool recap){
  double p=pop((recap?95.64:58.22)+j*(recap?1.84:.58),.39);
  if(!p)continue;
  push(344+j*589,421,p,j?2:-2);label(0,0,535,335,24,j?lav:mint,6,9);
+ push(0,recap?-24:-9,recap?.88:1);
  if(!j){for(int k=-1;k<=1;k++)vinyl(k*116,-33+16*abs(k),.73,k?peach:butter,0);
  if(recap){vinyl(0,-38,1.02,butter,19*T);dot(79,19,27,butter,ink,4);tick(79,19,ink,.85);}}
  else staff(0,-33,1,e(recap?97.5:60.11,1.2));
- txt(j?(recap?"Create a song":"Generative AI"):(recap?"Pick a song":"Recommendation AI"),0,111,40,ink,HEAVY,485);end();}
+ end();
+ pointLabel(j+1,kinds[j],0,recap?65:109,491,37);
+ if(recap)txt(j?"Create a song":"Pick a song",0,122,33,ink,BOLD);
+ end();}
 }
 void pin(double x,double y,double s=1,C c=coral){
  push(x,y,s);path(0,0);B(-7,-17,-37,-35,-37,-61);B(-37,-110,37,-110,37,-61);Q(37,-37,0,0);paint(c,ink,5);dot(0,-61,14,white,ink,4);end();
@@ -202,7 +208,7 @@ void movie(double x,double y,double s){
  push(x,y,s);rr(0,0,202,137,13,ink);rr(0,0,181,117,8,blue);dot(-42,-24,21,butter);path(-90,54);L(-26,-4);L(9,24);L(54,-22);L(90,7);L(90,55);paint(0x5abca1);dot(0,0,33,white,ink,4);path(-9,-16);L(17,0);L(-9,16);paint(ink);end();
 }
 void recommend(){
- bg(sea,2);title("Recommendation AI",640,171,65);
+ bg(sea,2);numberedHeading(1,kinds[0],171);
  if(T<73.61){
  string names[]={"Track A","Track B","Track C"};C col[]={peach,lav,butter};
  double rank=e(68.68,1.51),pull=e(70.78,1.09);
@@ -233,7 +239,7 @@ void outputIcon(int i,double s=1){
  if(i==5)movie(0,0,.86);end();
 }
 void generate(){
- bg(grape,1);title("Generative AI",640,170,69);
+ bg(grape,1);numberedHeading(2,kinds[1],170);
  if(T<88.53){
  bool pr=T>=84.6;
  if(pr){tag("PROMPT",312,277,31,mint);txt("The question or",315,373,45,white,HEAVY);txt("instructions",315,431,50,butter,HEAVY);txt("you give it.",315,491,45,white,HEAVY);}
@@ -278,7 +284,10 @@ void overview(bool later){
  double a=pop((later?139.38:99.56)+j*(later?.14:.46));
  if(a==0)continue;
  push(151+245*j,later?476:395,a);appIcon(j,1.02);
- if(!later)txt(apps[j],0,138,27,white,HEAVY,226);end();}
+ if(!later){
+  pointNumber(j+1,0,104,31);
+  txt(apps[j],0,177,29,white,HEAVY,225);
+ }end();}
 }
 void phone(int idx){
  label(0,0,353,521,49,ink,6,10);rr(0,0,328,493,38,white);
@@ -317,12 +326,11 @@ void everyday(){
  int j=0;while(j<4 && T>=beginAt[j+1])j++;double t=beginAt[j];
  bg(j%2?sea:grape,1);
  push(964,385,1,3-6*e(t,1));phone(j);end();
- for(int i=0;i<5;i++){push(145+i*85,184);appIcon(i,i==j?.5:.34);end();}
  string line1[]={"Predict what you","Predict traffic","Check whether","Turn speech","Carry on a"};
  string line2[]={"might like next.","and arrival time.","a face matches.","into words.","conversation."};
  string names[]={"Spotify, Netflix, TikTok","Google Maps, Waze","Phone unlock, photo tagging","Siri, Alexa, “Hey Google”","ChatGPT, Claude, Gemini"};
  double when[]={109.46,116.77,123.48,129.27,136.44};
- title(apps[j],386,293,65,white,HEAVY,685);
+ numberedHeading(j+1,apps[j],248,386,696);
  push(383,406+29*(1-ramp(t+.66)));alpha(e(t+.6,.35));txt(line1[j],0,-28,46,cream);txt(line2[j],0,34,50,butter,HEAVY);end();
  if(T>=when[j]){push(387,559,pop(when[j],.32));label(0,0,640,82,17,tile[j]);txt(names[j],0,0,37,ink,HEAVY,594);end();}
 }

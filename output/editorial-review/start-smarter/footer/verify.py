@@ -27,9 +27,9 @@ def verify_footer(file,n,footer):
   count=n-99
   print(width,height,count,'footer frames verified',flush=True)
 
-def check(i):
- old=original(i)
- movie=U/old.name;master=U/(old.stem+'-master-1080p.mp4')
+def check(i, output=U, baseline=None):
+ old=baseline or original(i)
+ movie=output/old.name;master=output/(old.stem+'-master-1080p.mp4')
  cap=movie.with_suffix('.en.vtt')
  assert sha(cap)==sha(old.with_suffix('.en.vtt'))
  with av.open(str(old)) as f:n=f.streams.video[0].frames

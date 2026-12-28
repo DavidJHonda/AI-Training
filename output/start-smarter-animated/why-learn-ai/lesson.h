@@ -53,6 +53,7 @@ void machine(int i,double t){
  path(33,-171);L(87,-171);L(51,-118);L(93,-118);L(14,-39);L(39,-96);L(0,-96);paint(butter,ink,4);
  }else {globe(0,0,1.17);push(0,0,1,-21);path(-107,-42);B(-298,19,204,121,129,-12);stroke(cream,7);dot(121*cos(2*(T-t)),49*sin(2*(T-t)),15,butter,ink);end();}
 }
+const string reasons[]={"Your time","Move faster","Good habits"};
 void draw(int k,double t){
  double age=T-t;
  if(k==0){
@@ -74,7 +75,7 @@ void draw(int k,double t){
  else reveal("Learn to run it.",329,515,505,162.02,butter,-3,54);
  }else if(k==4||k==5){
  bg(blue,2);lead("You can","start now.",311,318,511);
- if(k==4){lineUp(907,241,583,41.2,"Find its strengths.",1,mint);lineUp(907,370,583,42.8,"Notice the gaps.",2,peach);lineUp(907,499,583,44.1,"Try your own project.",3,butter);}
+ if(k==4){supportRow(907,241,583,41.2,"Find its strengths.");supportRow(907,370,583,42.8,"Notice the gaps.");supportRow(907,499,583,44.1,"Try your own project.");}
  else{for(int j=0;j<3;j++){double p=pop(t+.75*j);if(p>0)poster(792+102*j,374+abs(1-j)*36,.91*p,-13+13*j,1);}reveal("One project at a time",801,574,557,48.25,butter);}
  }else if(k==6||k==9||k==10){
  bg(dark,2);double p=k==6?0:k==10?1:e(72.34,3.2);
@@ -90,12 +91,12 @@ void draw(int k,double t){
  bg(berry,1);lead("Desktop","publishing",312,310,525,73);mac(915,373,1.04,e(63,2.6));
  if(T>66.13)for(int j=0;j<3;j++){double p=pop(66.13+j*.74);if(p>0)poster(465+128*j,514,.52*p,-12+j*8,1);}
  }else if(k==11){
- bg(sea,2);head("Why start now?");for(int j=0;j<3;j++){double a=81.4+j*.91;if(T<a)continue;enter(241+398*j,398,a,j*3-3);label(0,0,356,304,22,accents[j]);skill(0,-30,.64,j,e(a,1.3));txt(vector<string>{"Time to try","Faster feedback","Good habits"}[j],0,102,33,ink,HEAVY,316);end();}
+ bg(sea,2);head("Why start now?");for(int j=0;j<3;j++){double a=81.4+j*.91;if(T<a)continue;enter(241+398*j,398,a,j*3-3);label(0,0,356,304,22,j?accents[j]:cream);skill(0,-30,.64,j,e(a,1.3));pointLabel(j+1,reasons[j],0,102,322,34);end();}
  }else if(k>=12&&k<=14){
- int j=k-12;bg(j==0?blue:j==1?grape:sea,1);tag("0"+to_string(j+1),135,171,32,accents[j]);title(vector<string>{"Your time","Move faster","Good habits"}[j],348,260,66,white,HEAVY,594);
+ int j=k-12;bg(j==0?blue:j==1?grape:sea,1);numberedHeading(j+1,reasons[j],214,347,591);
  string a[][3]={{"Try something new.","Ask questions.","Learn from the result."},{"Try an idea.","Get feedback.","Build a first draft."},{"Ask good questions.","Check answers.","Make your own call."}};
  double tt[][3]={{90,93.45,95.16},{99,100.57,102.3},{108.7,111.1,112.28}};
- for(int m=0;m<3;m++)lineUp(347,361+100*m,562,tt[j][m],a[j][m],m+1,accents[j],33);
+ for(int m=0;m<3;m++)supportRow(347,361+100*m,562,tt[j][m],a[j][m],33);
  skill(948,373,1.34,j,e(t+2,4));
  }else if(k==15){wipeText("Start now.","Take those skills with you.",t);}
  else if(k==16){

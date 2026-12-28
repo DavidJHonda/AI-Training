@@ -117,8 +117,8 @@ Apply these rules to every original scene, including inserts and revisions.
 The [slim course footer](#slim-course-footer) is the only persistent branding.
 
 - Use one scene title when it helps students follow the idea. For a series
-  of skills, make each skill easy to spot as it is introduced. A question
-  can take its place as the example unfolds. Leave out secondary headings,
+  of skills, use [numbered headings](#number-connected-teaching-points).
+  A question can take the heading's place as the example unfolds. Leave out secondary headings,
   right-hand category labels and duplicate window bars by default. Keep
   labels that distinguish speakers, steps or sides of a comparison.
   Make the teaching point stand out through scale, contrast and spacing.
@@ -147,6 +147,42 @@ The [slim course footer](#slim-course-footer) is the only persistent branding.
 During review, pause on an ordinary teaching scene from every lesson at
 phone size with controls and captions visible. Check that the eye goes
 first to the work and that no essential text is covered.
+
+### Number connected teaching points
+
+- **Number the points students should follow as a set.** During planning,
+  identify connected steps, moves, reasons, checks and comparison points.
+  Start each set at 1 and number it in teaching order, even if the narrator
+  doesn't say the numbers. A sequence of actions has an order. For reasons
+  and comparisons, the numbers help students find their place without
+  implying a ranking.
+- **Use one primary numbering sequence at a time.** Reserve yellow circles
+  for the main teaching points. Use checkmarks or bullets for supporting
+  actions, arrows for process diagrams and repeating loops, and ordinary
+  numbers for data, positions and quantities. In *Evaluation Matters*, for
+  example, keep **1 Quick review** above the checklist for Read, Understand
+  and Validate. Start again at 1 when a new, distinct set begins.
+- **Use one number per point.** In an overview, put it beside the point's
+  label. Repeat the same number and wording in the individual heading and
+  any recap. Keep the number with the heading through changes of example.
+  Bring them in and take them out together. A set can start directly with
+  its first point. Skip extra overview screens, title bars or spoken counts
+  added solely for numbering.
+- **Use the circle from *Does AI Think?* at 2:13.** Place a bold, dark
+  numeral in a solid yellow circle immediately left of the heading. Center
+  the pair as a unit, or align circles in a column for a list. Use the
+  [shared drawing instructions](TECHNICAL-RECIPES.md#numbered-headings).
+  Keep the examples and animation varied around that consistent cue.
+- **Keep the circle meaningful.** Leave single ideas, unrelated examples,
+  and the two sides of a comparison unnumbered. Keep quantities, token
+  positions, chart labels and other data in their own visual style.
+  In *How AI Answers*, number Tokens, Positions, Starting vectors and
+  Layers from 1 through 4. The eight positions below the words remain
+  plain numbers. “Follow the last token” begins the demonstration.
+
+Apply this to original scenes and revisions within scope. Preserve the
+artwork of canonical lesson boards. An editorial highlight ring on a board
+has a separate purpose under §5.
 
 ### Visual variety across a section
 
@@ -766,6 +802,9 @@ also completes the whole-file ship checklist.
    highlight at full resolution. Confirm bounds, complete cards and the fixed
    stroke from §5 at each zoom.
 5. For animation, inspect the slim footer, examples, timing and answer reveals.
+   Check each [connected set](#number-connected-teaching-points) for missing
+   numbers, consistent labels and circles that stay beside their headings.
+   Check that supporting actions and loops do not start a competing count.
    Check the final words, captions and ending under §7 for all new videos.
 6. What was not auditioned. Transcripts and correlations never certify audio;
    the joins David must listen to are listed with timestamps.

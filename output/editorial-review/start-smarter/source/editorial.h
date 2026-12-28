@@ -55,9 +55,9 @@ void publish(){
   return;
  }
  // The same gig moves into a student’s poster editor. Only the hierarchy changes.
- bg(0x141c31);rect(0,80,1280,72,0x27314e);dot(54,116,10,mint);
- left("SPRING SHOW    /    POSTER STUDIO",82,116,23,white,MONO);
- left(T<73.7?"Working with AI":"Design review",950,116,27,mint,HEAVY,290);
+ bg(0x141c31);
+ // Keep the two drafts and decision together, centered above the footer.
+ push(0,-32);
  double change=e(70.24,.82);
  for(int j=0;j<2;j++){
   double x=252+j*447;
@@ -75,8 +75,9 @@ void publish(){
  }else{
   eyebrow("AI CAN HELP",923,237,butter);left("Try a draft",923,296,43,white,HEAVY,311);left("sooner.",923,349,43,white,HEAVY);
   if(T>74.56){eyebrow("YOU DECIDE",923,441,mint);left("What’s worth",923,500,42,white,HEAVY,320);left("keeping?",923,552,42,white,HEAVY);}
-  if(T>76.4){push();alpha(e(76.4,.38));bg(sea,2);title("Why start now?",640,390,85);end();}
  }
+ end();
+ if(T>76.4){push();alpha(e(76.4,.38));bg(sea,2);title("Why start now?",640,390,85);end();}
 }
 void data(){
  if(T>120){
@@ -92,8 +93,7 @@ void data(){
  double f=e(84.16,.49);
  if(f>0){
   push(0,30*(1-f));alpha(f);
-  left("TRAINING",75,162,26,butter,MONO);
-  left("The model learns patterns from examples.",75,233,51,white,HEAVY,1130);
+  numberedHeading(1,startPoints::differences[0],195);
   for(int k=0;k<3;k++){if(T>85.02+k*.33){enter(155+k*94,407,85.02+k*.33,(k-1)*9,.96);page(0,0,1,accents[k]);end();}}
   if(T>86.1){arrow(459,403,96*e(86.1,.45),0,cream,6);cog(691,403,pop(86.48)*1.0,butter,17*T);}
   if(T>87.45){arrow(822,403,81*e(87.45,.45),0,cream,6);enter(1065,403,87.85);rr(0,0,229,105,23,mint,ink,4);txt("Reply",0,0,43,ink,HEAVY);end();}

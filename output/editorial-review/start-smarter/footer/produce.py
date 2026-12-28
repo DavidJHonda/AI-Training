@@ -40,15 +40,9 @@ def prepare(i):
   s=((S if f=='detail.h' else A)/f).read_text()
   # Keep UI rails flush to the top of the scene, including through the dissolves.
   s=re.sub(r'rect\(0,80,1280,(\d+),',lambda m:'rect(0,56,1280,%d,'%(int(m[1])+24),s)
-  # Center the utility labels in each extended rail.
-  for pattern,until in [('dot(54,116','double change='),('left("SEARCH','double r=e(92.42'),('bound(70,125','txt("1450s   /   PRINTING",1224,125,23,cream,MONO,403,1);')]:
-   if pattern in s:
-    a=s.index(pattern);b=s.index(until,a)+(len(until) if pattern.startswith('bound') else 0)
-    s=s[:a]+'push(0,-12);'+s[a:b]+'end();'+s[b:]
-  if f=='detail.h':
-   s=s.replace('for(int k=0;k<5;k++){double h=10','push(0,-12);for(int k=0;k<5;k++){double h=10').replace('eyebrow("AI PLAYLIST"','end();eyebrow("AI PLAYLIST"')
-  if f=='more.h':
-   s=s.replace('bottle(65,124','push(0,-12);bottle(65,124').replace('// Notebook and working documents','end(); // Notebook and working documents')
+  if 'left("SEARCH' in s:
+   a=s.index('left("SEARCH');b=s.index('double r=e(92.42',a)
+   s=s[:a]+'push(0,-12);'+s[a:b]+'end();'+s[b:]
   (w/f).write_text(s)
  if i==4:
   s=(llm/'scenes.h').read_text().replace('353+630','334+630').replace('-29*shift','-10*shift').replace('641,620,pop','641,600,pop')
@@ -95,10 +89,10 @@ def preview(i):
   x=j%5*240;y=j//5*148
   m.paste(im,(x,y));ImageDraw.Draw(m).text((x,y+135),str(round(frames[j]/30,1)))
  m.save(K/f'{i}.jpg',quality=94);print('Preview',i,flush=True)
-def render(i):
+def render(i, output=X, baseline=None):
  prepare(i)
  n=count(i)-99
- w=K/str(i);prior=dst(i);out=review(i);master=X/(prior.stem+'-master-1080p.mp4')
+ w=K/str(i);prior=baseline or dst(i);out=output/dst(i).name;master=output/(out.stem+'-master-1080p.mp4')
  start=time.time()
  print('Drawing',i,n,flush=True)
  args=course_outro.ffmpeg_args(n,1920,1080)

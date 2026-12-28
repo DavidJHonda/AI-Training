@@ -44,7 +44,7 @@ void paths(int k){
  for(int j=0;j<2;j++){double a=(k==10?52.84:63.48)+j*1.11;if(T<a)continue;enter(345+j*587,414,a,j?2:-2);
  label(0,0,516,333,17,j?lav:cream);
  if(j)sign(0,-52,.68);else studyBook(0,-52,.53);
- txt(j?"Learning coach":"Study tool",0,68,44,ink,HEAVY);txt(j?"Work through a problem":"Review class materials",0,123,29,ink,BOLD);end();}
+ pointLabel(j+1,startPoints::paths[j],0,70,474,42);txt(j?"Work through a problem":"Review class materials",0,123,29,ink,BOLD);end();}
 }
 void stack(double x,double y,double s,double t){
  push(x,y,s);for(int j=0;j<3;j++){
@@ -76,12 +76,12 @@ void draw(int k,double t){
  else if(k==7||k==8||k>=35&&k<=38)boardchat(t,k);
  else if(k==9){bg(blue,2);head("Start with a chat");sign(645,363,1);reveal("Gemini",398,555,353,49.52,mint);reveal("ChatGPT",893,555,386,50.68,butter);}
  else if(k<=11)paths(k);
- else if(k<=14){bg(sea,2);tag("STUDY TOOL",309,193,27,butter);lead("Gemini","Notebook",313,353,495,74);
+ else if(k<=14){bg(sea,2);numberedHeading(1,startPoints::paths[0],173,313,510);lead("Gemini","Notebook",313,353,495,74);
  if(k==12)studyBook(906,361,1.32);
  if(k==13){stack(902,307,.91,70.78);if(T>73)arrow(902,447,0,63,butter);reveal("Exam practice",891,583,514,74.37,mint);}
  if(k==14){notebook(909,389,437,392);txt("On the test",909,304,41,ink,HEAVY);for(int j=0;j<3;j++){double y=385+63*j;txt(vector<string>{"Notes","Slides","Readings"}[j],872,y,36,ink,BOLD);if(T>78.87+j*.84)tick(1040,y,pop(78.87+j*.84));}}
  }else if(k<=17){
- bg(grape,1);head("Learning coach",153);if(k==15){sign(653,331,1.03);reveal("ChatGPT Study mode",353,526,531,86.49,mint,-2,37);reveal("Gemini Guided Learning",938,526,543,88.46,butter,2,37);}
+ bg(grape,1);numberedHeading(2,startPoints::paths[1],153);if(k==15){sign(653,331,1.03);reveal("ChatGPT Study mode",353,526,531,86.49,mint,-2,37);reveal("Gemini Guided Learning",938,526,543,88.46,butter,2,37);}
  else{for(int i=0;i<3;i++){double p=pop(90.59+i*1.35);if(p){push(272+i*365,424-i*44,p);label(0,0,321,124,19,accents[i]);txt(vector<string>{"Question","Hint","Your answer"}[i],0,0,40,ink,HEAVY,282);end();}}
  if(k==17)reveal("You do the thinking.",640,573,651,96.02,mint);}}
  else if(k==18){bg(blue,2);lead("Always","verify.",311,320,521,77);page(885,371,1.83,cream,6);glass(816+128*e(99.6,3.8),320+82*e(100,3),1.05);reveal("Check your materials.",322,491,560,101.61,mint,-1,40);reveal("Ask your teacher.",337,593,505,103.25,butter,2,39);}

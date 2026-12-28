@@ -1,3 +1,4 @@
+#include "points.h"
 const C sea=0x00685e,russet=0xb6363f,rose=0xff98ab,plum=0x452885,ice=0xe5f3ff,smoke=0x58516b;
 C accents[]={butter,mint,lav,peach,sky,rose};
 void clip(double x,double y,double w,double h){CGContextClipToRect(g,CGRectMake(x,y,w,h));}
@@ -44,6 +45,13 @@ void lead(string a,string b,double x=325,double y=344,double w=535,double z=74){
 }
 void head(string s,double y=166,double z=62){title(s,640,y,z,cream,HEAVY,1154);}
 void strike(double x,double y,double w,double t,C c=coral){if(T>=t)line(x-w*.5,y+6,x-w*.5+w*ramp(t,.4),y+6-13*ramp(t,.4),c,8);}
+// A supporting action belongs to the current teaching point.
+void supportRow(double x,double y,double w,double t,const string &s,double z=36){
+ if(T<t)return;
+ enter(x,y,t);label(0,0,w,86,15,white);
+ tick(-w*.5+47,0,1.03,teal);
+ txt(s,-w*.5+89,0,z,ink,HEAVY,w-115,0);end();
+}
 void lineUp(double x,double y,double w,double t,string s,int n,C c=butter,double z=36){
  if(T<t)return;enter(x,y,t);label(0,0,w,86,15,white);dot(-w*.5+48,0,28,c,ink,4);txt(to_string(n),-w*.5+48,0,31,ink,HEAVY);txt(s,-w*.5+98,0,z,ink,HEAVY,w-125,0);end();
 }

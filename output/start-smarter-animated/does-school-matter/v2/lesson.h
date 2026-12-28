@@ -72,15 +72,15 @@ void draw(int k,double t){
  for(int j=0;j<2;j++){push(354+j*571,395,1,j?3:-3);label(0,0,452,329,14,white);txt(j?"You":"Coworker",0,-108,35,ink,HEAVY);
  for(int m=0;m<3;m++){bool changed=j&&T>104.34+m*.53;string a[]={"$10","New bottle","Everyone"},b[]={"$11","Refill between classes","School teams"};rr(0,-34+68*m,402,56,7,changed?mint:cream);txt(changed?b[m]:a[m],0,-34+68*m,29,ink,BOLD,381);}end();}
  if(k==17)reveal("Look closer.",640,600,359,110.21,butter,-2,37);
- }else if(k==18){bg(grape,1);lead("Knowing what","to question",330,338,571,66);lineUp(914,231,551,112.4,"Which details?",1);lineUp(914,369,551,114.94,"What’s missing?",2,mint);lineUp(914,507,551,116.17,"What needs checking?",3,lav);}
+ }else if(k==18){bg(grape,1);lead("Knowing what","to question",330,338,571,66);supportRow(914,231,551,112.4,"Which details?");supportRow(914,369,551,114.94,"What’s missing?");supportRow(914,507,551,116.17,"What needs checking?");}
  else if(k==19||k==20){bg(blue,2);lead(k==19?"Where did":"Years of",k==19?"that come from?":"practice.",327,355,540,73);for(int j=0;j<4;j++){double p=pop(119.62+j*1.17);if(p>0){push(921,502-88*j,p,-4+j*2);label(0,0,437,83,9,accents[j]);txt(vector<string>{"Math","English","Science","History"}[j],0,0,39,ink,HEAVY);end();}}}
  else if(k<=23)practice(k-21,t);
  else if(k==24){bg(sea,2);head("What school helps you build",161,62);
- for(int j=0;j<2;j++){if(T<153.48+1.42*j)continue;enter(353+574*j,403,153.48+1.42*j,j?3:-3);label(0,0,493,333,19,cream);if(!j)bound(0,-29,.72,mint,"Ideas",-7);else{cog(-31,-36,.82,butter,30*T);pencil(60,45,1.02);}txt(j?"Skills":"Knowledge",0,111,43,ink,HEAVY);end();}}
- else if(k==25||k==26){bg(grape,1);lead("Knowledge","Go deep.",316,344,526,74);for(int j=0;j<3;j++){double p=pop(159.26+1.33*j);if(p)bound(783+133*j,375,p,accents[j],vector<string>{"Read","Try","Teach"}[j],j*12-12);}
+ for(int j=0;j<2;j++){if(T<153.48+1.42*j)continue;enter(353+574*j,403,153.48+1.42*j,j?3:-3);label(0,0,493,333,19,cream);if(!j)bound(0,-29,.72,mint,"Ideas",-7);else{cog(-31,-36,.82,butter,30*T);pencil(60,45,1.02);}pointLabel(j+1,startPoints::pillars[j],0,111,445,43);end();}}
+ else if(k==25||k==26){bg(grape,1);numberedHeading(1,startPoints::pillars[0],284,316,532);title("Go deep.",316,400,72,butter,SERIF,526);for(int j=0;j<3;j++){double p=pop(159.26+1.33*j);if(p)bound(783+133*j,375,p,accents[j],vector<string>{"Read","Try","Teach"}[j],j*12-12);}
  if(k==26)askForHelp();}
- else if(k==27||k==28){bg(blue,2);lead(k==27?"Skills":"Think",k==27?"Work together.":"critically.",314,351,558,67);string a[]={"Write","Build","Collaborate","Question claims","Weigh evidence","Decide"};double r[]={171.22,172.97,173.8,175.45,178.85,180.89};
- for(int j=0;j<3;j++){int i=j+3*(k==28);lineUp(916,241+127*j,544,r[i],a[i],j+1,accents[j],37);}}
+ else if(k==27||k==28){bg(blue,2);numberedHeading(2,startPoints::pillars[1],284,314,552);title(k==27?"Work together.":"Think critically.",314,400,67,butter,SERIF,558);string a[]={"Write","Build","Collaborate","Question claims","Weigh evidence","Decide"};double r[]={171.22,172.97,173.8,175.45,178.85,180.89};
+ for(int j=0;j<3;j++){int i=j+3*(k==28);supportRow(916,241+127*j,544,r[i],a[i],37);}}
  else if(k==29){wipeText("School helps you build","what you bring to the work.",t);}
  else if(k==30||k==31||k==32){bg(sea,2);lead(k==30?"Find your":k==31?"Tools":"Stay smarter",k==30?"subject.":k==31?"change.":"than the tool.",324,321,555,74);
  if(k==31){for(int j=0;j<3;j++){double p=pop(188.99+j*1.16);if(p)cog(802+j*112,346+66*(j%2),p*.91,accents[j],(j%2?-32:32)*T);}reveal("Your skills stay with you.",645,569,780,193.23,butter);}

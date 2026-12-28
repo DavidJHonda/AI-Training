@@ -37,6 +37,12 @@ def update():
  sheet.append('</nav>')
  for i,(desc,points,snaps) in guide.items():
   f=obj['films'][i-1];old=dst(i);movie=review(i)
+  if f.get('thinkComparison') or f.get('numberReview'):
+   # Retain the footer archive while later animation passes have their own reviews.
+   archive=(E/'start-footer-visuals.html').read_text()
+   start=archive.index(f'<section id="lesson-{i}">')
+   sheet.append(archive[start:archive.index('</section>',start)+10])
+   continue
   assert movie.with_suffix('.en.vtt').read_text().strip()==f['vtt'].strip()
   proof=next(entry for entry in proofs if entry['id']==i)
   assert sha(movie)==proof['sha256'] and sha(old)==proof['prior']

@@ -17,7 +17,8 @@ Use [Edit Spec §1a](EDIT-SPEC.md#1a-original-animated-lessons) and the installe
 *What’s an LLM?* as the visual reference. The following procedure starts at
 the repository root. Use a separate project per lesson and version outputs.
 
-1. Map the current reading, definitions and takeaway to the script. Record
+1. Map the current reading, definitions and takeaway to the script. Identify
+   connected points and assign [numbered headings](#numbered-headings). Record
    voice sources and word timings. Use the approved narration and sparse cues
    without a music bed. Keep a clean mix so changing one phrase does not
    require another generation of the entire lesson.
@@ -51,6 +52,25 @@ The local reference project is `output/whats-an-llm-animated/`. Its
 Earlier scripts and mixes in the project reproduce intermediate drafts. Never
 reuse their filenames, spoken words, fixed cue counts or fade time for another
 lesson.
+
+### Numbered headings
+
+Use the [connected teaching points standard](EDIT-SPEC.md#number-connected-teaching-points).
+The visual reference is *Does AI Think?* at 2:13. On the 1280 × 720 canvas,
+use a 78 px yellow circle (`#FFCB42`), a centered dark numeral (`#211933`)
+in the heavy face at 52.65 px, a 32 px gap and a 55 px heading. A summary
+row uses a 66 px circle. Scale with the scene for the master export.
+Keep one primary count on screen. Use checks or bullets for actions within
+a numbered point, arrows for process diagrams and loops, and plain values
+for data. When a point returns, restore its original number and label.
+
+For the course C++ renderer, add `scripts/video` to the include path and
+include [numbered_heading.h](numbered_heading.h) after the drawing primitives.
+Use `pointNumber(2, x, y)` for a summary row and
+`numberedHeading(2, "Word choice", y)` for the corresponding heading.
+The latter centers the whole group. Pass a different center and available
+width as the last two arguments if needed. Check the longest title at
+phone size and shorten its wording if it becomes hard to read.
 
 ## Course outro
 
@@ -104,6 +124,7 @@ transcription. An animation project may have additional dependencies.
 
 ```sh
 .video-venv/bin/python scripts/video/test_course_video.py
+clang++ -std=c++17 scripts/video/test_numbered_heading.cpp -o /tmp/test_numbered_heading && /tmp/test_numbered_heading
 python3 scripts/video/test_sync_gemini_notebook.py
 python3 scripts/video/sync_gemini_notebook.py --check
 python3 scripts/verify-lesson-names.py

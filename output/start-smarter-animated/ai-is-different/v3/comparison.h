@@ -1,4 +1,4 @@
-// Fixed left/right reference throughout the example, including the mistaken output.
+// Introduce the spreadsheet alone, then keep both formats in fixed positions.
 // The lesson's own marked-up paper is displayed directly, without its surrounding slide.
 CGImageRef originalMemo(){
  auto p=CGDataProviderCreateWithFilename("playlist.jpg");
@@ -17,7 +17,7 @@ void markNote(double x,double y,double dx,double dy,double t,double angle,C c=bu
 }
 void handwritten(){
  static auto memo=originalMemo();
- push(942,413);
+ push(942,485);
  label(0,0,586,330,10,cream);
  push(0,0);CGContextScaleCTM(g,1,-1);CGContextSetInterpolationQuality(g,kCGInterpolationHigh);
  CGContextDrawImage(g,CGRectMake(-289,-160,578,320),memo);end();
@@ -48,8 +48,8 @@ void handwritten(){
  }
  end();end();
 }
-void gridTable(){
- push(338,413);
+void gridTable(double x,double y,double scale){
+ push(x,y,scale);
  label(0,0,584,330,10,white);
  rr(0,-120,576,82,6,lav);
  double a[]={-178,36,214};
@@ -92,19 +92,31 @@ void comparison(){
  if(T>=235.04)titleLine="Harder to predict and check";
  if(T>=244.22)titleLine="Spot the mistake.";
  if(T>=250.49)titleLine="Looks good. Still wrong.";
- head(titleLine,132,49);
- double active=e(162.11,.5);
+ // On the edited clock the move starts at 2:26. Let the comparison title
+ // read for the full contrast sentence before returning to point 2.
+ double slide=e(161.32,.82),leftX=mix(640,338,slide);
+ double tableScale=mix(1.31,1.,slide),labelY=mix(137,255,slide);
+ double noteOffset=645*(1-slide);
+ if(T>=165.42 && T<212.43)numberedHeading(2,startPoints::differences[1],126);
+ else if(slide==1){push();alpha(e(162.14,.33));head(titleLine,132,49);end();}
+ double active=e(162.60,.5);
  for(int j=0;j<2;j++){
-  double x=j?942:338;
+  if(j && slide==0)continue;
+  double x=j?942+noteOffset:leftX;
   C color=j?mint:butter;
-  bool focus=T<162.11?!j:T<225.31?j:T<229.83?!j:T<244.22?j:true;
+  bool focus=T<162.60?!j:T<225.31?j:T<229.83?!j:T<244.22?j:true;
   string s=j?"Unstructured data":"Structured data";
-  txt(s,x,206,36,focus?color:white,HEAVY,531);
-  if(focus){double z=j?163:142;double p=j?active:1;line(x-z*p,232,x+z*p,232,color,5);}
+  push(x,j?255:labelY,j?1:tableScale);
+  txt(s,0,0,38,focus?color:white,HEAVY,531);
+  if(focus){double z=j?163*active:142;line(-z,30,z,30,color,5);}
+  end();
  }
- gridTable();handwritten();
+ push(0,T>=230&&T<244.22?-19:0);
+ gridTable(leftX,mix(436,485,slide),tableScale);
+ if(slide>0){push(noteOffset,0);handwritten();end();}
+ end();
  if(T>=230&&T<244.22){
-  tag("Password • Exact match",338,620,25,butter,0);
-  if(T>233.18)tag("Handwriting • Learned patterns",942,620,25,mint,0);
+  tag("Password • Exact match",338,676,25,butter,0);
+  if(T>233.18)tag("Handwriting • Learned patterns",942,676,25,mint,0);
  }
 }

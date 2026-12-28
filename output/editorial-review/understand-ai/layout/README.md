@@ -1,6 +1,6 @@
 # Understand AI screen space reviews
 
-Transformer shipped locally in `a72e5bcf` and is published and verified. Layers shipped locally in 8f9c35ac and is also published. The [revised Vector Space cut](../vector-cut/README.md) supersedes the export here. How AI Answers and Why Answers Vary are review copies. Each uses the timing, audio, embedded subtitles and English WebVTT file from the corresponding cut in `../second/`. Only the picture and on-screen caption placement change.
+Transformer shipped locally in `a72e5bcf` and is published and verified. Layers shipped locally in 8f9c35ac and is also published. The [revised Vector Space cut](../vector-cut/README.md) supersedes the export here. The [revised How AI Answers cut](../answers-cut/README.md) supersedes the export here. The [revised Why Answers Vary cut](../vary-cut/README.md) is installed locally. Each uses the timing, audio, embedded subtitles and English WebVTT file from the corresponding cut in `../second/`. Only the picture and on-screen caption placement change.
 
 To regenerate all five on the production Mac, run these commands from the repository root.
 
@@ -13,7 +13,7 @@ folder=output/editorial-review/understand-ai/layout
 
 For a single lesson, pass just its number to the build. Use `p22` for a still-frame preview of Transformer. Run the full check before refreshing the tracker so the manifest covers all five videos.
 
-The tracker links to `../../understand-layout-visuals.html` for 42 comparisons. The earlier review remains available for each lesson. Transformer keeps its `transformerFooterDone` checkbox. Layers uses `layersBoxDone` for the revised example. The revised Vector Space cut uses `vectorMapDone`. The last two use `slimFooterDone`. The earlier notes and decisions are preserved.
+The tracker links to `../../understand-layout-visuals.html` for 48 comparisons. The earlier review remains available for each lesson. Transformer keeps its `transformerFooterDone` checkbox. Layers uses `layersBoxDone` for the revised example. The revised Vector Space cut uses `vectorMapDone`. How AI Answers uses `answersStepsDone`. Why Answers Vary uses `varyPauseDone`. The earlier notes and decisions are preserved.
 
 When installing approved cuts, carry over the caption placement ranges in `manifest.json`. They match the cue start time in seconds, including the lower bound and excluding the upper bound. The third value is the vertical position as a percentage of the video height.
 
@@ -58,7 +58,7 @@ The frame check verified the footer on all 7,674 teaching frames at both sizes, 
 
 ## Slim footers from Layers through Why Answers Vary
 
-Each lesson has its own `-footer.png` asset built with the shared renderer and the lesson title. The `-header.mp4` files retain the original header versions for comparison. The [tracker](../../index.html?lesson=23&revision=space) opens the footer cuts. The [before and after page](../../understand-layout-visuals.html#lesson-23) links matching moments. Layers and Vector Space are installed. The final two course videos are unchanged.
+Each lesson has its own `-footer.png` asset built with the shared renderer and the lesson title. The `-header.mp4` files retain the original header versions for comparison. The [tracker](../../index.html?lesson=23&revision=space) opens the footer cuts. The [before and after page](../../understand-layout-visuals.html#lesson-23) links matching moments. Layers, Vector Space and How AI Answers are installed. The [revised Why Answers Vary cut](../vary-cut/README.md) is installed locally.
 
 The 720p and 1080p copies were decoded and checked for footer placement through all teaching frames. The previous audio and subtitle packets, frame counts and English WebVTT text match. Captions that previously used automatic placement now use the open space above the examples. Use `manifest.json` for delivery hashes and the precise caption placement ranges.
 

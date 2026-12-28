@@ -276,6 +276,12 @@ For a repair, use the scope rules in Edit Spec §1.
   narration. For revisions, compare matching passages against the published
   cut. Keep the stronger imagery and timing. Check that reusable prompts and instructions appear
   in full and stay readable long enough to copy.
+- Check [numbered teaching points](EDIT-SPEC.md#number-connected-teaching-points)
+  at phone size. Follow each set from its first point through any recap.
+  Verify the same number, yellow circle and wording travel together, clear
+  of the example, captions and player controls. Show one primary count at a
+  time. Use checks or bullets for supporting actions, arrows for loops and
+  process diagrams, and ordinary numerals for data.
 - Watch a spoken prompt at normal speed on a phone. Check that each sentence
   or meaningful phrase appears in full as the narrator starts it and earlier
   lines stay in place. Use a typing effect only when typing itself is being

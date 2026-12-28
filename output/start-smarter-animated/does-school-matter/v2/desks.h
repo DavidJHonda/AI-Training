@@ -32,8 +32,8 @@ void display(int j,int k){
  }else{
   txt("Launch plan",0,-80,35,grape,HEAVY);
   for(int h=0;h<3;h++){double t=40.22+j*.15+h*.62;
-   if(T>t){dot(-135,-24+h*48,16,accents[h],ink,3);txt(to_string(h+1),-135,-24+h*48,20,ink,HEAVY);
-   txt(type(vector<string>{"Sales projections","Customer email","Market research"}[h],t,.51),-101,-24+h*48,28,ink,BOLD,266,0);}
+   if(T>t){pointNumber(h+1,-135,-24+h*48,20);
+   txt(startPoints::plan[h],-101,-24+h*48,28,ink,BOLD,266,0);}
   }
  }
 }
@@ -51,7 +51,7 @@ void team(int k,double t){
   end();
  }
  if(k==3)lead("Fast forward","a few years.",331,337,557,66);
- if(k==4)for(int i=0;i<3;i++)lineUp(314,237+128*i,447,20.56+i*1.02,vector<string>{"Code","Drafts","Plans"}[i],i+1,accents[i]);
+ if(k==4)for(int i=0;i<3;i++)supportRow(314,237+128*i,447,20.56+i*1.02,vector<string>{"Code","Drafts","Plans"}[i]);
  if(k==5)head(T<27.19?"Two coworkers":"Same job. Same AI.",146,50);
  if(k==7)head("Similar prompts",145,51);
  if(k==8){head("Similar plans",145,51);if(T>42.8)reveal("Same starting point",639,607,458,42.87,mint,0,35);}

@@ -32,29 +32,37 @@ void dish(double x,double y,double s,int v){
 }
 #include "stations.h"
 void kitchen(int k,double t){
- bg(sea,3);rect(0,496,1280,224,peach);line(0,496,1280,496,ink,7);checks(661,31,cream,coral);
- kitchenArm(k==14||k==15);cookingPan(k>=16);
- tag("ROBOT  /  WRITTEN STEPS",231,147,22,lav,-1);tag("CHEF  /  LEARNED PATTERNS",1035,147,22,butter,1);
- if(k==12||k==13){page(543,344,1.44,white,-5,e(100,2));dish(744,412,.78,1);if(T>107)ring(545,344,120,154,107.4,butter);}
- if(k==14||k==15){double p=.5-.5*cos((T-112)*2.51);push(590,306,1,-24-38*p);rr(0,0,111,134,8,sky,ink);rr(72,-1,41,53,9,mint,ink);for(int j=0;j<4;j++)line(-46,-41+26*j,-11,-41+26*j,ink,4);end();
+ bg(sea,3);rect(0,550,1280,170,peach);line(0,550,1280,550,ink,7);
+ push(0,54);kitchenArm(k==14||k==15);cookingPan(k>=16);end();
+ tag("ROBOT  /  WRITTEN STEPS",231,151,25,lav,-1);tag("CHEF  /  LEARNED PATTERNS",1035,151,25,butter,1);
+ if(k==12||k==13){push(0,32);page(543,344,1.44,white,-5,e(100,2));dish(744,412,.78,1);if(T>107)ring(545,344,120,154,107.4,butter);end();}
+ if(k==14||k==15){push(0,13);double p=.5-.5*cos((T-112)*2.51);push(590,306,1,-24-38*p);rr(0,0,111,134,8,sky,ink);rr(72,-1,41,53,9,mint,ink);for(int j=0;j<4;j++)line(-46,-41+26*j,-11,-41+26*j,ink,4);end();
  for(int j=0;j<7;j++)dot(637+5*sin(13*j),369+fmod(127*T+11*j,88),6,cream);
- path(497,446);L(795,446);Q(762,564,647,558);Q(521,565,497,446);paint(blue,ink,7);
- for(int j=0;j<2;j++){double a=pop(115.4+j*1.98);if(a>0)dish(131+211*j,548,.75*a,0);}}
- if(k==16){for(int j=0;j<3;j++){double a=pop(123+j*1.3);if(a>0)dish(565+j%2*149,294+109*j,.7*a,j);}}
- if(k==17){lineUp(636,241,451,128.14,"Pair ingredients",1,mint);lineUp(636,362,451,132,"Try a method",2,lav);lineUp(636,482,451,134.8,"Make a swap",3,butter);}
- if(k==18){for(int j=0;j<3;j++){double a=pop(138.2+1.64*j);if(a>0)dish(386+252*j,558,.86*a,j);}}
- if(k==12)reveal("Two ways to cook",640,579,545,100,butter);
- if(k==13)reveal("Follow the recipe.",640,579,545,105.28,butter);
- if(k==15)reveal("Same recipe. Same result.",834,609,642,118.53,white,0);
- if(k==18)reveal("Different dishes",642,340,437,142.78,butter);
+ path(497,446);L(795,446);Q(762,564,647,558);Q(521,565,497,446);paint(blue,ink,7);end();
+ for(int j=0;j<2;j++){double a=pop(115.4+j*1.98);if(a>0)dish(125+230*j,630,.74*a,0);}}
+ if(k==16){for(int j=0;j<3;j++){double a=pop(123+j*1.3);if(a>0)dish(565+j%2*149,264+157*j,.81*a,j);}}
+ if(k==17){supportRow(632,240,410,128.14,"Pair ingredients");supportRow(632,366,410,132,"Try a method");supportRow(632,492,410,134.8,"Make a swap");}
+ if(k==18){for(int j=0;j<3;j++){double a=pop(138.2+1.64*j);if(a>0)dish(344+296*j,632,.90*a,j);}}
+ if(k==12)reveal("Two ways to cook",640,632,545,100,butter);
+ if(k==13)reveal("Follow the recipe.",640,632,545,105.28,butter);
+ if(k==15)reveal("Same recipe. Same result.",834,642,642,118.53,white,0);
+ if(k==18)reveal("Different dishes",642,380,437,142.78,butter);
 }
 void draw(int k,double t){
  if(k==0||k==1){
  bg(blue,2);head(k?"Two differences":"What happens on a second try?");
  if(!k){for(int j=0;j<2;j++){double a=.39+3.43*j;if(T<a)continue;enter(346+583*j,409,a,j?3:-3);label(0,0,492,287,19,j?mint:white);txt(j?"AI":"Calculator",0,-86,38,ink,HEAVY);txt(j?"Suggest a song.":"6 × 7",0,-8,48,ink,BOLD,424);if(T>a+1.25)txt(j?(T<7.48?"Levitating":"Blinding Lights"):"42",0,83,44,grape,SERIF,440);end();}}
- else{lineUp(640,310,902,12.3,"Learn patterns from examples",1,butter,42);lineUp(640,468,902,16.84,"Work with messy information",2,mint,42);}
+ else{for(int j=0;j<2;j++){
+   double at=j?16.84:12.3;
+   if(T<at)continue;
+   enter(640,312+162*j,at);
+   label(0,0,934,104,16,white);
+   pointNumber(j+1,-405,0);
+   txt(startPoints::differences[j],-344,0,43,ink,HEAVY,774,0);
+   end();
+  }}
  }else if(k==2){
- bg(grape,1);head("Unstructured data");for(int j=0;j<3;j++){double a=19.74+1.83*j;if(T<a)continue;enter(237+402*j,403,a,j*4-4);label(0,0,350,310,18,accents[j]);
+ bg(grape,1);numberedHeading(2,startPoints::differences[1],157);for(int j=0;j<3;j++){double a=19.74+1.83*j;if(T<a)continue;enter(237+402*j,403,a,j*4-4);label(0,0,350,310,18,accents[j]);
  if(!j){txt("“What should",0,-53,39,ink,BOOK);txt("we play?”",0,-5,39,ink,BOOK);}
  if(j==1)lp(0,-28,.74,rose);if(j==2)txt("start here!",0,-37,51,ink,HAND);txt(vector<string>{"Language","Images","Handwriting"}[j],0,102,34,ink,HEAVY);end();}
  }else if(k==3||k==6){bg(sea,2);lead("Traditional","software");cog(844,326,1.67,butter,T*26);cog(1047,457,1.28,lav,-T*26+18);}

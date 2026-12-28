@@ -4,6 +4,8 @@
 
 [Open the review tracker](index.html) · [Understand AI revisions](understand-ai-revised-visuals.html) · [Original editorial audit](Review.md)
 
+[Does AI Think? at 1:25](index.html?lesson=5&revision=space&at=85) · [Compare the new pizza and summary scenes](think-comparison-visuals.html#lesson-5). The revised video shipped locally in 6bd25d72 and is queued for batch deployment.
+
 [Compare the seven Start Smarter slim footers](start-footer-visuals.html). All seven shipped locally in `e0dba499` and have been verified on the public site.
 
 [Compare the nine Work With AI slim footers](work-footer-visuals.html). The opener and eight lessons shipped locally in `87082f07` and have been verified on the public site. Thinking & Research includes the two revised prompts.
@@ -14,11 +16,15 @@
 
 [Vector Space](understand-layout-visuals.html#lesson-24) shipped locally in f958d232 and has been verified on the public site.
 
-[Resume review with How AI Answers](index.html?lesson=25&revision=space&at=0), followed by Why Answers Vary. Earlier personal notes may refer to the previous cuts.
+[How AI Answers](understand-layout-visuals.html#lesson-25) shipped locally in ecfe51f5 and is queued for batch deployment.
+
+[Why Answers Vary](understand-layout-visuals.html#lesson-26) shipped locally in f58e64e8 and is queued for batch deployment.
+
+[What Is AI?](index.html?lesson=1&at=48) shipped locally in f5eddac5 and is queued for batch deployment. [Why Learn AI?](index.html?lesson=2&at=67) shipped locally in 88aba8d7 and is queued for batch deployment. [AI is Different](index.html?lesson=3&at=132) shipped locally in 76770938 and is queued for batch deployment. [Does School Matter?](index.html?lesson=6&at=46) shipped locally in 2ede31e9 and is queued for batch deployment. [Learn with AI](index.html?lesson=7&at=130.9) shipped locally in c0ed2dab and is queued for batch deployment. Start Smarter review is complete. [Avoid Traps](index.html?lesson=27). Earlier personal notes may refer to the previous cuts.
 
 [See the earlier spacing comparisons](screen-space-visuals.html) for lessons 15 and 17–20. The earlier Beyond the First Answer layout is preserved for comparison. The course now uses its slim footer revision.
 
-[Compare the previous headers and slim footers](understand-layout-visuals.html) for Transformer through Why Answers Vary. Transformer, Layers and Vector Space are published. The other two are review copies. Vector Space cuts the taste test and goes straight from the map to AI. The on-page exercise remains available.
+[Compare the previous headers and slim footers](understand-layout-visuals.html) for Transformer through Why Answers Vary. Transformer, Layers and Vector Space are published. How AI Answers and Why Answers Vary are installed locally. Vector Space cuts the taste test and goes straight from the map to AI. The on-page exercise remains available.
 
 Open **Video transcript** below the video. Select any line to start playback there. Turn off **Auto-scroll** to read ahead or use **Open text** to read the whole transcript separately.
 
@@ -26,23 +32,23 @@ The new cuts keep the existing lesson voices. The menu reader and the school rad
 
 The tracker keeps existing review choices in the same browser. Export your notes before moving to another browser or clearing site data.
 
-All 53 videos · 2 hours 40 minutes · 2,492 English cues
+All 53 videos · 2 hours 40 minutes · 2,472 English cues
 
 Checks cover playback, caption timing, the transcript controls, selected audio edits and visual comparisons. A continuous editorial watch-through remains.
 
 ## Start Smarter
 
-[View frames](start-footer-visuals.html) · [Section notes](start-smarter/detail/REVIEW.md)
+[Compare the five numbered cuts](start-numbers-visuals.html) · [Earlier footer comparisons](start-footer-visuals.html) · [Section notes](start-smarter/detail/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 1 | [What Is AI?](start-smarter/footer/what-is-ai.mp4) | 2:18 | [Transcript](transcripts/01.txt) · [VTT](start-smarter/footer/what-is-ai.en.vtt) |
-| 2 | [Why Learn AI?](start-smarter/footer/why-learn-ai.mp4) | 2:22 | [Transcript](transcripts/02.txt) · [VTT](start-smarter/footer/why-learn-ai.en.vtt) |
-| 3 | [AI is Different](start-smarter/footer/ai-is-different.mp4) | 3:34 | [Transcript](transcripts/03.txt) · [VTT](start-smarter/footer/ai-is-different.en.vtt) |
+| 1 | [What Is AI?](start-smarter/numbers/what-is-ai.mp4) | 2:18 | [Transcript](transcripts/01.txt) · [VTT](start-smarter/numbers/what-is-ai.en.vtt) |
+| 2 | [Why Learn AI?](start-smarter/numbers/why-learn-ai.mp4) | 2:22 | [Transcript](transcripts/02.txt) · [VTT](start-smarter/numbers/why-learn-ai.en.vtt) |
+| 3 | [AI is Different](start-smarter/numbers/ai-is-different.mp4) | 3:34 | [Transcript](transcripts/03.txt) · [VTT](start-smarter/numbers/ai-is-different.en.vtt) |
 | 4 | [What’s an LLM?](start-smarter/footer/whats-an-llm.mp4) | 2:28 | [Transcript](transcripts/04.txt) · [VTT](start-smarter/footer/whats-an-llm.en.vtt) |
-| 5 | [Does AI Think?](start-smarter/footer/does-ai-think.mp4) | 3:03 | [Transcript](transcripts/05.txt) · [VTT](start-smarter/footer/does-ai-think.en.vtt) |
-| 6 | [Does School Matter?](start-smarter/footer/does-school-matter.mp4) | 2:52 | [Transcript](transcripts/06.txt) · [VTT](start-smarter/footer/does-school-matter.en.vtt) |
-| 7 | [Learn with AI](start-smarter/footer/learn-with-ai.mp4) | 3:34 | [Transcript](transcripts/07.txt) · [VTT](start-smarter/footer/learn-with-ai.en.vtt) |
+| 5 | [Does AI Think?](start-smarter/think-comparison/does-ai-think.mp4) | 3:03 | [Transcript](transcripts/05.txt) · [VTT](start-smarter/think-comparison/does-ai-think.en.vtt) |
+| 6 | [Does School Matter?](start-smarter/numbers/does-school-matter.mp4) | 2:52 | [Transcript](transcripts/06.txt) · [VTT](start-smarter/numbers/does-school-matter.en.vtt) |
+| 7 | [Learn with AI](start-smarter/numbers/learn-with-ai.mp4) | 3:34 | [Transcript](transcripts/07.txt) · [VTT](start-smarter/numbers/learn-with-ai.en.vtt) |
 
 ## Work With AI
 
@@ -74,8 +80,8 @@ Checks cover playback, caption timing, the transcript controls, selected audio e
 | 22 | [Transformer](understand-ai/layout/transformer.mp4) | 4:19 | [Transcript](transcripts/22.txt) · [VTT](understand-ai/layout/transformer.en.vtt) |
 | 23 | [Layers](understand-ai/layout/layers.mp4) | 2:56 | [Transcript](transcripts/23.txt) · [VTT](understand-ai/layout/layers.en.vtt) |
 | 24 | [Vector Space](understand-ai/vector-cut/vector-space.mp4) | 2:09 | [Transcript](transcripts/24.txt) · [VTT](understand-ai/vector-cut/vector-space.en.vtt) |
-| 25 | [How AI Answers](understand-ai/layout/how-ai-answers.mp4) | 3:27 | [Transcript](transcripts/25.txt) · [VTT](understand-ai/layout/how-ai-answers.en.vtt) |
-| 26 | [Why Answers Vary](understand-ai/layout/why-answers-vary.mp4) | 3:05 | [Transcript](transcripts/26.txt) · [VTT](understand-ai/layout/why-answers-vary.en.vtt) |
+| 25 | [How AI Answers](understand-ai/answers-cut/how-ai-answers.mp4) | 3:16 | [Transcript](transcripts/25.txt) · [VTT](understand-ai/answers-cut/how-ai-answers.en.vtt) |
+| 26 | [Why Answers Vary](understand-ai/vary-cut/why-answers-vary.mp4) | 3:02 | [Transcript](transcripts/26.txt) · [VTT](understand-ai/vary-cut/why-answers-vary.en.vtt) |
 
 ## Avoid Traps
 

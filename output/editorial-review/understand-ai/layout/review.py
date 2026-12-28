@@ -44,7 +44,7 @@ def update():
  for i,(desc,points,snaps,lines) in guide.items():
   f=obj['films'][i-1];old=original(i);movie=U/old.name
   # Later edits have their own scene clocks. Preserve their comparison rows.
-  if f.get('vectorCut'):
+  if f.get('vectorCut') or f.get('answersCut') or f.get('varyCut'):
    comparison=(E/f['layoutComparison']).read_text()
    start=comparison.index(f'<section id="lesson-{i}">')
    sheet.append(comparison[start:comparison.index('</section>',start)+10])

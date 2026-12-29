@@ -18,81 +18,53 @@ AI answers: “Great question. A 2022 Stanford study of 1,200 high school studen
 
 The study does not exist.
 
-## Why the answer sounds believable
-
-Stanford is real. The sample size sounds credible. The percentage sounds measured. Even the volume recommendation sounds careful. Every detail makes the answer easier to trust, but there is no study, no paper, and no source to open.
+Why is this answer so easy to trust? Stanford is real. A sample of 1,200 students sounds credible. The 18% improvement sounds measured. Even the volume recommendation sounds careful. But there’s no study to open.
 
 A hallucination is a factual claim AI makes up that sounds true but isn’t.
 
 A hallucination does not have to make up the whole answer. It can attach one invented detail to facts that are real. This makes hallucinations harder to spot.
 
-The fake study did not come from nowhere. AI knows what a research finding sounds like, even when it does not have a real finding to report.
+AI has learned what research findings sound like. It can write a convincing description of a study that never happened.
 
-### Board 2: Why Hallucinations Happen
+### Board 2: Why Does AI Hallucinate?
 
 **Image file:** `hallucination-why-ai-makes-things-up.jpg`
 
-![Why Hallucinations Happen](../course-assets/hallucination/hallucination-why-ai-makes-things-up.jpg)
+![Why Does AI Hallucinate?](../course-assets/hallucination/hallucination-why-ai-makes-things-up.jpg)
 
 **Teaching content:**
 
-Here is why hallucinations happen.
+1. **Training Data.** AI learns from text that can include mistakes, jokes and lies. Those patterns can show up in its answers.
 
-First, AI learns from training text. That text includes mistakes, jokes, and lies. Those can shape the patterns AI learns too.
+2. **Predicting the Next Token.** AI predicts what comes next. A made-up number like 18% can fit the sentence even if no study supports it.
 
-Next, AI builds its response one token at a time. It predicts which token is likely to come next.
-
-AI keeps trying to answer. It is trained to be helpful, so it often keeps going even when it is unsure.
+3. **Trying to Be Helpful.** AI is trained to be helpful. Sometimes it gives an answer when it should say “I don’t know.”
 
 Probable does not equal true.
-
-An answer can sound exactly right even when the facts are wrong. The patterns AI learns shape what comes next, but a likely next token does not establish that a claim is true.
 
 AI companies are working to reduce hallucinations. In one third-party study, the AI tools tested were about half as likely to hallucinate on the study’s questions in 2026 as they were in 2024.
 
 Hallucinations do not sound different from everything else AI says. You will not catch every one, and the answer is not to question every sentence. The skill is noticing when something does not add up.
 
-### Board 3: Suspect a Hallucination?
+### Board 3: How Do You Check for Hallucinations?
 
 **Image file:** `hallucination-suspect.jpg`
 
-![Suspect a Hallucination?](../course-assets/hallucination/hallucination-suspect.jpg)
+![How Do You Check for Hallucinations?](../course-assets/hallucination/hallucination-suspect.jpg)
 
 **Teaching content:**
 
-Here are three steps to check the claim.
+1. **Identify the Claim.** Which fact needs checking? Here, AI says music improved recall by 18%.
 
-First, notice the claim.
+2. **Ask for the Source.** Ask AI for a citation and a link to the original study.
 
-Something doesn’t add up. Identify the fact, number, or study you want to check.
+3. **Verify the Fact.** Click the link. Is it the study AI cited? Do its results support the 18% claim?
 
-Second, find the source.
+Try asking AI, **“Can you give me a link to the original Stanford study that found an 18% improvement in recall?”**
 
-Look for the original study, article, or document. A citation alone isn’t proof.
+AI might give you a broken link or a real article about music. Open the source and read the results. Does it describe the same students, the same test and the same improvement? A page about music alone can’t back up that 18% figure.
 
-Third, check the match.
-
-Does the source exist, and does it actually support what AI said? To pass this check, the source must be real and support the claim.
-
-The steps lead from a specific claim, to its original source, to checking what that source supports. Use all three checks on the Stanford answer.
-
-## Checking the Stanford claim
-
-Start with the Stanford claim.
-
-First, notice the claim.
-
-The answer says a 2022 study of 1,200 high school students found an 18% improvement in recall. Those specific details are what need checking.
-
-Second, find the source.
-
-Look for the original study, rather than accepting the university name as proof. The study in this lesson’s example is invented.
-
-Third, check the match.
-
-There is no original study supporting those numbers, so do not repeat them as established facts.
-
-In a real search, failing to find a source does not by itself prove a claim false; it means you have not verified it.
+In this example, the study is invented. In a real search, coming up empty leaves the claim unverified. It could still be true. If you can’t verify the claim, don’t use it as a fact.
 
 ## Closing Message
 

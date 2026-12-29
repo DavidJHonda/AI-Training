@@ -54,9 +54,15 @@ const lessons = {
         assert.deepEqual(await page.locator('[data-phone-reading-board="biasMechanisms"] h4').allTextContents(),['Shows Up Too Often','Gets Left Out']);
         const questions=page.locator('[data-phone-reading-board="biasQuestions"] .phone-reading-mobile');
         for(const phrase of ['“What’s missing from this answer?”','“Show me examples that don’t fit the pattern you just gave.”','“Answer again, leaving out the most famous examples.”'])assert.ok((await questions.innerText()).includes(phrase));
-        const sample = page.locator('p').filter({ hasText: 'gets all its study advice from websites written by science teachers' });
-        assert.ok(await sample.isVisible());
-        assert.match(await sample.innerText(), /The AI tells you, based on what it learned, “Three hours\.”/);
+        const reading=await page.locator('#main-content').innerText();
+        const sequence=['Imagine an AI learned from only one','websites written by science teachers','That’s training bias.', 'Here are two ways training bias could show up.', 'Shows Up Too Often','Gets Left Out','your first clue','ten successful entrepreneurs','why are all ten in tech?', 'three moves you can try', 'Ask for Exceptions', 'Who else would make the list'];
+        let after=-1;
+        for(const part of sequence){
+          const next=reading.toLowerCase().indexOf(part.toLowerCase(),after+1);
+          assert.ok(next>after,part);
+          after=next;
+        }
+        assert.doesNotMatch(reading,/more evidence to know why|The AI tells you, based on what it learned/);
         const checks=page.getByRole('button',{name:/^Mark step [0-9]+ (incomplete|complete)$/});assert.equal(await checks.count(),4);await checks.first().click();assert.equal(await checks.first().getAttribute('aria-pressed'),'true');await checks.first().click();assert.equal(await checks.first().getAttribute('aria-pressed'),'false');
       } else if(id==='documenttrap') {
         assert.deepEqual(await page.locator('.lesson-closing-board > .welcome-opening-board-text p').allTextContents(),[

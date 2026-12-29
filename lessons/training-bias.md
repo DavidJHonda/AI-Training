@@ -12,11 +12,11 @@ How could three people you trust give you such different answers? Each brings th
 
 ## Training Bias
 
-You heard three perspectives. Imagine an AI learned from only one.
+You heard three perspectives. Imagine an AI learned from only one. Let’s say it got all its study advice from websites written by science teachers.
 
-In this example, it gets all its study advice from websites written by science teachers. On those sites, a common tip is to study for three hours before a big test. You ask, “How much should I study for my exam?” The AI tells you, based on what it learned, “Three hours.”
+When AI learns from a narrow slice of the world, it can give advice that fits some people better than others. That’s training bias.
 
-That’s training bias. The AI learned from sources that gave it only part of the picture, and that shaped its answer.
+Here are two ways training bias could show up.
 
 ### Board 1: Types of Training Bias
 
@@ -26,21 +26,17 @@ That’s training bias. The AI learned from sources that gave it only part of th
 
 **Teaching content:**
 
-Here are two types of training bias.
-
 **Shows Up Too Often.** During training, AI saw the same advice so often that it learned to give that answer first. “Three hours” keeps showing up on the teachers’ sites, so it becomes the AI’s go-to answer.
 
 **Gets Left Out.** AI learned from training examples that left out some situations, so its advice can overlook them, too. Students who work evening shifts are missing from those sites, so the AI has fewer examples of how they prepare for exams.
 
-**Scene (your own drawing, no board):**
-
 ## How to Spot Training Bias
 
-Training bias can be tough to spot. Often, your first clue is that an AI answer just doesn’t feel right.
+How can you tell if training bias might be shaping AI’s answer? Often, your first clue is that something just doesn’t feel right.
 
-Say you ask AI for examples of successful entrepreneurs. It lists ten tech founders, and you think, “Wait, why are all ten in tech?” So you ask, “Who else would make this list if we looked outside tech?”
+Say you ask AI for a list of ten successful entrepreneurs. As you read the names, you think, “Wait, why are all ten in tech?”
 
-The list tells you which industry showed up. You’d need more evidence to know why.
+You asked for successful entrepreneurs, but you got only one industry. If you suspect training bias, here are three moves you can try.
 
 ### Board 2: When You Suspect Training Bias
 
@@ -53,6 +49,8 @@ The list tells you which industry showed up. You’d need more evidence to know 
 1. **Ask What’s Missing.** “What’s missing from this answer?”
 2. **Ask for Exceptions.** “Show me examples that don’t fit the pattern you just gave.”
 3. **Remove the Famous.** “Answer again, leaving out the most famous examples.”
+
+Try the second move with the list of entrepreneurs. “Who else would make the list if we looked outside tech?”
 
 ## Closing Message
 

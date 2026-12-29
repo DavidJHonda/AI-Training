@@ -14,43 +14,31 @@ These two examples show how the surrounding words, or context, shape meaning. AI
 
 **Teaching content:**
 
-There are two problems context must solve.
+The first problem is different meanings. The same word can mean something different in each sentence.
 
-Problem 1 is different meanings. The same word can mean something different in each sentence.
+“Please turn on the light.” Here, “light” means brightness.
 
-“Please turn on the LIGHT.”
+“The empty suitcase felt light.” This time, “light” means “not heavy.”
 
-**LIGHT** means brightness
+How does AI know which meaning you mean? The surrounding words give it clues.
 
-“The empty suitcase felt LIGHT.”
+The second problem is pronouns. The same pronoun can point to different things.
 
-**LIGHT** means not heavy
+“The cat was thirsty, so it drank the milk.” Here, “it” means the cat.
 
-What AI must figure out: When you use LIGHT in a sentence, how does AI know which meaning you mean?
+“The milk was fresh, so the cat drank it.” Now “it” means the milk.
 
-The surrounding words provide the clues.
-
-Problem 2 is pronouns. The same pronoun can point to a different thing in each sentence.
-
-“The cat was thirsty, so IT drank the milk.”
-
-**IT** means cat
-
-“The milk was fresh, so the cat drank IT.”
-
-**IT** means milk
-
-What AI must figure out: When you use IT in a sentence, how does AI know what you’re referring to?
-
-Again, the surrounding words provide the clues.
+How does AI know what “it” refers to?
 
 The surrounding words help AI figure out the meaning.
 
 ## Why this was hard for AI
 
-The surrounding words give us the clues. The challenge for AI is keeping those clues connected.
+Many earlier AI models read one word at a time.
 
-Our human brains see the right meaning instantly from the surrounding words. For earlier AI, this was a challenge because it read text in order, one word at a time. In longer passages, it could lose track of the earlier words.
+With each new word, they updated a short summary of what came before.
+
+Try this.
 
 ### Board 2: How Earlier AI Read Text
 
@@ -60,43 +48,41 @@ Our human brains see the right meaning instantly from the surrounding words. For
 
 **Teaching content:**
 
-This is how earlier AI read text.
+The tired cat sat on the mat during the May rainstorm. It soon fell asleep.
 
-The sentence is “The tired cat sat on the mat during the May rainstorm. IT soon fell asleep.”
+What fell asleep? The cat.
 
-The diagram follows the sentence from left to right, one word at a time, with an arrow from each word to the next.
+## Keeping track of the cat
 
-Earlier AI often struggled to keep that connection, especially in longer passages.
+Easy for you. But as the model updated its summary, details could fade.
+
+By the time it reached “it,” the model could miss that “it” meant the cat.
 
 ## The breakthrough
 
-That difficulty brings us to the Transformer.
+Then, in 2017, eight researchers at Google published a paper called Attention Is All You Need.
 
-In 2017, eight researchers at Google published a paper called Attention Is All You Need. It introduced the Transformer, a widely used architecture for large language models, and the “T” in ChatGPT.
+It introduced the Transformer. That’s the T in ChatGPT.
 
-The Transformer can process the tokens in your message at once.
+That design became the foundation for modern language models.
 
-In our example, **IT** can use information from the earlier word **CAT**, even with several words in between.
+Let’s go back to our cat to see what changed.
 
-### Board 3: How A Transformer Reads
+The Transformer can look at all the words in your message together.
+
+### Board 3: How a Transformer Reads
 
 **Image file:** `transformer-how-transformer-reads.jpg`
 
-![How A Transformer Reads](transformer-how-transformer-reads.jpg)
+![How a Transformer Reads](transformer-how-transformer-reads.jpg)
 
 **Teaching content:**
 
-This is how a Transformer reads.
+The Transformer can connect “it” directly to “cat,” even with eight words in between.
 
-The complete message arrives together. The same sentence, “The tired cat sat on the mat during the May rainstorm. IT soon fell asleep,” is laid out with every word visible at the same time. CAT and IT are highlighted.
+## How the design works
 
-IT can draw on CAT, even across several words.
-
-## Only the start
-
-There’s more to reading than taking in the words.
-
-AI needs to figure out which words matter and use that information to update the numbers. In our example, IT needs information from CAT to help represent what it refers to in this sentence. Attention and transformation work together to make that happen.
+Let’s look at two steps in the design from that paper.
 
 ### Board 4: How Context Changes the Numbers
 
@@ -106,19 +92,17 @@ AI needs to figure out which words matter and use that information to update the
 
 **Teaching content:**
 
-This is how context changes the numbers.
+First, attention. Which words give us the best clues about “it”? Here, “cat” is a big clue.
 
-Attention weighs information from relevant words and blends it into the token’s numbers. On the board, an arrow curves from IT back to CAT. That connection is the information that matters here.
+Attention weighs those clues and mixes that information into the numbers for “it.”
 
-Transformation uses learned patterns to further process those numbers. On the board, two sets of number bars compare IT after attention with IT with context.
+Second, transformation. The model uses patterns it learned during training to refine those numbers.
 
 The surrounding words help AI update each token’s numbers.
 
 ## Return to the examples
 
-Now let’s return to our two examples.
-
-We’ve seen how the numbers change. Here is how the surrounding words help in each case.
+Now let’s go back to “light” and “it.” Which words give us the clues in each sentence?
 
 ### Board 5: How the Transformer Resolves Meaning
 
@@ -128,39 +112,15 @@ We’ve seen how the numbers change. Here is how the surrounding words help in e
 
 **Teaching content:**
 
-This is how the Transformer resolves meaning.
+“Please turn on the light.” The words “turn on” tell us “light” means brightness.
 
-Problem 1 is different meanings.
+“The empty suitcase felt light.” The clue is “empty.” That helps us interpret “light” as “not heavy.”
 
-“Please turn on the LIGHT.”
+Now for the pronouns.
 
-**LIGHT** means brightness.
+“The cat was thirsty, so it drank the milk.” Who was thirsty? The cat. That’s who “it” refers to.
 
-“The empty suitcase felt LIGHT.”
-
-**LIGHT** means not heavy.
-
-Here is how the surrounding words help.
-
-“Turn on” tells us **LIGHT** means brightness.
-
-“Empty” helps us interpret **LIGHT** as not heavy.
-
-Problem 2 is pronouns.
-
-“The cat was thirsty, so IT drank the milk.”
-
-**IT** means cat.
-
-“The milk was fresh, so the cat drank IT.”
-
-**IT** means milk.
-
-Here is how the surrounding words help.
-
-In the first sentence, **IT** points back to the thirsty **cat**.
-
-In the second sentence, **IT** points back to the **milk** that the cat drank.
+“The milk was fresh, so the cat drank it.” What did the cat drink? The milk. That’s what “it” refers to this time.
 
 Attention and transformation help AI work out which meaning fits.
 
@@ -170,11 +130,9 @@ Attention and transformation also help AI interpret sarcasm and idioms.
 
 ## One catch: word order
 
-So far, we’ve looked at which words help us interpret the message. There’s one more piece: where those words appear.
+So far, we’ve looked at which words matter. What if we keep the same words and move them around?
 
 The words alone aren’t enough. Their order matters too.
-
-Consider a simple sentence: “Dog bites man.” Same three tokens. Same starting embeddings. But the order carries the meaning.
 
 ### Board 6: How a Transformer Keeps Words in Order
 
@@ -184,13 +142,11 @@ Consider a simple sentence: “Dog bites man.” Same three tokens. Same startin
 
 **Teaching content:**
 
-This is how a Transformer keeps words in order.
+Compare “Dog bites man” with “Man bites dog.” Same three tokens. Same starting embeddings. Two very different events.
 
-Compare DOG BITES MAN with MAN BITES DOG. The same three tokens can describe two different events.
+Without position information, the model has the words but can’t tell which came first. Who bit whom?
 
-Without position information: without positions, the model has the words but cannot tell which came first. On the board, BITES, DOG, and MAN float scattered, with question marks between them.
-
-Position stamps preserve order: DOG is in position 1, BITES is in position 2, and MAN is in position 3. Positional encoding helps the model keep track of each token’s place.
+Position stamps preserve the order. In “Dog bites man,” “dog” is first, “bites” is second, and “man” is third.
 
 Positional encoding tells the Transformer where every token belongs.
 

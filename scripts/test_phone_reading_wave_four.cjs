@@ -47,6 +47,12 @@ const lessons = {
             assert.equal(coin.split(result).length, 2);
           }
         } else if (id === 'attention') {
+          assert.match(spoken, /updated a short summary of what came before/);
+          assert.match(spoken, /What fell asleep\? The cat\./);
+          assert.match(spoken, /the model could miss that “it” meant the cat/);
+          assert.match(spoken, /connect “it” directly to “cat,” even with eight words in between/);
+          assert.match(spoken, /two steps in the design from that paper/);
+          assert.match(spoken, /patterns learned during training to refine those numbers/);
           const order = await page.locator('[data-phone-reading-board="positionOrder"]').ariaSnapshot();
           assert.doesNotMatch(order, /DOGBITESMAN|MANBITESDOG|BITESDOGMAN/);
           assert.match(order, /Dog bites man\.[\s\S]*Man bites dog\./);

@@ -15,7 +15,7 @@ import argparse
 import shutil
 from pathlib import Path
 
-from render_understand_ai_retrofit_review import ROOT, board_path, render_training_boards, render_training_phases
+from render_understand_ai_retrofit_review import ROOT, board_path, render_training_boards, render_training_intro, render_training_phases
 from render_how_ai_learns_three_phases import render as render_three_phases
 
 
@@ -31,11 +31,17 @@ BOARDS = (
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phases-only", action="store_true", help="Rebuild only the overview and three phase boards.")
-    parser.add_argument("--output-dir", type=Path, help="Render phase boards to a review directory.")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--intro-only", action="store_true", help="Rebuild only the loop and model/data boards.")
+    scope.add_argument("--phases-only", action="store_true", help="Rebuild only the overview and three phase boards.")
+    parser.add_argument("--output-dir", type=Path, help="Render the selected boards to a review directory.")
     args = parser.parse_args()
+    if args.intro_only:
+        target_dir = (args.output_dir or ROOT / "course-assets/how-ai-learns").resolve()
+        render_training_intro(target_dir / BOARDS[0][1], target_dir / BOARDS[1][1])
+        raise SystemExit(0)
     if args.output_dir and not args.phases_only:
-        parser.error("--output-dir requires --phases-only")
+        parser.error("--output-dir requires --intro-only or --phases-only")
     if args.phases_only:
         target_dir = (args.output_dir or ROOT / "course-assets/how-ai-learns").resolve()
         target_dir.mkdir(parents=True, exist_ok=True)

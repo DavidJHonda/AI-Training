@@ -1507,6 +1507,12 @@ if (location.protocol !== 'file:' && location.pathname === '/') {
   .ra-panel:not([open]) { grid-area:1 / 2; align-self:center; margin-bottom:4px; }
   .ra-panel:not([open]) summary { min-height:44px; padding:0; gap:6px; }
   .ra-pair:has(.ra-panel:not([open])) .ra-credit { margin-top:10px; }
+  /* The Try It card already provides the space below the companion player. */
+  .brain-break .lesson-video-expanded, .brain-break .read-along { margin-bottom:0; }
+  .brain-break .ra-credit:empty { display:none; }
+  @media (max-width:600px) {
+    .brain-break .interactive-box { padding:12px 16px 18px !important; }
+  }
   @container lesson-player (max-width:365px) {
     .lesson-video-expanded .lesson-video-heading { gap:6px; }
     .lesson-video-heading strong { font-size:15px; }
@@ -3346,6 +3352,7 @@ function transcriptSentences(vtt) {
 
 function ReadAlongPlayer({ video, player, credit }) {
   const E = React.createElement;
+  const helpId = React.useId();
   const list = useRef(null), panel = useRef(null);
   const [open, setOpen] = useState(false);
   const [lines, setLines] = useState(null);
@@ -3499,11 +3506,11 @@ function ReadAlongPlayer({ video, player, credit }) {
           }}, "Auto-scroll", E("span",{"aria-hidden":true})),
         E("div",{className:"ra-hint"},"Select a line to play from there."),
         E("div", {className:"ra-lines", ref:list, role:"region", "aria-label":"Timed transcript",
-          "aria-describedby":"ra-help", tabIndex:0,
+          "aria-describedby":helpId, tabIndex:0,
           onScroll:event => {
             if (open && follow && Math.abs(event.currentTarget.scrollTop - expectedScroll.current) > 1) setBrowsing(true);
           }},
-          E("span",{id:"ra-help",className:"welcome-opening-board-text"},
+          E("span",{id:helpId,className:"welcome-opening-board-text"},
             "Use the up and down arrows to move between sentences. Scrolling pauses auto-scroll."),
           E("div",{role:"status",className:problem || !lines ? "ra-message" : ""},
             problem || (!lines && open ? "Loading transcript…" : "")),
@@ -3635,7 +3642,7 @@ function WatchOverview(props) {
   }
   return E("div", { className: "lesson-video-expanded no-print" },
     E("div", { className: "lesson-video-heading" },
-      E("strong", null, "Watch the lesson"),
+      E("strong", null, props.heading || "Watch the lesson"),
       v.duration ? E("span", null, v.duration) : null),
     v.body ? E(BodyP, null, v.body) : null,
     E(WatchPlayer, { video: v, readAlong: props.readAlong }));
@@ -7618,53 +7625,6 @@ function AIvsCodeSection(props) {
     E(NextLessonGate, { onClick: function() { props.completeAndNavigate && props.completeAndNavigate("aihistory"); }, label: "Next: What’s an LLM?" })
   );
 }
-function TransformerClaimsTryIt(props) {
-  var CLAIMS = [
-    { claim: "AI tokens are arcade coins. Every time you ask a question, a tiny robot drops one into a machine.", answer: false, explain: "No coins, no robot. A token is a piece of your text, a word or part of one, and AI turns every piece into numbers before it does anything else." },
-    { claim: "Training an AI means making it run laps around a data center. The more laps it runs, the smarter it gets.", answer: false, explain: "Training is a loop, not a workout: guess the next word, check, nudge the numbers. Repeat that billions of times, once, before anyone ever asks it a question." },
-    { claim: "AI adds layers when it gets cold. Bigger models need bigger jackets.", answer: false, explain: "Layers are steps, not jackets. Each one updates the numbers a little more, like rereading a hard sentence until it clicks. Dozens of them, sometimes over a hundred." },
-    { claim: "AI reads your mind through your cell phone. That’s how its answers sound so personal.", answer: false, explain: "AI can’t read your mind. It sees your message and the context you’ve given it, then predicts likely next words from patterns. Thinking louder won’t help. Typing more will." },
-    { claim: "Gemini was originally called Lemon Pie. Google changed the name because people kept asking if it came with ice cream, and picked Gemini because it rhymes.", answer: false, explain: "There was never a Lemon Pie. Gemini has been Gemini since Google announced it in 2023. The rhyme is real. Nothing else in that sentence is." },
-    { claim: "ChatGPT used to be called YellGPT because earlier AI was hard of hearing.", answer: false, explain: "It was never YellGPT, and AI doesn’t hear anything. It reads the text you type. The GPT stands for Generative Pre-trained Transformer, the technology underneath." },
-    { claim: "Gemini and ChatGPT run on the Transformer, but Claude runs on a special type of pasta called Claude-A-Roni.", answer: false, explain: "Claude runs on the Transformer too, exactly like Gemini and ChatGPT. All three are trained numbers running on computer chips. No pasta, no sauce." },
-  ];
-  var _a = useState({}), answers = _a[0], setAnswers = _a[1];
-  var _b = useState(false), showQ = _b[0], setShowQ = _b[1];
-  const questionsHeading = useRef(null);
-  useEffect(function() { if (showQ) questionsHeading.current.focus(); }, [showQ]);
-  var answeredCount = Object.keys(answers).length;
-  useEffect(function() { if (answeredCount >= CLAIMS.length && props.onComplete) props.onComplete(); }, [answeredCount]);
-  return /*#__PURE__*/React.createElement(InteractiveBox, {
-    variant: "try", surface: "mint",
-    title: "Take an AI Brain Break",
-    lead: /*#__PURE__*/React.createElement(React.Fragment, null,
-      "You’ve earned a brain break. Watch this very confident explanation of AI. ",
-      /*#__PURE__*/React.createElement("strong", null, "Spoiler alert: every claim is false."),
-      " The fun is seeing how wrong it gets."),
-    instructions: [
-      "Watch the short video or read its transcript. Look for seven claims.",
-      React.createElement("span", null, "Select ", React.createElement("strong", null, "Show Questions"), " when you’re ready."),
-      React.createElement("span", null, "Mark each claim ", React.createElement("strong", null, "True"), " or ", React.createElement("strong", null, "False"), ".")
-    ]
-  },
-    /*#__PURE__*/React.createElement(WatchPlayer, { video: { title: "AI Brain Break", src: "course-assets/ai-brain-break/ai-brain-break.mp4?v=20260918ship2", caption: "", visuals: "The cartoons illustrate deliberately false claims. A chart compares one coin for a brief prompt with 360 for a complex one. A running server’s intelligence graph climbs, then plummets as it falls asleep. The final illustration shows red sauce pouring onto a computer chip." } }),
-    !showQ ? /*#__PURE__*/React.createElement("button", {
-      onClick: function() { setShowQ(true); },
-      style: { display: "block", margin: "0 auto", padding: "12px 28px", borderRadius: 8, background: "#0e0a1f", color: "#fff", border: "none", cursor: "pointer", fontSize: 15, fontWeight: 700 }
-    }, "Show Questions") : null,
-    showQ ? /*#__PURE__*/React.createElement("h3", { ref: questionsHeading, tabIndex: -1, style: { fontFamily: "var(--sans)", fontSize: 22, fontWeight: 700, color: "var(--ink)", lineHeight: 1.25, margin: "0 0 14px 0" } }, "Which claims are true?") : null,
-    showQ ? /*#__PURE__*/React.createElement(InnerCard, { style: { display: "flex", flexDirection: "column" } },
-      CLAIMS.map(function(c, i) {
-        var picked = answers[i];
-        var answered = picked !== undefined;
-        var correct = answered && picked === String(c.answer);
-        return /*#__PURE__*/React.createElement(ScenarioRow, { key: i, index: i + 1, prompt: c.claim, answered: answered, correct: correct, feedback: answered ? c.explain : null },
-          [["true", "True"], ["false", "False"]].map(function(opt) {
-            return /*#__PURE__*/React.createElement(FeedbackPill, { key: opt[0], answered: answered, isCorrect: opt[0] === String(c.answer), isPicked: picked === opt[0], label: opt[1],
-              onClick: function() { setAnswers(function(p) { var u = Object.assign({}, p); u[i] = opt[0]; return u; }); } });
-          }));
-      })) : null);
-}
 // Be the Transformer: each example establishes its useful context before the
 // marked word. The final item changes an earlier noun to change IT's reference.
 var BTA_ITEMS = [
@@ -9660,6 +9620,23 @@ function WhyDozensBox() {
     style: { display: "block", width: "100%", maxWidth: 880, margin: "8px auto 24px", borderRadius: 16 }
   });
 }
+function OptionalBrainBreak() {
+  const E = React.createElement;
+  const title = "Take an AI Brain Break (Optional)";
+  return E("section", { className: "brain-break no-print", "aria-label": title },
+    E(InteractiveBox, {
+      variant: "try", surface: "mint", title,
+      lead: E(React.Fragment, null,
+        "You’ve just tackled some of the toughest concepts in this course. You’ve earned a break. ",
+        "Here’s a very confident explanation of how AI works. There’s just one small problem. ",
+        E("strong", null, "Every single explanation is wrong."))
+    }, E(WatchOverview, { heading: "Watch", readAlong: true, video: {
+      title: "AI Brain Break", duration: "4:20",
+      src: "course-assets/ai-brain-break/ai-brain-break.mp4?v=20260918ship2",
+      caption: "",
+      visuals: "The cartoons illustrate deliberately false claims. A chart compares one coin for a brief prompt with 360 for a complex one. A running server’s intelligence graph climbs, then plummets as it falls asleep. The final illustration shows red sauce pouring onto a computer chip."
+    } })));
+}
 function LayersSection(props) {
   return /*#__PURE__*/React.createElement("div", null,
     /*#__PURE__*/React.createElement(LessonHeader, { sectionId: "layers" }),
@@ -9695,7 +9672,7 @@ function LayersSection(props) {
     /*#__PURE__*/React.createElement(BodyP, null,
       "Why not keep adding layers? More layers require more computing power and time. The extra benefit has to be worth the cost."),
     closeBoard("layers")),
-    /*#__PURE__*/React.createElement(TransformerClaimsTryIt, null),
+    /*#__PURE__*/React.createElement(OptionalBrainBreak, null),
     /*#__PURE__*/React.createElement(LessonRule, null),
     /*#__PURE__*/React.createElement(NextLessonGate, { onClick: () => props.completeAndNavigate && props.completeAndNavigate("vectorspace"), label: "Next: Vector Space" })
   );

@@ -1,11 +1,9 @@
 # How AI Answers
 
-Approved local commit ecfe51f590e9f9ac5d3f0e2ba2992f5ff4520b8f. Queued for batch deployment. The [approved cut](../../output/editorial-review/understand-ai/answers-cut/README.md) matches the installed and built 720p files. The 1080p master stays in the project.
+Shipped locally in `63fda987c510d46aeb5ed859e0d1d71672a30005` and queued for batch deployment. The four headings for Tokens, Positions, Starting vectors and Layers have yellow circles. The eight position values remain ordinary numerals.
 
-The narration was checked through the ending, including both joins. The [32 transition strips](transitions.jpg) include four flagged yellow wipes at frames 598, 1853, 2366 and 3316. Frame review confirmed intentional transitions. Both exports passed timing, embedded subtitle and slim footer checks. The closing card paraphrases the two spoken sentences and the English captions retain the spoken wording.
+The approved 3:16 web export matches the installed, committed and built copies. The retained master and web video have 5,894 frames each. Audio and subtitle packets match the previous version. Reviewed the narration in consecutive excerpts, the numbered scenes and the [32 transition strips](transitions.jpg). The four flagged boundaries at frames 598, 1853, 2366 and 3316 show intentional color wipes. Checked desktop and phone playback, all 49 transcript lines and captions, credit, duration and the silent URL ending. Asset, layout and site build checks passed.
 
-Asset migration hashes, player layout, site build and distribution checks passed. Chrome at 390 and 1366 pixels played the built lesson, with all 49 English cues, transcript navigation, credit, runtime and silent URL ending checked.
+Video SHA-256 `7bb2257fe9577856d2ab8afbd1607353a88d9b75bc5b4f6a5763bf1f2dbfc647`
 
-Video SHA-256 af38bf55b1dc51a905eeb9e25459e234110bc8028172b4dba82446234216862a
-
-Captions SHA-256 01b70510af25cd2905ccb85f51f5bec06f90e14117efb89ab16baabf5b931a00
+Captions SHA-256 `01b70510af25cd2905ccb85f51f5bec06f90e14117efb89ab16baabf5b931a00`

@@ -53,18 +53,39 @@ async function testFile(browser, dir, width) {
   });
   await video.evaluate(v=>v.pause());
 
-  // The AI Brain Break activity in Layers still uses a standard transcript.
+  // The optional AI Brain Break in Layers keeps its transcript available before playback.
   await page.evaluate(()=>localStorage.setItem('llm-user-name','Preview'));
   await page.goto(index);
   await page.locator('select[aria-label="Choose a course section"]').selectOption('openerfoundations',{force:true});
   await page.locator('select[aria-label="Choose a lesson in Understand AI"]').selectOption('layers',{force:true});
-  const activity = page.locator('video[aria-label="AI Brain Break"]');
-  const standard = page.locator('details.video-transcript').filter({hasText:'AI Brain Break'});
-  await standard.locator('summary').click();
-  await standard.locator('p').last().waitFor();
-  await checkTrack(activity, standard);
+  const breakSection = page.getByRole('region',{name:'Take an AI Brain Break (Optional)'});
+  const activity = breakSection.locator('video[aria-label="AI Brain Break"]');
+  const companion = breakSection.locator('details.ra-panel');
+  const toggle = companion.locator('summary');
+  await toggle.waitFor();
+  assert.match(await toggle.ariaSnapshot(), /Show transcript for AI Brain Break/);
+  const folded = await toggle.boundingBox(), full = await activity.boundingBox();
+  assert(folded.y + folded.height <= full.y && Math.abs(folded.x + folded.width - full.x - full.width) < 2);
+  await toggle.press('Enter');
+  await companion.locator('.ra-line').first().waitFor();
+  await checkTrack(activity, companion);
+  const film = await activity.boundingBox(), transcript = await companion.boundingBox();
+  if (width > 1000) {
+    assert(transcript.x >= film.x + film.width && Math.abs(transcript.y - film.y) < 2);
+  } else {
+    assert(transcript.y >= film.y + film.height);
+  }
+  const help = await page.locator('.ra-lines').evaluateAll(lists=>lists.map(list=>list.getAttribute('aria-describedby')));
+  assert.equal(new Set(help).size,2);
+  await companion.getByRole('button',{name:/When you ask a brief question/}).click();
+  await page.waitForFunction(v=>!v.paused && v.currentTime >= 17, await activity.elementHandle());
+  await activity.evaluate(v=>v.pause());
+  assert(await video.first().evaluate(v=>v.paused && v.currentTime===0));
+  await toggle.press('Space');
+  assert.equal(await companion.getAttribute('open'),null);
+  assert.equal((await activity.boundingBox()).width, full.width);
   assert.deepEqual(errors,[]);
-  console.log('PASS',dir,width,videos.length,'local caption sources, both transcript layouts, native CC and timestamp playback');
+  console.log('PASS',dir,width,videos.length,'local caption sources, lesson and Brain Break read-along, native CC and timestamp playback');
   await page.close();
 }
 

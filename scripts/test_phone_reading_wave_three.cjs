@@ -82,10 +82,13 @@ const lessons = {
         assert.deepEqual(await page.locator('.phone-three-layer p').allTextContents(),['Attention','Transformation']);
         const sentence=await page.locator('[data-phone-reading-board="itToCat"] .phone-reading-note').innerText();assert.ok(sentence.includes('The tired CAT sat on the mat during the May rainstorm. IT soon fell asleep.'));
         assert.deepEqual(await page.locator('[data-phone-reading-board="horseReads"] .phone-reading-mobile h4').allTextContents(),['1First Read','2More Reads','3Meaning Clicks']);
-        await page.getByRole('button',{name:'Show Questions',exact:true}).click();
-        assert.equal(await page.getByRole('button',{name:'False',exact:true}).count(),7);
-        await page.getByRole('button',{name:'False',exact:true}).first().click();
-        assert.ok(await page.getByText('Right. No coins, no robot.',{exact:false}).isVisible());
+        const optional = page.getByRole('region',{name:'Take an AI Brain Break (Optional)'});
+        assert.ok(await optional.isVisible());
+        assert.ok(await optional.getByRole('heading',{name:'TRY IT: Take an AI Brain Break (Optional)'}).isVisible());
+        assert.ok(await optional.locator('.interactive-box--try video').isVisible());
+        assert.equal(await optional.locator('video[autoplay]').count(),0);
+        assert.equal(await page.getByRole('button',{name:/^(Show Questions|True|False)$/}).count(),0);
+        assert.ok(await page.getByRole('button',{name:/Vector Space/i}).last().isEnabled());
       }
       await page.emulateMedia({ media: 'print' });
       assert.equal(await page.locator('.phone-reading-mobile:visible').count(), 0);

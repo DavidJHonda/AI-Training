@@ -181,19 +181,14 @@ async function checkActivity(main, id) {
     return 'new guess, correct result and replay';
   }
   if (id === 'layers') {
-    await main.getByRole('button', {name: 'Show Questions'}).press('Enter');
-    const heading = main.getByRole('heading', {name: 'Which claims are true?'});
-    await heading.waitFor();
-    assert.ok(await focused(heading));
-    const answers = main.getByRole('button', {name: 'False', exact: true});
-    assert.equal(await answers.count(), 7);
-    for (const answer of await answers.all()) {
-      await answer.press('Space');
-      assert.ok(await focused(answer));
-      assert.equal(await answer.getAttribute('aria-pressed'), 'true');
-    }
-    assert.doesNotMatch(await main.ariaSnapshot(), /Right\. Right\./);
-    return 'Brain Break reveal focus and seven claims';
+    const breakVideo = main.getByRole('region', {name:'Take an AI Brain Break (Optional)'});
+    const intro = await breakVideo.ariaSnapshot();
+    assert.equal(await breakVideo.getByRole('heading', {level:2, name:'TRY IT: Take an AI Brain Break (Optional)'}).count(), 1);
+    assert.match(intro, /Show transcript for AI Brain Break/);
+    assert.match(intro, /Every single explanation is wrong/);
+    assert.equal(await breakVideo.getByRole('button', {name:/^(Show Questions|True|False)$/}).count(), 0);
+    assert.equal(await breakVideo.locator('video[aria-label="AI Brain Break"]').count(), 1);
+    return 'optional Brain Break with a parody warning and no quiz';
   }
   if (id === 'resources') {
     await checkResourceLessons(main.page(), main);

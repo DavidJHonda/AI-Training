@@ -1,16 +1,12 @@
-# Companions · Review cuts
+# Companions · Original and review cut
 
 [Open tracker](../index.html) · [Compare frames](../companions-visuals.html) · [Edit and verification records](manifest.json)
 
-Local review copies. The published course is unchanged. These checks cover file decoding, synchronized English captions, audio alignment, selected scenes and transitions. A continuous editorial watch-through remains. Timing in personal notes may refer to the previous cuts.
+### [AI Brain Break](../../../course-assets/ai-brain-break/ai-brain-break.mp4) · 4:20 · Optional in Layers
 
-### [AI Brain Break](ai-brain-break.mp4) · 2:56
+Keep the original illustrations and deadpan narration. This is an optional break after Layers. The introduction tells students every explanation is wrong. They can move straight to Vector Space without watching or answering questions. The earlier 2:56 edit is retired. [Open in tracker](../index.html?lesson=52&at=0) · [English captions](../../../course-assets/ai-brain-break/ai-brain-break.en.vtt)
 
-All seven false explanations stay in quiz order. The counter runs from the arcade coin to the sauce, with a quiet invitation back to Layers. The quiz itself is unchanged.
-
-0:00 Parody notice · 0:03 Tokens · 0:27 Training · 0:47 Layers · 1:20 Mind reading · 1:50 Lemon Pie · 2:12 YellGPT · 2:33 Claude · 2:49 Return to the quiz
-
-[English captions](ai-brain-break.en.vtt)
+0:00 Tokens · 0:50 Training · 1:26 Layers · 2:12 Mind reading · 2:44 Lemon Pie · 3:06 YellGPT · 3:40 Claude · 4:07 More sauce
 
 ### [The Hanoi Rat Story](rat-story.mp4) · 3:02
 

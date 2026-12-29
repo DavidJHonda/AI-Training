@@ -19,10 +19,10 @@ def review(i):return X/src(i).name
 def bar(i):return X/(src(i).stem+'-footer.png')
 def count(i):
  with av.open(str(original(i))) as ip:return ip.streams.video[0].frames
-def prepare(i):
+def prepare(i,baseline=None):
  assert i in ids
  d,w,_,_=files(i)
- assert sha(original(i))==sha(E/films[i]['installed'])
+ assert sha(baseline or original(i))==sha(E/films[i]['installed'])
  if i==21:
   prep=runpy.run_path(str(embeddings/'build.py'))['prepare']
   prep.__globals__['vtt']=w/'clock.en.vtt'

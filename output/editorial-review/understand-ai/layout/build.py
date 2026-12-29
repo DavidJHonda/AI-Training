@@ -52,7 +52,10 @@ def preview(i):
  im.save(W/f'space{i}.jpg',quality=93)
 def render(i):
  w,n=prepare(i)
- prior=original(i);out=U/prior.name;master=U/(prior.stem+'-master-1080p.mp4')
+ export(i,w,n,original(i),U)
+
+def export(i,w,n,prior,output):
+ out=output/prior.name;master=output/(prior.stem+'-master-1080p.mp4')
  start=time.time()
  print('Drawing',i,n,flush=True)
 

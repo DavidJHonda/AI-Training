@@ -98,73 +98,7 @@ Prompt: `gemini-notebook/understand-ai-opener/PROMPT.txt` (490 words).
 
 ## Training
 
-**Materials updated 2026-09-27 for a fresh roll of the revised lesson.** David selected a reroll after reviewing v8: at 0:18 the repaired video jumps from basketball to setup without the AI connection, while the old connecting line arrives around 1:00. The new source makes that connection immediately and uses the current lesson’s transitions throughout. This is preparation only; no new roll has been generated or published.
-
-The page still references the published v6 (`course-assets/how-ai-learns/how-ai-learns.mp4`, cache key `20260922ship1`, approximately 4:50). `Prompts/how-ai-learns-v7.mp4` and `Prompts/how-ai-learns-v8.mp4` remain review candidates. The v8 review is `video-audit/how-ai-learns-repair-2026-09-27-v8/REVIEW.md`; its provisional repair recommendation is superseded by David’s reroll decision. Workflow status in the Video Tracker was not checked or changed.
-
-**Notebook sources — current lesson order**
-
-1. `lessons/how-ai-learns.md`
-2. `course-assets/how-ai-learns/how-ai-learns-before-starts.jpg`
-3. `course-assets/how-ai-learns/how-ai-learns-three-phases.jpg`
-4. `course-assets/how-ai-learns/how-ai-learns-guess-check-adjust.jpg`
-5. `course-assets/how-ai-learns/how-ai-learns-pretraining.jpg`
-6. `course-assets/how-ai-learns/how-ai-learns-instruction-tuning.jpg`
-7. `course-assets/how-ai-learns/how-ai-learns-preference-tuning.jpg`
-8. `course-assets/how-ai-learns/how-ai-learns-close.jpg`
-
-Upload all eight files from `gemini-notebook/how-ai-learns/upload/`. Paste `gemini-notebook/how-ai-learns/PROMPT.txt` into the customization field; do not upload it as a source. Save the raw roll as `Prompts/how-ai-learns-reroll.mp4`, or the next unused numbered raw-roll filename. Preserve existing sources and candidates.
-
-**Post-production boards**
-
-None withheld. Setup and loop boards depict objects, without people or visible faces; the phase overview and three phase boards are text. No faceless variants are needed. The uploaded Pretraining image is the current canonical **What Pretraining Builds** version, not the older panel describing the loop again. The current canonical boards and close replace Notebook’s versions in the eventual edit.
-
-**Beat spine**
-
-1. Capabilities question and basketball practice analogy. Immediately connect it to AI: “AI also learns through repeated attempts. Let’s follow the process from preparation to a model that is ready to use.” Do not explain the full loop here.
-2. Before Training Starts: engineers design the model and give its internal numbers starting values; teams gather books, websites, conversations, code, images, audio, and video as the curriculum.
-3. Three Phases of Training: the shared question “How do I shoot a basketball?” and the three names with their one-line roles. This is orientation, not three complete explanations.
-4. Explain that guess, check, and adjust applies across all three phases; examples and feedback change. Then teach The Training Loop with peanut butter and jelly: guess cloud, check against jelly, adjust the internal numbers to make jelly more likely, repeat on another example. Do not read the banner as an additional takeaway.
-5. Define weights after the example, then introduce the first phase, pretraining, using the approved paragraph unchanged.
-6. Pretraining: vast text and code, more than 1,000 lifetimes of reading, patterns that support writing sentences, explaining ideas and producing code; the entire fluent basketball non-answer; does not reliably follow instructions. Do not teach the loop a second time.
-7. Bridge into instruction tuning: weights keep changing; the examples and feedback guide the changes. Instruction tuning uses questions paired with helpful answers; practice, compare, adjust weights. Read the complete basketball answer and explain that it can still be unclear, incomplete or unhelpful.
-8. Bridge into preference tuning: following instructions is a start; feedback identifies more helpful answers. Explain multiple answers, people comparing and selecting for clarity, usefulness and accuracy, then weights adjusted toward the selected answer. Read the entire improved basketball answer, including “Use one hand to shoot and the other to steady the ball” and the final practice sentence. Retain the warning that wrong answers can sound right.
-9. When training ends the model is ready to use. Ordinary chat uses the resulting weights; new information in a conversation does not change them.
-10. Close with the two required lines and nothing after.
-
-**Required verbatim passages**
-
-- “AI also learns through repeated attempts. Let’s follow the process from preparation to a model that is ready to use.”
-- “Across all three phases, training follows a basic loop: guess, check, and adjust. What changes is the examples and feedback used to guide those adjustments. Here’s a simple example.”
-- “Those adjustments change the model’s internal numbers, called weights. Now, let’s look at the first phase of training, called pretraining.”
-- “Training keeps adjusting the model’s weights. What changes in the next phases is the kind of examples and feedback used to guide those adjustments.”
-- “Following instructions is a start. Next, the model learns from feedback about which answers people find more helpful. That’s preference tuning.”
-- “Feedback helps improve the answers, but AI can still give a wrong answer that sounds right.”
-- “It can work with new information you give it, but your conversation does not change those weights.”
-- “AI learns from examples and feedback.”
-- “Guess. Check. Adjust. Repeat.”
-
-Each required passage is its own paragraph in the Markdown. The shared basketball question and three complete illustrative answers also remain quoted in the source; the prompt requires the sample answers word for word.
-
-**Narration and visual guardrails**
-
-- Preserve the immediate basketball-to-AI bridge. Do not delay it until the shared loop, and do not restore the old “AI training follows a similar pattern” opening.
-- Keep setup → phase overview → shared loop → weights → detailed phases. Do not present the loop as an additional phase or as applying only to pretraining.
-- Use the exact current transition paragraphs. Do not restore “Before training begins, engineers set up the model and gather the data,” backward references to an already-taught loop, or “human taste.”
-- Read all three sample answers fully as illustrations, not observed product outputs. Do not add counts of examples or training runs. Keep the thousand-lifetimes comparison from the board.
-- Do not imply ordinary chatting trains the model. Do not narrate the Train a Kitchen Helper activity.
-- Keep boards complete and unhighlighted during generation. Simple drawn scenes support the prose between boards; no photos or photorealistic imagery. Illustrated, cartoon and stylized people are allowed.
-- Reuse the approved highlight and framing approach during the eventual edit, retimed to the new narration. Measure board durations across all zooms and pans and plan useful drawing breaks from the new roll. The old v8 timestamps do not apply to a new roll.
-
-**Markdown versus page**
-
-The current TrainingSection in `index.html` governs teaching and order. Its prose is preserved; the opening connection is separated from the analogy by a paragraph break so the required passage stands alone. The weights-to-pretraining transition remains one paragraph. Six `##` headings separate prose from the preceding board’s Teaching content; these headings are organizational labels, not spoken chapter cards. Board text is carried as spoken sentences, including “Here is what pretraining builds” in place of a bare panel heading. No lesson-page or board change is part of this preparation.
-
-The loop’s repeat step remains “Then repeat. The loop runs again on the next example.” The banner is not required as a separate spoken slogan, preserving David’s earlier removal of that redundant read. Both closing lines remain stand-alone sentences. The prompt is under 500 words and self-contained.
-
-**Preparation checks**
-
-Training-only sync and `--check` passed. All eight staged uploads and the prompt match their sources; the seven JPGs decode; the six teaching boards follow page order. The prompt is 451 words. All nine required passages occur once as stand-alone source paragraphs and match the page’s wording; all page prose is preserved. The published video’s hash is unchanged. Targeted `git diff --check` passed. No generation, upload to Notebook, publication or tracker update was performed.
+Use the [How AI Learns preparation notes](../../../gemini-notebook/how-ai-learns/PREP-NOTES.md), [narration source](../../../lessons/how-ai-learns.md) and [prompt](../../../gemini-notebook/how-ai-learns/PROMPT.txt) for fresh recordings. The [registry](../../../gemini-notebook/upload-sets.json) sets the upload order. The basketball analogy leads into the loop. The model and data appear together before the three training phases, the only numbered sequence.
 
 ## Probability & Prediction
 
@@ -316,58 +250,21 @@ Prompt: `gemini-notebook/embeddings/PROMPT.txt` (under 500 words). Save the roll
 
 ## Transformer
 
-**Transformer v17 local release — 2026-11-09.** Approved combined reroll edit,
-4:26.93 (`20261109ship-transformer-v17`, displayed as 4 min). Uses roll 6 with
-roll 5's opening/transitions, the older qualified earlier-AI line, restored
-examples, and current canonical boards. The Attention/Transformation descriptions
-now use “Weighs … blends …” and “Uses …” to match narration. Queued for batch
-publication; audit and disclosed listening limits are recorded in
-`video-audit/transformer-build-v17-2026-11-09/`.
+Use the [current preparation notes](../../../gemini-notebook/transformer/PREP-NOTES.md)
+and [customization prompt](../../../gemini-notebook/transformer/PROMPT.txt).
+The upload contains [the full lesson](../../../lessons/transformer.md) and all
+seven course graphics. Save the first new take as `Prompts/transformer-reroll.mp4`.
 
-**Current sources and instructions**
+The two meaning problems lead into a running summary that can lose details.
+Allow one second after the model could miss that “it” meant the cat. Explain the
+significance of *Attention Is All You Need* and connect “it” directly to “cat”
+across eight words. Introduce attention and transformation as two steps in
+the design. Return to the specific clues before teaching word order.
 
-- Narration: `lessons/transformer.md` — current page and board teaching, with
-  explicit spoken bridges between the main ideas.
-- Prompt: `gemini-notebook/transformer/PROMPT.txt` — under 500 words; current
-  required lines and teaching guardrails. Use this verbatim list, not older kits.
-- Upload list: the Transformer entry in `gemini-notebook/upload-sets.json`.
-  Sync produces `gemini-notebook/transformer/upload/`: the Markdown and seven
-  canonical boards in lesson order, including the close.
-- Detailed beat spine, transitions, visual continuity, and incoming-roll checklist:
-  `gemini-notebook/transformer/PREP-NOTES.md` (November 9 section).
-- Boards 1 and 5 retain the approved photographs with no visible human faces;
-  upload the canonical boards. No faceless variants or post-only boards.
-
-**Teaching spine**
-
-1. Words → tokens → embeddings as starting numbers; whole words illustrate connections.
-2. Two problems: all four exact LIGHT/IT sentences and meanings. Surrounding words
-   provide clues; detailed clue explanations come on the return visit.
-3. Why earlier AI struggled: sequential reading, distant connections, the full
-   “The tired cat sat on the mat during the May rainstorm. IT soon fell asleep.”
-   example, including TIRED in any word-by-word walk.
-4. The breakthrough: 2017, eight Google researchers, the paper title, Transformer,
-   T in ChatGPT. Tokens can be processed at once; IT can use earlier CAT information.
-5. Taking in words is only the start. Introduce attention and transformation,
-   explain the IT-to-CAT arrow and number updates. Omit the fixed-weight passage.
-6. Return to the original examples: turn on → brightness; empty → not heavy;
-   IT → thirsty cat or the milk the cat drank. Mention sarcasm and idioms.
-7. Connect meaning to word order: DOG BITES MAN versus MAN BITES DOG, identical
-   tokens and starting embeddings, different events; position information and
-   DOG 1, BITES 2, MAN 3. End with the two unchanged closing lines.
-
-**Learning and production guardrails**
-
-Speak why each section follows; headings alone do not provide transitions. Give
-opening examples and their later revisit different jobs. Do not imply that parallel
-processing alone resolves meaning, that later words update an earlier token, or
-that reading retrains the model. Introduce the attention mechanism only after the
-reading comparison; the earlier paper title is fine. No fixed-weight detour,
-causal-mask lesson, query/key/value expansion, activity, or new mechanisms.
-
-Use the November 9 board layouts, titles, meanings, and banners. Do not reuse old
-highlight coordinates or camera paths: several canonical dimensions changed.
-Current workflow rules govern the edit after the new narration is reviewed.
+The [current animation review](../../../video-audit/transformer-repair-2026-12-28/REVIEW.md)
+retains the previous voice. Use the new recording to guide timing for the
+next edit. The [November recording notes](../../../video-audit/transformer-build-v17-2026-11-09/REVIEW.md)
+are historical.
 
 ## Layers
 

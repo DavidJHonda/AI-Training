@@ -32,7 +32,7 @@ The new cuts keep the existing lesson voices. The menu reader and the school rad
 
 The tracker keeps existing review choices in the same browser. Export your notes before moving to another browser or clearing site data.
 
-All 53 videos · 2 hours 40 minutes · 2,472 English cues
+All 53 videos · 2 hours 39 minutes · 2,509 English cues
 
 Checks cover playback, caption timing, the transcript controls, selected audio edits and visual comparisons. A continuous editorial watch-through remains.
 
@@ -68,20 +68,20 @@ Review complete. The eight revised videos shipped locally and are queued for bat
 
 ## Understand AI
 
-[View frames](understand-footer-visuals.html) · [Section notes](understand-ai/second/REVIEW.md)
+The opener, [How AI Learns](index.html?lesson=19&at=0), Tokens, [Transformer](index.html?lesson=22&at=0), [How AI Answers](index.html?lesson=25&at=20) and [Why Answers Vary](index.html?lesson=26&at=32) shipped locally and are queued for batch deployment. · [Compare frames](understand-numbers-visuals.html) · [Review notes](understand-ai/numbers/README.md) · [Earlier section notes](understand-ai/second/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 17 | [Understand AI](understand-ai/footer/understand-ai-opener.mp4) | 1:15 | [Transcript](transcripts/17.txt) · [VTT](understand-ai/footer/understand-ai-opener.en.vtt) |
+| 17 | [Understand AI](understand-ai/numbers/understand-ai-opener.mp4) | 1:15 | [Transcript](transcripts/17.txt) · [VTT](understand-ai/numbers/understand-ai-opener.en.vtt) |
 | 18 | [Probability & Prediction](understand-ai/footer/probability-and-prediction.mp4) | 2:21 | [Transcript](transcripts/18.txt) · [VTT](understand-ai/footer/probability-and-prediction.en.vtt) |
-| 19 | [How AI Learns](understand-ai/footer/how-ai-learns.mp4) | 3:19 | [Transcript](transcripts/19.txt) · [VTT](understand-ai/footer/how-ai-learns.en.vtt) |
-| 20 | [Tokens](understand-ai/footer/tokens.mp4) | 2:54 | [Transcript](transcripts/20.txt) · [VTT](understand-ai/footer/tokens.en.vtt) |
+| 19 | [How AI Learns](understand-ai/numbers/how-ai-learns.mp4) | 2:58 | [Transcript](transcripts/19.txt) · [VTT](understand-ai/numbers/how-ai-learns.en.vtt) |
+| 20 | [Tokens](understand-ai/numbers/tokens.mp4) | 2:50 | [Transcript](transcripts/20.txt) · [VTT](understand-ai/numbers/tokens.en.vtt) |
 | 21 | [Embeddings](understand-ai/footer/embeddings.mp4) | 3:03 | [Transcript](transcripts/21.txt) · [VTT](understand-ai/footer/embeddings.en.vtt) |
-| 22 | [Transformer](understand-ai/layout/transformer.mp4) | 4:19 | [Transcript](transcripts/22.txt) · [VTT](understand-ai/layout/transformer.en.vtt) |
+| 22 | [Transformer](understand-ai/numbers/transformer.mp4) | 3:27 | [Transcript](transcripts/22.txt) · [VTT](understand-ai/numbers/transformer.en.vtt) |
 | 23 | [Layers](understand-ai/layout/layers.mp4) | 2:56 | [Transcript](transcripts/23.txt) · [VTT](understand-ai/layout/layers.en.vtt) |
 | 24 | [Vector Space](understand-ai/vector-cut/vector-space.mp4) | 2:09 | [Transcript](transcripts/24.txt) · [VTT](understand-ai/vector-cut/vector-space.en.vtt) |
-| 25 | [How AI Answers](understand-ai/answers-cut/how-ai-answers.mp4) | 3:16 | [Transcript](transcripts/25.txt) · [VTT](understand-ai/answers-cut/how-ai-answers.en.vtt) |
-| 26 | [Why Answers Vary](understand-ai/vary-cut/why-answers-vary.mp4) | 3:02 | [Transcript](transcripts/26.txt) · [VTT](understand-ai/vary-cut/why-answers-vary.en.vtt) |
+| 25 | [How AI Answers](understand-ai/numbers/how-ai-answers.mp4) | 3:16 | [Transcript](transcripts/25.txt) · [VTT](understand-ai/numbers/how-ai-answers.en.vtt) |
+| 26 | [Why Answers Vary](understand-ai/numbers/why-answers-vary.mp4) | 3:04 | [Transcript](transcripts/26.txt) · [VTT](understand-ai/numbers/why-answers-vary.en.vtt) |
 
 ## Avoid Traps
 
@@ -135,5 +135,5 @@ Review complete. The eight revised videos shipped locally and are queued for bat
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 52 | [AI Brain Break](companions/ai-brain-break.mp4) | 2:56 | [Transcript](transcripts/52.txt) · [VTT](companions/ai-brain-break.en.vtt) |
+| 52 | [AI Brain Break](../../course-assets/ai-brain-break/ai-brain-break.mp4) · Optional in Layers | 4:20 | [Transcript](transcripts/52.txt) · [VTT](../../course-assets/ai-brain-break/ai-brain-break.en.vtt) |
 | 53 | [The Hanoi Rat Story](companions/rat-story.mp4) | 3:02 | [Transcript](transcripts/53.txt) · [VTT](companions/rat-story.en.vtt) |

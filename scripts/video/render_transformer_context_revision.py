@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Canonical Transformer context-board renderer, revision 2026-10-10.
 
-Owns the four context/example boards; reuses the editable Editorial board source.
+Owns the five context/example boards; reuses the editable Editorial board source.
 The preserved artwork is unchanged from the approved board. Other lessons and
 historical video builds are not regenerated. Run from the repository root:
 .video-venv/bin/python scripts/video/render_transformer_context_revision.py
@@ -49,7 +49,7 @@ def render_before(out):
     d.line([(end,230),(1520,230),(1520,352),(start,352),(start,450)], fill=color, width=4)
     r.arrow(d, (start,450), (row_edges[1][0]-5,450), color, 3)
     r.draw_takeaway_band(canvas, top=558, left=40, right=1560,
-                        text='Earlier AI often struggled to keep that connection, especially in longer passages.',
+                        text='What fell asleep? The cat.',
                         font=r.face('medium',r.TAKEAWAY_TEXT_SIZE))
     r.save(canvas,out)
 
@@ -58,6 +58,7 @@ def main():
     r.render_context_problems(ASSETS/'light-pair.png', ASSETS/'pronoun-pair.png', OUT/'transformer-context-problems.jpg', art_is_washed=True)
     render_before(OUT/'transformer-before-transformers.jpg')
     r.render_transformer_reads_whole_message(OUT/'transformer-how-transformer-reads.jpg')
+    r.render_attention_transformation(OUT/'transformer-attention-transformation.jpg')
     r.render_context_resolutions(ASSETS/'light-pair.png', ASSETS/'pronoun-pair.png', OUT/'transformer-resolves-meaning.jpg', art_is_washed=True)
 
 if __name__ == '__main__':

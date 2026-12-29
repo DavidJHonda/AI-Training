@@ -154,6 +154,12 @@ def art_panel(size: tuple[int, int], accent: str, kind: str) -> Image.Image:
                     arrow(draw, (x, y + 43), (x, y + 69), accent, 3)
                     draw.text((x, y + 104), token_id, font=face("bold", 29), fill=INK, anchor="mm")
         return art
+    # The original training illustrations survive in the earlier course sheets.
+    # Use their artwork windows only, independent of the current board exports.
+    if kind in TRAINING_ART:
+        sheet, x, y = TRAINING_ART[kind]
+        with Image.open(ROOT / "scripts/video/assets/how-ai-learns" / sheet) as source:
+            return source.crop((x, y, x + w, y + h))
     custom = OUT / "assets" / "card-illustrations" / f"{kind}.png"
     if custom.exists():
         image = Image.open(custom).convert("RGB")
@@ -600,7 +606,7 @@ def render_context_resolutions(light_art: Path, pronoun_art: Path, out_path: Pat
     save(canvas, out_path)
 
 
-def render_flow(title: str, steps: list[Card], takeaway: str | None, out_path: Path, loop_to: int | None = None, intro: str | None = None) -> None:
+def render_flow(title: str, steps: list[Card], takeaway: str | None, out_path: Path, loop_to: int | None = None, intro: str | None = None, *, numbered: bool = True) -> None:
     n = len(steps)
     stage_top = 127
     stage_left, stage_right = 40, 1560
@@ -636,9 +642,9 @@ def render_flow(title: str, steps: list[Card], takeaway: str | None, out_path: P
         bodies.append(lines)
     max_lines = max(len(lines) for lines in bodies)
     marker_y = art_top + art_h + 43
-    title_y = marker_y + 47
-    body_y = title_y + 58
-    body_bottom = body_y + max_lines * 41
+    title_y = marker_y + 47 if numbered else art_top + art_h + 38
+    body_y = title_y + (58 if numbered else 72)
+    body_bottom = body_y + max_lines * 41 + (0 if numbered else 38)
     loop_extra = 110 if loop_to is not None else 0
     stage_bottom = body_bottom + 38 + loop_extra
     footer_top = stage_bottom + (TAKEAWAY_GAP if takeaway else 0)
@@ -661,8 +667,9 @@ def render_flow(title: str, steps: list[Card], takeaway: str | None, out_path: P
     for a, b in zip(centers, centers[1:]):
         arrow(draw, (a + cell_w // 2 + 7, art_top + art_h // 2), (b - cell_w // 2 - 7, art_top + art_h // 2), MUTED, 4)
     for i, (center, step, lines) in enumerate(zip(centers, steps, bodies), 1):
-        draw.ellipse((center - 27, marker_y - 27, center + 27, marker_y + 27), fill=step.accent)
-        draw.text((center, marker_y), str(i), font=face("heavy", 24), fill=WHITE, anchor="mm")
+        if numbered:
+            draw.ellipse((center - 27, marker_y - 27, center + 27, marker_y + 27), fill=step.accent)
+            draw.text((center, marker_y), str(i), font=face("heavy", 24), fill=WHITE, anchor="mm")
         draw_inner_title(draw, (center, title_y), step.title, fill=step.accent, anchor="ma")
         yy = body_y
         for line in lines:
@@ -1520,7 +1527,7 @@ def render_layers_inside_illustration(source: Path, out_path: Path) -> None:
 
 def render_transformer_reads_whole_message(out_path: Path) -> None:
     """Show the revised example with CAT and the later IT highlighted."""
-    title = "How A Transformer Reads"
+    title = "How a Transformer Reads"
     stage_top = 127
     stage_h = 460
     footer_top = stage_top + stage_h + TAKEAWAY_GAP
@@ -1539,7 +1546,7 @@ def render_transformer_reads_whole_message(out_path: Path) -> None:
 
     draw.text(
         (800, 184),
-        "THE COMPLETE MESSAGE ARRIVES TOGETHER",
+        "ALL THE WORDS TOGETHER",
         font=face("heavy", 23),
         fill=BLUE,
         anchor="ma",
@@ -1590,7 +1597,7 @@ def render_transformer_reads_whole_message(out_path: Path) -> None:
         top=footer_top,
         left=40,
         right=1560,
-        text="IT can draw on CAT, even across several words.",
+        text="The Transformer can connect “it” directly to “cat,” even with eight words in between.",
         font=face("medium", TAKEAWAY_TEXT_SIZE),
     )
     save(canvas, out_path)
@@ -1614,8 +1621,8 @@ def render_attention_transformation(out_path: Path) -> None:
     draw_board_title(draw, title)
 
     cards = (
-        (40, BLUE, "Attention", "Weighs information from relevant words and blends it into the token’s numbers."),
-        (40 + card_w + gutter, TEAL, "Transformation", "Uses learned patterns to further process those numbers."),
+        (40, BLUE, "Attention", "Weighs clues from other words and mixes them into the numbers for “it.”"),
+        (40 + card_w + gutter, TEAL, "Transformation", "Uses patterns learned during training to refine those numbers."),
     )
     body_font = face("medium", 29)
 
@@ -1686,7 +1693,7 @@ def render_attention_transformation(out_path: Path) -> None:
                 draw.rounded_rectangle((x, baseline - bar_h, x + 14, baseline), radius=7, fill=final_colors[i])
             arrow(draw, (left + 370, card_top + 184), (left + 445, card_top + 184), MUTED, 3)
             draw.text((raw_x + 70, card_top + 259), "IT after attention", font=face("medium", 22), fill=MUTED, anchor="ma")
-            draw.text((final_x + 70, card_top + 259), "IT with context", font=face("heavy", 22), fill=TEAL, anchor="ma")
+            draw.text((final_x + 70, card_top + 259), "IT after transformation", font=face("heavy", 22), fill=TEAL, anchor="ma")
 
         draw_inner_title(draw, (left + 34, card_top + art_h + 32), card_title, fill=accent, anchor="la")
         lines = wrap(draw, body, body_font, card_w - 68)
@@ -3075,18 +3082,33 @@ def render_training_phases(output_dir: Path) -> None:
     )
 
 
+TRAINING_ART = {
+    "training-guess": ("loop-art.jpg", 80, 251),
+    "training-check": ("loop-art.jpg", 571, 251),
+    "training-nudge": ("loop-art.jpg", 1062, 251),
+    "training-setup-system": ("model-data-art.jpg", 40, 127),
+    "training-gather-data": ("model-data-art.jpg", 816, 127),
+}
+
+
+def render_training_intro(loop_path: Path, needs_path: Path) -> None:
+    """Reserve numbering for phases. The repeating loop uses arrows."""
+    render_flow("The Training Loop", [
+        Card("Guess", "The model predicts the next word. It guesses cloud.", PURPLE, "training-guess", bold_word="cloud"),
+        Card("Check", "The training example says jelly. The system checks the prediction against that word.", BLUE, "training-check", bold_word="jelly"),
+        Card("Adjust", "Training adjusts the model’s numbers to make jelly more likely here.", TEAL, "training-nudge", bold_word="jelly"),
+    ], "The loop repeats with more examples. The model learns patterns.", loop_path,
+        loop_to=0, intro="What comes next in “Peanut butter and ___”?", numbered=False)
+    render_cards("What AI Needs to Learn", [
+        Card("A Model", "Engineers give the model’s internal numbers starting values. These numbers are called weights. Training adjusts them.", PURPLE, "training-setup-system"),
+        Card("Training Data", "Examples can come from books, websites, conversations, and code. Some models also learn from images, audio, and video.", BLUE, "training-gather-data"),
+    ], None, needs_path)
+
+
 def render_training_boards() -> None:
     """Render only Training, without removing or rebuilding any other lesson."""
-    render_flow("The Training Loop", [
-        Card("Guess", "Given ‘Peanut butter and ___,’ the model guesses cloud.", PURPLE, "training-guess", bold_word="cloud"),
-        Card("Check", "The example says jelly. Compare the guess with that word.", BLUE, "training-check", bold_word="jelly"),
-        Card("Adjust", "Adjust the model’s internal numbers to make jelly more likely in this situation.", TEAL, "training-nudge", bold_word="jelly"),
-    ], "Repeat with more examples. The patterns build.", board_path("how-ai-learns", "01-training-loop.jpg"),
-        loop_to=0, intro="Training example: “Peanut butter and jelly.”")
-    render_cards("Before Training Starts", [
-        Card("Set Up the System", "Engineers design the model and give its internal numbers starting values. Training will adjust those numbers as the model learns.", PURPLE, "training-setup-system"),
-        Card("Gather the Data", "Teams collect books, websites, conversations, code, images, audio, and video. This becomes the curriculum.", BLUE, "training-gather-data"),
-    ], None, board_path("how-ai-learns", "02-before-training.jpg"))
+    render_training_intro(board_path("how-ai-learns", "01-training-loop.jpg"),
+                          board_path("how-ai-learns", "02-before-training.jpg"))
     render_training_phases(board_path("how-ai-learns", ""))
     for canonical, review in (("pretraining", "03-pretraining"), ("instruction-tuning", "04-instruction-tuning"), ("preference-tuning", "05-preference-tuning")):
         shutil.copyfile(board_path("how-ai-learns", f"how-ai-learns-{canonical}.jpg"), board_path("how-ai-learns", f"{review}.jpg"))

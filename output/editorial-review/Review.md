@@ -498,15 +498,11 @@ Move from lists of desirable habits to a chance to practice one. Let Maya finish
 
 ## Companions
 
-These two clips have separate jobs. One is a deliberately false quiz setup in Layers. The other is an optional illustrated expansion in Where Will AI Land? Their departures from the main style are useful.
+Both companions are optional. Their different visual styles give students a change of pace.
 
 ### 52 · [AI Brain Break](../../course-assets/ai-brain-break/ai-brain-break.mp4) · 4:20
 
-**Teaching point · 0:01** The lesson page frames the seven claims as deliberately false. A student opening the clip alone sees “The truth about tokens.” Put “Brain break • Spot seven false claims” inside the opening and return to the quiz at the end.
-
-**Try a trim · 3:32–3:43** Trim the recap about snacks and hearing before the pasta joke. Preserve all seven setups so the quiz still works. Keep the exaggerated delivery of certainty. It serves the exercise.
-
-**Visual direction · 2:21** Let this companion keep its illustrated spoof style. A small running count would link each new premise to the exercise without interrupting the joke.
+**Decision** Keep the original comedy video in Layers. The introduction tells students every explanation is wrong. The quiz has been removed, and students can go straight to Vector Space. [Open in tracker](index.html?lesson=52&at=0).
 
 ### 53 · [The Hanoi Rat Story](../../course-assets/where-will-ai-land/rat-story/rat-story.mp4) · 4:28
 

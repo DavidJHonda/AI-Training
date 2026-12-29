@@ -7,6 +7,7 @@ const root = path.join(__dirname, '..');
 function loadCourse(html) {
   const React = {
     Component: class {}, Fragment: 'fragment',
+    useId: () => 'test-id',
     createElement(type, props, ...children) {
       return { type, props: { ...props, children: children.length === 1 ? children[0] : children } };
     },

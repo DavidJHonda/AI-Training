@@ -59,6 +59,9 @@ const lessons = {
         assert.match(await sample.innerText(), /The AI tells you, based on what it learned, “Three hours\.”/);
         const checks=page.getByRole('button',{name:/^Mark step [0-9]+ (incomplete|complete)$/});assert.equal(await checks.count(),4);await checks.first().click();assert.equal(await checks.first().getAttribute('aria-pressed'),'true');await checks.first().click();assert.equal(await checks.first().getAttribute('aria-pressed'),'false');
       } else if(id==='documenttrap') {
+        assert.deepEqual(await page.locator('.lesson-closing-board > .welcome-opening-board-text p').allTextContents(),[
+          'Uploaded doesn’t mean fully read.', 'Check the original before you rely on the answer.'
+        ]);
         assert.equal(await page.locator('[data-phone-reading-board="documentFlow"]').count(),0);
         assert.deepEqual(await page.locator('[data-phone-reading-board="documentMoves"] .phone-reading-mobile h4').allTextContents(),['Name the Section','Ask One Thing','Share What Matters','Ask for the Quote']);
         assert.equal(await page.locator('[data-phone-reading-board="documentMoves"] .phone-reading-mobile').locator('.phone-reading-number, ol').count(),0);

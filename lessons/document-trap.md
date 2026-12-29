@@ -62,10 +62,10 @@ Make the right passages easier to find.
 
 ## Beyond the Rulebook
 
-This trap doesn’t stay in basketball. Apartment leases, employment contracts, insurance policies, and financial-aid letters can all contain conditions or exceptions that change the answer.
+One condition in a lease, an employment contract, an insurance policy, or a financial aid letter can change the answer.
 
 ## Closing Message
 
 Uploaded doesn’t mean fully read.
 
-Ask for the rule and any exceptions.
+Check the original before you rely on the answer.

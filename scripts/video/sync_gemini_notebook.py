@@ -8,7 +8,7 @@ in lessons/ and course-assets/; Prompts/ holds raw rolls and review candidates.
 
 Usage:
   .video-venv/bin/python scripts/video/sync_gemini_notebook.py
-  .video-venv/bin/python scripts/video/sync_gemini_notebook.py --lesson fake-trap
+  .video-venv/bin/python scripts/video/sync_gemini_notebook.py --lesson hallucination
   .video-venv/bin/python scripts/video/sync_gemini_notebook.py --check
 """
 from pathlib import Path

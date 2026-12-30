@@ -1,0 +1,64 @@
+"""Register only the voyage cut. Keep notes, prior movies and all other entries intact."""
+from voyage import *
+from tracker import sheet
+import html
+def put(path,s):
+ new=w/('new-'+path.name);new.write_text(s);new.replace(path)
+def register():
+ m=json.loads((D/'manifest.json').read_text())
+ assert m['sha256']==sha(movie) and m['captions']==sha(webvtt) and m['source']==sha(source)
+ a=E/'index.html';s=a.read_text()
+ raw=s.split('cuts}=',1)[1].splitlines()[0][:-1]
+ payload=json.loads(raw)
+ entry=payload['films'][34]
+ assert entry['i']==35 and entry['layoutVersion'] in (meta['sha256'][:12],m['sha256'][:12])
+ previous=str(source.relative_to(E))
+ now=str(movie.relative_to(E))
+ if entry['src']==previous:
+  (w/'previous-entry.json').write_text(json.dumps(entry))
+  entry['beforeVoyage']={k:entry[k] for k in ('src','length','layoutVersion','reviewKey','editLog','jumps','timeline','revised')}
+ assert entry['beforeVoyage']['src']==previous
+ msg='Watch the same street change as the optimist and worrier imagine the future. An antique chart unfolds, a serpent takes shape in ink and a ship finds an unexpected coast. The three questions lead into the usual two-line close.'
+ jumps=[[0,'Compass'],[7.4,'Two futures'],[27.9,'Antique chart'],[36.5,'Sea serpent'],[48.1,'Storm'],[53,'Clear sailing'],[61.2,'Into the fog'],[73.3,'New coastline'],[86.8,'Three questions'],[104.25,'Closing']]
+ length=clock(round(m['seconds']))
+ key=m['sha256'][:12]
+ entry.update(src=now,installedReview=previous,oldLength='2:10',length=length,layoutVersion=key,
+  previousReviewKey='futureStyleDone',reviewKey='voyage35Done',revised=msg,jumps=jumps,proofTimes=[2.4,4.9,13,19,43.3,57,71.9,101.6,107.9],poster=pic(movie,1.2,784),pic=pic(movie,71.9,384),snapshotTime=71.9,
+  vtt=webvtt.read_text(),captionLines=[[0,m['seconds'],1]],timeline=[[x,y,0] for x,y in cuts],
+  editLog=[[at(x),x,'Cut',y-x,previous] for x,y in cuts])
+ line=json.dumps(payload,ensure_ascii=False)
+ assert '</script>' not in line.lower()
+ updated=s.replace(raw,line,1)
+ assert json.loads(updated.split('cuts}=',1)[1].splitlines()[0][:-1])==payload
+ text='Be Smarter Than the Tool   /   Navigate the Future   /   Navigate the Future\n\n'+'\n\n'.join(f'{clock(x)}   {t}' for x,y,t in rows(webvtt))+'\n'
+ root=f'index.html?lesson=35&amp;revision={key}&amp;at='
+ path=E/sheet
+ doc=path.read_text()
+ start=doc.index('<section id="lesson-35">')
+ stop=doc.index('</section>',start)
+ section=[f'<section id="lesson-35"><nav><a href="#">↑ All nine</a><a href="{root}0">Review from the start ↗</a></nav>',f'<h2>35 · Navigate the Future</h2><strong>2:10 → {length}</strong>',f'<p>{html.escape(msg)}</p>']
+ for before,after in [(9.095,2.4),(18.695,12),(24.695,18),(48.695,42),(63.9,51.3),(69,57),(83.8,71.8),(92.1,80.1),(124.8,107.8)]:
+  section.append(f'<div class="pair"><a href="{previous}#t={before}">Earlier · {clock(before)}<img alt="Previous opener" src="{pic(source,before)}"></a>\n<a href="{root}{after}">Review · {clock(after)}<img alt="New opener" src="{pic(movie,after)}"></a></div>')
+ comp=doc[:start]+'\n'.join(section)+doc[stop:]
+ info=E/'Review-cuts.md';md=info.read_text()
+ md,n=re.subn(r'^\| 35 \| .*$',f"| 35 | [Navigate the Future]({now}) | {length} | [Transcript](transcripts/35.txt) · [VTT]({webvtt.relative_to(E)}) |",md,flags=re.M);assert n==1
+ total=sum(int(d['length'].split(':')[0])*60+int(d['length'].split(':')[1]) for d in payload['films'])
+ cnt=sum(d['vtt'].count('-->') for d in payload['films'])
+ md=re.sub('All 53 videos · .*',f'All 53 videos · {total//3600} hours {round(total%3600/60)} minutes · {cnt:,} English cues',md)
+ notes=B/'REVIEW.md';intro=notes.read_text()
+ duration=clock(round(m['seconds']+sum(x['seconds'] for x in json.loads((B/'manifest.json').read_text())[1:])))
+ intro=intro[:intro.index('\n\n',intro.index('[Start with the opener]'))]+f"""
+
+The nine review cuts now run {duration}. Earlier drafts and course copies remain available.
+
+**[Navigate the Future](../../index.html?lesson=35&revision={key}&at=0)** · {length}
+
+{msg}
+
+[Previous opener · 2:10](navigate-the-future-opener.mp4) · [Edit and review notes](voyage/REVIEW.md)
+
+"""+intro[intro.index('**[Loudest Voices]'):]
+ assert a.read_text()==s
+ for p,v in [(path,comp),(info,md),(notes,intro),(E/'transcripts/35.txt',text),(a,updated)]:put(p,v)
+ print(key,length,duration,cnt)
+if __name__=='__main__':register()

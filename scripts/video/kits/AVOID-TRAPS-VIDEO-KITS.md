@@ -25,7 +25,7 @@ The source lists and reserved-narration directions below document previous produ
 
 ## Current Flattery lesson
 
-Flattery Trap is standalone again (2026-11-02). Current source: `lessons/flattery-trap.md`; active uploads and instructions: `gemini-notebook/flattery-trap/`. Four teaching boards plus the restored two-part Flattery close and narration Markdown make six uploads. Engagement, slope, infinite scroll, and company incentives are removed. Preserve the reviewer ratings and RLHF explanation and the three feedback examples. The page retains all five feedback lab steps and ends the lab with a decision grounded in the student’s work. Historical merged videos remain source material; v21 shipped locally on November 13, 2026 (4:16.60, cache key `20261113ship21`). The registry and lesson-owned PREP-NOTES.md supersede historical production notes below.
+Use the [spoken script](../../../lessons/flattery-trap-video.md) and five visual references for three full takes of the current animation. Follow the [Flattery Trap recording notes](../../../gemini-notebook/flattery-trap/PREP-NOTES.md). The [on-page reading](../../../lessons/flattery-trap.md) has more detail about training and saved instructions. Keep the existing animation, including the two separate Gatsby responses, and time it to one continuous voice.
 
 ## Scene plan for review
 
@@ -34,12 +34,12 @@ Flattery Trap is standalone again (2026-11-02). Current source: `lessons/flatter
 | Opener | Normal-looking failures → rip-current analogy → three groups of traps → close |
 | Hallucination | Drawn chat → fabricated study reveal → definition scene → four explanations → uninterrupted pizza/Reddit example → checking mindset → three source-check steps applied to both examples → exact close |
 | Training Bias | Cow/grass shortcut → three distortions → three questions → historical wrong-answer chat and current-source correction → RAG → close |
-| Document Trap | Tournament exception → split/search/load → RAG → four retrieval moves applied to the rulebook → close |
+| Document Trap | Tournament exception → the passages AI sees → revised question → four tips → conditions in other documents → check the original |
 | Trust Trap | High-stakes trust question → Mom and chatbot give college advice → which answer to trust and why → why AI feels like somebody → talk important decisions through with people who know you → close |
-| Flattery Trap | Gatsby feedback comparison → human-feedback training → brief historical sycophancy failure → five demonstrated feedback moves with explanations and limits → close |
+| Flattery Trap | Gatsby feedback comparison → sycophancy and the gag gift → how human preferences influence training → share your opinion last, ask for the gaps, use a rubric → close |
 | Engagement Trap | Slope question, two endings → infinite scroll removes a decision → Meta settlement restores limits and pauses → deliberate stopping in AI chat → close |
 | Support Trap | Sister versus chatbot at lunch → venting, preparation followed by action, and danger needing a person → content note and Sophie story → urgent human-help actions → close |
-| Fake Trap | School-closure clip → harmless versus harmful fakes → four motives → detector limits → three source checks applied to the school-closure clip → help if targeted → close |
+| Fake Trap | Two ways to get fooled → emotions and detectors → three checks → group chat challenge → help if targeted → close |
 
 ## Opener
 
@@ -88,9 +88,9 @@ Rebuilt to the 2026-09-10 materials spec on 2026-09-18 (Board sections with teac
 
 ## Document Trap
 
-Fresh full reroll prepared 2026-11-12. Use one narrator, including the student’s question and the quoted AI answer. Review the new take for a consistent voice from the basketball opening through the close.
+Use the current review cut for the rulebook story with a natural break before the six-foul answer. Use “Here are four tips for working with long documents” and speak each tip number with its title. Keep the lease, contract and aid letter visible together through “One condition can change the answer.”
 
-Follow the 200-page rulebook story through the five-foul regular-season rule and six-foul tournament exception. Explain why a long-file search may miss a passage. Speak the revised tournament question, answer it, teach all four tips, and finish on “Uploaded doesn’t mean fully read.” followed by “Ask for the rule and any exceptions.”
+Follow the 200-page rulebook story through the five-foul regular-season rule and six-foul tournament exception. Explain why a long-file search may miss a passage. Speak the revised tournament question, answer it, teach all four tips, and finish on “Uploaded doesn’t mean fully read.” followed by “Check the original before you rely on the answer.”
 
 Upload the [ready sources](../../../gemini-notebook/document-trap/upload/) into a fresh notebook and paste the [prompt](../../../gemini-notebook/document-trap/PROMPT.txt) into video customization. The sources are the lesson Markdown, the faceless **An Incomplete Answer** board, **Four Tips for Working with Long Documents**, and the closing board. In the edit, use the [illustrated opening board](../../../course-assets/document-trap/document-trap-uploaded.jpg) in place of the faceless version. The [upload checklist](../../../gemini-notebook/document-trap/README.txt) gives the raw-roll filename.
 
@@ -142,17 +142,20 @@ The November 13 full-video kit uses the approved lunch comparison, “What Can A
 - [Customization prompt](../../../gemini-notebook/support-trap/PROMPT.txt)
 - [Source mapping, narration review, and editing handoff](../../../gemini-notebook/support-trap/PREP-NOTES.md)
 
-## Fake Trap
+## Fake Trap (retired)
 
-The November 13 kit follows the revised school-closure example from the student’s two “Your call” responses through the check for a current announcement. Keep the four motives together, read the new Context questions, and give the reporting instructions from “Fakes about you.” The group-chat decision follows the photo rounds on the course page.
+This kit is archived. The original recording instructions below apply only to the previous course.
 
-- [Five-file upload list and save instructions](../../../gemini-notebook/fake-trap/README.txt)
+Use the [spoken script](../../../lessons/fake-trap-video.md) and [recording notes](../../../gemini-notebook/fake-trap/PREP-NOTES.md) for three full English Explainer takes in a fresh notebook. Keep one female narrator throughout. Retain the current animation and adjust its timing to the selected recording.
+
+Use the two practical questions from the lesson. Introduce the principal’s clip only after all three checks. Give students time to answer, then compare March 8–12 with March 1–5. Include what to say to a trusted adult and the complete reporting precautions. Keep sensitive scenes text only.
+
+- [Three-file upload list and save instructions](../../../gemini-notebook/fake-trap/README.txt)
 - [NotebookLM customization prompt](../../../gemini-notebook/fake-trap/PROMPT.txt)
-- [Illustrated opening board for the edit](../../../course-assets/fake-trap/fake-trap-comparison.jpg) replaces the text-only upload. Use the current card positions when adding highlights.
 
 ## Provenance, cleanup, and post-production
 
-- `scripts/video/kits/AVOID-TRAPS-SOURCE-MANIFEST.json` records the exact lesson asset, hashes, dimensions, upload status, and prompt word count. Current JPG originals are copied byte-for-byte; Fake Trap's reasons PNG is converted to a high-quality JPG at its original dimensions. Closing text comes directly from `index.html`'s `CLOSE_BOARDS`.
+- `scripts/video/kits/AVOID-TRAPS-SOURCE-MANIFEST.json` records the exact lesson asset, hashes, dimensions, upload status, and prompt word count. For Fake Trap, use the current upload manifest for the two retained JPGs. Closing text comes directly from `index.html`'s `CLOSE_BOARDS`.
 - Use the current lesson boards in `course-assets/` and current Markdown in `lessons/`. Remove superseded materials within owner-authorized cleanup scope; do not create archive copies. Historical move records in the source manifest describe removed files, not available upload sources. The old `prepare_avoid_traps_kits.py` workflow is retired because its source mappings and archive behavior are obsolete.
 - Markdown includes the teaching inside boards as text. Regenerating a plain DOM export alone may omit that text or collapse list formatting; check it against the actual board before replacing these reviewed files.
 - In post, insert the exact withheld face boards and replace native Notebook highlights. Highlight complete cards, bubbles, or banners at their true boundaries; subsection highlights inherit the containing box's full horizontal bounds. Use the element's locked accent, protect all text, and maintain balanced vertical clearance.

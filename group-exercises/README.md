@@ -274,7 +274,7 @@ coverage, shared question references, and local destinations.
 ## Shared assets and compatibility
 
 - `what-is-ai/` contains Be the Last Person Standing, its 30 pictures, and their
-  source and generation notes. The Fake Trap individual activity also reads the
+  source and generation notes. The Why Learn AI? individual activity also reads the
   pictures from this folder. Keep one copy for both uses. The existing
   `fake-trap-try-*` filenames preserve the image-pair mapping.
 - `does-ai-think/` and `in-your-hands/` contain the activity pages, pictures, and

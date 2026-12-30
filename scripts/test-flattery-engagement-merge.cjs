@@ -45,7 +45,7 @@ const server = http.createServer((req,res) => {
     await page.goto(url,{waitUntil:'domcontentloaded'});
     await page.getByRole('heading',{name:'Flattery Trap',level:1,exact:true}).waitFor();
     await page.waitForFunction(()=>JSON.parse(localStorage.getItem('llm-explorer-progress')).activeSection==='flattery');
-    assert.deepEqual(await page.evaluate(()=>window.validate()),{errors:[],warnings:[],sectionCount:57});
+    assert.deepEqual(await page.evaluate(()=>window.validate()),{errors:[],warnings:[],sectionCount:56});
     assert.equal(await page.locator('video source').getAttribute('src'),'course-assets/flattery-trap/flattery-trap.mp4?v=20261113ship21');
     await page.getByRole('button',{name:'Read the lesson',exact:true}).click();
     assert.equal(await page.getByRole('button',{name:/^Mark step \d complete$/}).count(),5);

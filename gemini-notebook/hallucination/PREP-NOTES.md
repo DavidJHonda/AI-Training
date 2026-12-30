@@ -1,21 +1,16 @@
-# Hallucination video prep
+# Hallucination
 
-## Short narration pickup
+## Full lesson · David
 
-The local v21 edit already removes the four-part-process clause, the repeated Stanford fabrication line, and the aside about misreading a real source. The opener still delivers “The study does not exist.”
+Use a fresh NotebookLM notebook with just the five files in [upload](upload/). Choose an English Video Overview (Explainer) and paste [PROMPT.txt](PROMPT.txt) into the customization field. Keep the full recording in [Prompts](../../Prompts/) as `hallucination-reroll.mp4`. Use the next free suffix for additional takes.
 
-Record this passage in the lesson narrator’s voice and pace, with a little silence at each end.
+## Narration repairs · Codex
 
-> AI companies are working to reduce hallucinations. In one third-party study, the AI tools tested were about half as likely to hallucinate on the study’s questions in 2026 as they were in 2024.
+After listening to the full recording, compare it with the requested lines. Keep continuous reads wherever possible. For a missing explanation, use only the relevant passage from [reasons](pickups/reasons.txt) or [checks](pickups/checks.txt) in a separate notebook with the [pickup prompt](pickups/PROMPT.txt). Match the voice and pace. Save new takes separately from David’s recordings. Keep these files out of the full-lesson notebook.
 
-In v21, insert the pickup just after the narrator finishes explaining why next-token prediction cannot establish that a claim is true (about 1:55). Resume at “Since hallucinations sound exactly like normal answers…” and use the existing noticing line to lead into **Suspect a Hallucination?** The intervening sentence introducing a three-step graphic can be cut there. Use the spoken cues for the final edit.
+## Edit
 
-## Board changes
-
-- At the opening exchange, show **Nothing Sounds Wrong** with its illustrated You and AI cards. Reveal the banner beneath both cards on “The study does not exist.”
-- Use **Suspect a Hallucination?** as the checking board in all its appearances. Align highlights with Notice the Claim, Find the Source, and Check the Match.
-- Compare the pickup with the surrounding narration for voice, pacing, and continuity. If using a full roll, verify the study comparison stays specific to the tools and questions tested, and that the four reasons are described as reasons.
-
-## Full-roll materials
-
-Upload all five files in `upload/` to NotebookLM and paste `PROMPT.txt` into video customization. The bundle contains the lesson Markdown, the illustrated opener, the four-reasons board, the retitled checking board, and the closing board. The full roll can also supply the pickup. Save it as `Prompts/hallucination-reroll.mp4` or the next unused numbered filename.
+- Keep the approved tracker opening through the explanation of academic writing unless the new voice needs a longer continuous take. Display the playlist offer as spoken. Allow one second from the last syllable to the reveal, including any recorded silence.
+- Ask why the answer is easy to trust. At the next question, introduce three reasons once. Show one circled number at a time. Build the sentence up to 18% and show the absence of evidence. “Probable does not equal true” is the takeaway. Leave the reading’s historical comparison out of the narration.
+- Start a new set of three numbers for the checks. Show the student’s full prompt. Open a sample article, search for 18%, then read what it actually covers. A failed text search alone can miss equivalent wording. Return to the claim and stamp it UNVERIFIED.
+- Keep both closing lines and the silent course outro. Align the animation, captions, transcript and tracker chapter times to the chosen recording. Review before shipping.

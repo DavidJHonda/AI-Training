@@ -66,6 +66,8 @@ AI might give you a broken link or a real article about music. Open the source a
 
 In this example, the study is invented. In a real search, coming up empty leaves the claim unverified. It could still be true. If you can’t verify the claim, don’t use it as a fact.
 
+The same check works for a clip that keeps showing up in your feed. Find the original and check the date. A real clip can have a misleading caption, and ten reposts can all come from one source.
+
 ## Closing Message
 
 Hallucinations sound like every other AI answer.

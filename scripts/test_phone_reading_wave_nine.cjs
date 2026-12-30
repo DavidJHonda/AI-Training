@@ -67,6 +67,14 @@ const lessons = {
         assert.deepEqual(await page.locator('.doubling-answer .doubling-total').allTextContents(),['8','512','32,768']);assert.ok((await page.locator('#main-content').innerText()).includes('A picture of the pace, not a prediction.'));
         await page.getByRole('button',{name:'Play again',exact:true}).click();assert.equal(await page.locator('#doubling-guess-2027').inputValue(),'');
       } else if(id==='bigdownside') {
+        const fakePhoto = page.locator('.activity-scenario').filter({hasText:'vandalizing the school'});
+        const help = page.getByText('If someone creates a fake about you, tell an adult you trust and ask for help reporting it. You don’t have to handle it alone.', {exact:true});
+        assert.equal(await help.count(), 0);
+        for (const choice of ['Hard to Control', 'AI Can Miss the Intent', 'Bad Actors Cause Harm']) {
+          await fakePhoto.getByRole('button', {name:choice,exact:true}).click();
+          assert.equal(await help.count(), 1);
+          assert.ok(await fakePhoto.getByRole('status').getByText(/You don’t have to handle it alone/).isVisible());
+        }
         const layers=await page.locator('[data-phone-reading-board="downsideLayers"] .phone-reading-mobile').innerText();for(const phrase of ['Train for Safety','Screen for Harm','Limit What AI Can Do','sending money or deleting files.'])assert.ok(layers.includes(phrase),phrase);
         const voice=page.locator('[data-phone-reading-board="downsideVoice"] .phone-reading-mobile');assert.deepEqual(await voice.locator('h4').allTextContents(),['1Voice Clip','2Voice Cloned','3Fake Call']);assert.equal(await voice.locator('.phone-nine-arrow').count(),2);assert.equal(await voice.locator('.phone-reading-takeaway').innerText(),'Hang up. Call the person on the real number you already have.');
         const cyber=page.locator('[data-phone-reading-board="downsideCyberattack"] .phone-reading-mobile');assert.deepEqual(await cyber.locator('h4').allTextContents(),['Assignment','Boundary Crossed','Harm']);assert.equal(await cyber.locator('.phone-nine-arrow').count(),2);for(const phrase of ['unauthorized ways to communicate','Hugging Face, an AI platform','private information.'])assert.ok((await cyber.innerText()).includes(phrase),phrase);

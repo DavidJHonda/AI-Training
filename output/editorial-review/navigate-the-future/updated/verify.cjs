@@ -1,0 +1,81 @@
+// Isolated profiles. The user's local review choices are never opened.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('path'),fs=require('fs');
+const base='http://127.0.0.1:18974/output/editorial-review/';
+const scratch=path.resolve(__dirname,'../../../../tmp/nav-revision');
+const raw=fs.readFileSync(path.resolve(__dirname,'../../index.html'),'utf8').split('cuts}=')[1].split('\n')[0];
+const records=JSON.parse(raw.slice(0,-1)).films.filter(d=>d.futureReview);
+assert.equal(records.length,9);
+const spoken=i=>records.find(d=>d.i===i).vtt.replace(/^.*-->.*$/gm,"").replace(/\s+/g,' ');
+assert.match(spoken(39),/read a restaurant menu aloud, and analyze data to prepare for a flood/);
+assert.match(spoken(41),/Fourth, it checks the result/);
+assert.match(spoken(43),/rough example/);
+async function check(browser,width){
+ const page=await browser.newPage({viewport:{width,height:860},hasTouch:width===390,isMobile:width===390});
+ const issues=[];page.on('pageerror',e=>{issues.push(e.message);console.error(e.message)});
+ page.setDefaultTimeout(25000);
+ await page.addInitScript(saved=>{
+  if(!localStorage.getItem('bsttt.localReview.24ca5019')) localStorage.setItem('bsttt.localReview.24ca5019',JSON.stringify(saved));
+ },Object.fromEntries(records.map(d=>[d.i,{text:'Earlier note '+d.i,[d.previousReviewKey]:true}])));
+ await page.goto(base+'index.html?lesson=35&revision=future&at=11');
+ const v=page.locator('#player');
+ await page.waitForFunction(()=>document.querySelector('#player').currentTime===11);
+ await page.click('#showAll');
+ assert.equal(/Navigate the Future review · 9 videos/i.test(await page.innerText('#overview')),records.every(d=>d.spaceReview));
+ await page.click('#close');
+ for(const d of records){
+  await page.selectOption('#pick',String(d.i));
+  await page.waitForFunction(hash=>{const v=document.querySelector('#player');return v.currentSrc.includes('/navigate-the-future/updated/')&&v.currentSrc.endsWith(hash)&&v.readyState>=2},d.layoutVersion);
+  console.log(width,d.title);
+  assert.equal(await page.isVisible('#warning'),false);
+  assert.match(await page.innerText('#sourceLabel'),/Navigate the Future review/);
+  for(const rel of [d.previous,d.installedReview,'transcripts/'+d.i+'.txt']){
+   const res=await page.request.get(new URL(rel,base).href,{headers:{Range:'bytes=0-32'}});
+   assert.ok(res.ok(),rel+' '+res.status());await res.dispose();
+  }
+  assert.equal(await page.inputValue('#personal'),'Earlier note '+d.i);
+  assert.equal(await page.isChecked('#done'),false);
+  assert.match(await page.innerText('#updates'),d.spaceReview?/What changed in this cut/i:d.queued?/Queued for batch deployment/i:/Published and verified/i);
+  assert.ok((await page.getAttribute('#direct','href')).includes('/navigate-the-future/updated/'));
+  assert.equal(await page.locator('#spoken .line').count(),d.vtt.split('-->').length-1);
+  await v.evaluate(v=>{v.muted=true;v.textTracks[0].mode='showing'});
+  await page.waitForFunction(n=>document.querySelector('#player').textTracks[0].cues?.length===n,d.vtt.split('-->').length-1);
+  const jumps=page.locator('#updates > .jumps .jump');assert.equal(await jumps.count(),d.jumps.length);
+  for(const [index,[t]] of d.jumps.entries()){
+   await jumps.nth(index).evaluate(el=>el.click());
+   await page.waitForFunction(t=>{const v=document.querySelector('#player');return !v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)<.05},t);
+  }
+  for(const t of d.proofTimes){
+   await v.evaluate((v,t)=>{v.currentTime=t-.23;return v.play()},t);
+   await page.waitForFunction(t=>document.querySelector('#player').currentTime>=t,t);
+   await v.evaluate(v=>v.pause());
+   await page.waitForTimeout(260);
+   assert.equal(await v.evaluate(v=>v.classList.contains('caption-room')),true);
+   await v.screenshot({path:path.join(scratch,d.i+'-'+t+'-'+width+'.jpg'),quality:94});
+  }
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  if(width===390){
+   await v.evaluate(v=>v.textTracks[0].mode='hidden');
+   await page.waitForFunction(()=>!document.querySelector('#player').classList.contains('caption-room'));
+   const dim=await v.boundingBox();assert.ok(dim.height-dim.width*9/16>53);
+   if(d.i===41)await v.screenshot({path:path.join(scratch,'mobile-off.jpg'),quality:94});
+  }
+  await page.locator('#read summary').click();
+  await page.locator('#spoken .line').nth(1).click();
+  await page.waitForFunction(()=>!document.querySelector('#player').paused);
+  await v.evaluate(v=>v.pause());
+  await page.locator('#read summary').click();
+  await page.check('#done');
+ }
+ await page.reload();
+ for(const d of records){
+   await page.selectOption('#pick',String(d.i));assert.equal(await page.isChecked('#done'),true);
+   assert.equal(await page.inputValue('#personal'),'Earlier note '+d.i);
+ }
+ await page.goto(base+'navigate-the-future-updated-visuals.html');
+ await page.waitForFunction(()=>document.images.length===78&&document.querySelectorAll("#lesson-36 img").length===18&&document.querySelectorAll("#lesson-35 img").length===18&&[...document.images].every(img=>img.naturalWidth));
+ assert.equal(await page.locator('section').count(),9);
+ await page.locator('#lesson-35 .pair a:nth-child(2)').first().click();
+ await page.waitForFunction(()=>document.querySelector('#player')?.currentTime===2.4);
+ assert.deepEqual(issues,[]);console.log('Passed',width);await page.close();
+}
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});try{await Promise.all([390,1366].map(w=>check(browser,w)))}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

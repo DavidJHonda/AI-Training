@@ -72,8 +72,8 @@ Keep production directions in the prompt and spoken teaching in the Markdown.
 Each lesson needs four things before its first roll: one Markdown file in `lessons/`,
 the upload JPGs, an editable `gemini-notebook/<slug>/PROMPT.txt`, and an entry in
 `gemini-notebook/upload-sets.json`. Keep lesson-specific prep notes beside the prompt.
-The reference kit is Fake Trap: `lessons/fake-trap.md`, `gemini-notebook/fake-trap/PROMPT.txt`,
-and its registry entry. Where's the Line? is the same recipe on a lesson with no face boards.
+See the Flattery Trap [recording notes](../../gemini-notebook/flattery-trap/PREP-NOTES.md), [script](../../lessons/flattery-trap-video.md), [prompt](../../gemini-notebook/flattery-trap/PROMPT.txt)
+and registry entry for a full narration reroll. Where's the Line? is an example with no face boards.
 
 1. **Read the current page in `index.html`.** List every board the lesson references in
    `course-assets/<lesson>/`, note which show visible faces or photo-realistic people, and
@@ -247,6 +247,9 @@ rolls, active candidates, or source bundles automatically. Do not recreate archi
 Use the registry’s exact path. Work Changes uses the narration adaptation
 `lessons/work-changes-video.md` alongside its full reading `lessons/work-changes.md`.
 See its [prep notes](../../gemini-notebook/work-changes/PREP.md).
+Flattery Trap uses the [video script](../../lessons/flattery-trap-video.md) for a continuous read of the reviewed animation. Keep its [longer reading](../../lessons/flattery-trap.md) out of the recording notebook. See the [Flattery Trap prep notes](../../gemini-notebook/flattery-trap/PREP-NOTES.md).
+
+Fake Trap has been retired. Keep its earlier production sources for reference only.
 
 Opener Markdown filenames are case-sensitive:
 `Opener-Work.md`, `Opener-Understand.md`, `Opener-Avoid.md`,

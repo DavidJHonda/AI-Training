@@ -71,7 +71,7 @@ const engine = process.env.BROWSER === 'webkit' ? webkit : chromium;
     await p.locator('.lesson-navigation button').last().click();
     assert.equal(await p.locator('select[aria-label^="Choose a lesson"]').inputValue(),'whydeeper');
     assert.equal(await p.locator('#course-runtime-error').count(),0);
-    assert.equal(await p.locator('.course-user-progress').innerText().then(t=>/2\s+of 54/.test(t)),true);
+    assert.equal(await p.locator('.course-user-progress').innerText().then(t=>/2\s+of 53/.test(t)),true);
     await c.close();
     console.log('PASS: storage write failures retain in-memory progress');
 
@@ -89,7 +89,7 @@ const engine = process.env.BROWSER === 'webkit' ? webkit : chromium;
     await b.locator('.lesson-navigation button').last().click();
     assert.deepEqual((await progress(b)).completed,['welcome','openerskills']);
     // A receives new credit without being moved out of the lesson it is reading.
-    await a.waitForFunction(()=>/2\s+of 54/.test(document.querySelector('.course-user-progress').innerText));
+    await a.waitForFunction(()=>/2\s+of 53/.test(document.querySelector('.course-user-progress').innerText));
     assert.equal(await a.locator('select[aria-label^="Choose a lesson"]').inputValue(),'llms');
     await a.locator('.lesson-navigation button').last().click();
     assert((await progress(a)).completed.includes('llms'),'Complete credits the visible lesson, not the other tab’s lesson');

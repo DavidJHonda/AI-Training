@@ -19,6 +19,7 @@ const files = new Set([
 // including standalone group activities and legacy links, but skip source notes.
 function includeAssets(dir, pattern) {
   for (const entry of fs.readdirSync(path.join(root, dir), {withFileTypes: true})) {
+    if (dir === 'course-assets' && entry.name === 'fake-trap') continue;
     if (entry.name.startsWith('.') || entry.name === 'archive' || entry.name === 'review.html') continue;
     const file = dir + '/' + entry.name;
     if (entry.isDirectory()) includeAssets(file, pattern);

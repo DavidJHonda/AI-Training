@@ -58,11 +58,11 @@ for row in prep['lessons'] + prep.get('needs_preparation', []):
     if row['slug'] != expected:
         errors.append(f"Prep title {row['title']!r}: expected slug {expected}, got {row['slug']}")
     markdown = row.get('markdown')
-    # Work Changes has a separate spoken adaptation alongside the reading.
+    # These videos have a separate spoken script alongside the reading.
     if markdown:
         valid = {f'lessons/{expected}.md'}
-        if expected == 'work-changes':
-            valid.add('lessons/work-changes-video.md')
+        if expected in ('work-changes', 'flattery-trap'):
+            valid.add(f'lessons/{expected}-video.md')
         if not Path(markdown).name.startswith('Opener-') and markdown not in valid:
             errors.append(f'Prep source for {expected}: {markdown}')
         if not (ROOT / markdown).is_file():

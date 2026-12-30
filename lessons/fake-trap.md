@@ -1,86 +1,38 @@
+> **Retired lesson.** Preserved for reference. The photo challenge is now part of Why Learn AI?
+
 ## AVOID TRAPS
 
 # Fake Trap
 
-Here’s the strange thing about this trap: you already know it. AI can fake a voice, a face, a video, a screenshot, cheaply and convincingly, and it’s only getting better. So why do smart people still get fooled?
+It’s Sunday night. Three friends share a clip of your principal saying, “School will be closed all next week.” The caption reads, “No school tomorrow!”
 
-Because knowing fakes exist isn’t a skill. It doesn’t tell you what to do in the ten seconds after a clip hits your feed.
+One friend texts, “Turn off your alarm!” Another replies, “That’s an AI fake.”
 
-### Board 1: Same Clip. Two Eras.
+## How do you know what to believe?
 
-**Image file:** `fake-trap-comparison-faceless.jpg`
+**The Fake Trap works both ways.** You can believe a clip because it looks real. You can also dismiss something that actually happened because AI could have faked it.
 
-![Same Clip. Two Eras.](fake-trap-comparison-faceless.jpg)
+An AI detector might give you a clue about whether the video is real. But even if it gets that right, which week did the principal mean?
 
-**Teaching content:**
+You find the original video on the school website. It’s the same clip. The announcement covers March 1–5. Next week is March 8–12.
 
-A friend sends a video of your principal announcing that school is closed next week.
+**A real video can have a misleading caption.** The principal really said those words. They were about last week. All three friends shared the same clip, so you still have only one source.
 
-**Before AI**
+You can call the school office using a number you already trust. Until you get confirmation, here’s what you could tell the group chat.
 
-Does it look real? You study the face, voice, and hallway. Everything looks right.
+“That clip was for last week. Has anyone seen an announcement for March 8–12?”
 
-**Your call:** I’d believe it.
+## What do you do if someone creates a fake about you?
 
-**The AI Era**
+If someone posts a fake about you or sets up an account pretending to be you, tell an adult you trust. You don’t have to handle it alone.
 
-Where is it from? You ignore the pixels and check the trail. You find no current closure notice on the school website.
+“Someone’s pretending to be me online. Can you help me report it?”
 
-**Your call:** I’d wait for the school to confirm it.
+If it’s safe, write down the username, link, and date. Use the platform’s reporting tools together.
 
-Appearance can mislead. The source trail can be checked.
+**If the image shows someone under 18 nude or in a sexual situation, even if it’s fake, don’t make a copy.** Don’t take a screenshot, download it, or forward it, even to report it. Ask a trusted adult to help you report it directly on the platform.
 
-The Fake Trap is believing it because it looks real. And there’s the other side: dismissing the truth because it could be a fake.
-
-## Friendly or Harmful
-
-A friend fakes a picture of your hockey buddies hoisting the Stanley Cup. Everyone knows it is fake, and everyone is in on the joke. No harm.
-
-### Board 2: Why People Make Harmful Fakes.
-
-**Image file:** `fake-trap-reasons.jpg`
-
-![Why People Make Harmful Fakes.](fake-trap-reasons.jpg)
-
-**Teaching content:**
-
-Money: outrage gets clicks, and clicks pay.
-
-Power: change what people believe and you change how they vote, protest, and spend.
-
-Fame: a viral clip means followers. It does not have to be true to travel.
-
-Cruelty: some fakes exist to humiliate one person, especially at school.
-
-## So what do you do?
-
-Fakes can travel quickly when they spike your emotions: outrage, fear, excitement, or hope. A strong feeling is your cue to stop and run three checks before you react, share, or believe.
-
-If you try an AI detector, treat its verdict as a clue, never a ruling. Those tools make mistakes.
-
-### Board 3: Three Ways to Check a Clip.
-
-**Image file:** `fake-trap-checks.jpg`
-
-![Three Ways to Check a Clip.](fake-trap-checks.jpg)
-
-**Teaching content:**
-
-Source: who posted it? Do they have a reason and a way to know?
-
-Context: When was this recorded? What did the speaker say before and after this part?
-
-Corroboration: can an independent source confirm the same event or claim?
-
-Go back to the principal’s clip. Look for the full announcement on the school website and check which dates it covers. If the dates are unclear, ask the school office using the contact information you already have. Until the school confirms next week’s closure, the claim is unverified.
-
-Verify somewhere the sender does not control.
-
-## Fakes about you
-
-If someone posts a fake about you or makes an account pretending to be you, tell an adult you trust. If it’s safe, write down the username, link, and date so you can report it together.
-
-If someone makes or shares a fake nude or sexually explicit image of anyone under 18, don’t screenshot, download, or forward it, even to make a report. Ask a trusted adult to help you report it through the platform. NCMEC’s Take It Down and CyberTipline can also help.
+You can report it to NCMEC’s CyberTipline. If you already have an image of yourself on your device, Take It Down can help limit its spread on participating platforms. Never download an image to use this service.
 
 ## Closing Message
 

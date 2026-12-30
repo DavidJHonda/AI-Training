@@ -146,6 +146,20 @@ const lessons={
     assert.equal(await chinese.locator('.phone-remaining-chart [lang="zh-Hant"]').count(),5);assert.equal(await chinese.locator('.phone-reading-number').count(),3);assert.deepEqual(await chinese.locator('.phone-reading-number').evaluateAll(ns=>ns.map(n=>getComputedStyle(n).backgroundColor)),['rgb(79, 47, 196)','rgb(79, 47, 196)','rgb(79, 47, 196)']);
     assert.deepEqual(await board('does-ai-think-side-by-side').locator('dt').allTextContents(),['When You Think','What AI Does','When You Think','What AI Does','When You Think','What AI Does']);
    }
+   if(id==='whydeeper') {
+    const game=page.locator('.fake-photo-activity');
+    assert.equal(await game.locator('.fake-photo-pair').count(),3);
+    assert.equal(await game.locator('img').evaluateAll(images=>images.every(im=>im.naturalWidth && im.alt)),true);
+    assert.doesNotMatch(await page.locator('#main-content').innerText(),/Multiply Your Effort|AI Multiplier|What Does the Photo Prove/);
+    for(const [pair,letter] of [['The Cat','A'],['The Sculpture','A'],['Venice at Night','A']]) {
+     assert.equal(await game.locator('.fake-photo-score').count(),0);
+     await game.getByRole('button',{name:pair+', image '+letter+': choose as AI-generated',exact:true}).click();
+    }
+    assert.equal(await game.locator('.fake-photo-choice[aria-disabled="true"]').count(),6);
+    assert.equal(await game.locator('.fake-photo-source').count(),3);
+    assert.equal(await game.locator('.fake-photo-score').innerText(),'You spotted 2 out of 3 AI images.');
+    assert.match(await game.locator('.fake-photo-takeaway').innerText(),/Imagine what you could create/);
+   }
    if(id==='whybother')assert.deepEqual(await board('does-school-matter-product-launch').locator('dt').allTextContents(),['Your Coworker','You','Your Coworker','You','Your Coworker','You']);
    if(id==='studying')assert.ok((await board('learn-with-ai-four-moves').innerText()).includes('Generate a 10-question quiz from these sources only. Don’t show the answers yet. Wait for mine, then grade me.'));
    if(id==='whatitdoesbest')for(const [stem,text] of [['where-ai-works-best-strengths-1','Turn a voice memo into a to-do list.'],['where-ai-works-best-strengths-2','Figure out why your science experiment gave unexpected results.']])assert.ok((await board(stem).innerText()).includes(text));

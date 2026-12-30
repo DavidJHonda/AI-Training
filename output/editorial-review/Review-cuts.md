@@ -1,5 +1,7 @@
 # Be Smarter Than the Tool · Video review
 
+[Review the six screen space edits](space-revisions-visuals.html) · [Start with AI is Different](index.html?lesson=3&revision=space&at=11). All six videos from `996ee3c8` are live. Their video and English caption files match the approved copies. [Publication checks](space-revisions/README.md#publication-checks)
+
 [December 26 publication checks](../../video-audit/batch-release-2026-12-26/RELEASE.md) · 24 videos and 24 English caption files verified.
 
 [Open the review tracker](index.html) · [Understand AI revisions](understand-ai-revised-visuals.html) · [Original editorial audit](Review.md)
@@ -32,7 +34,7 @@ The new cuts keep the existing lesson voices. The menu reader and the school rad
 
 The tracker keeps existing review choices in the same browser. Export your notes before moving to another browser or clearing site data.
 
-All 53 videos · 2 hours 39 minutes · 2,509 English cues
+All 52 videos · 2 hours 31 minutes · 2,458 English cues
 
 Checks cover playback, caption timing, the transcript controls, selected audio edits and visual comparisons. A continuous editorial watch-through remains.
 
@@ -44,11 +46,11 @@ Checks cover playback, caption timing, the transcript controls, selected audio e
 |---|---|---|---|
 | 1 | [What Is AI?](start-smarter/numbers/what-is-ai.mp4) | 2:18 | [Transcript](transcripts/01.txt) · [VTT](start-smarter/numbers/what-is-ai.en.vtt) |
 | 2 | [Why Learn AI?](start-smarter/numbers/why-learn-ai.mp4) | 2:22 | [Transcript](transcripts/02.txt) · [VTT](start-smarter/numbers/why-learn-ai.en.vtt) |
-| 3 | [AI is Different](start-smarter/numbers/ai-is-different.mp4) | 3:34 | [Transcript](transcripts/03.txt) · [VTT](start-smarter/numbers/ai-is-different.en.vtt) |
-| 4 | [What’s an LLM?](start-smarter/footer/whats-an-llm.mp4) | 2:28 | [Transcript](transcripts/04.txt) · [VTT](start-smarter/footer/whats-an-llm.en.vtt) |
+| 3 | [AI is Different](space-revisions/ai-is-different.mp4) | 3:34 | [Transcript](transcripts/03.txt) · [VTT](space-revisions/ai-is-different.en.vtt) |
+| 4 | [What’s an LLM?](space-revisions/whats-an-llm.mp4) | 2:28 | [Transcript](transcripts/04.txt) · [VTT](space-revisions/whats-an-llm.en.vtt) |
 | 5 | [Does AI Think?](start-smarter/think-comparison/does-ai-think.mp4) | 3:03 | [Transcript](transcripts/05.txt) · [VTT](start-smarter/think-comparison/does-ai-think.en.vtt) |
 | 6 | [Does School Matter?](start-smarter/numbers/does-school-matter.mp4) | 2:52 | [Transcript](transcripts/06.txt) · [VTT](start-smarter/numbers/does-school-matter.en.vtt) |
-| 7 | [Learn with AI](start-smarter/numbers/learn-with-ai.mp4) | 3:34 | [Transcript](transcripts/07.txt) · [VTT](start-smarter/numbers/learn-with-ai.en.vtt) |
+| 7 | [Learn with AI](space-revisions/learn-with-ai.mp4) | 3:34 | [Transcript](transcripts/07.txt) · [VTT](space-revisions/learn-with-ai.en.vtt) |
 
 ## Work With AI
 
@@ -61,8 +63,8 @@ Review complete. The eight revised videos shipped locally and are queued for bat
 | 10 | [Your Home Base](work-with-ai/numbers/your-home-base.mp4) | 2:45 | [Transcript](transcripts/10.txt) · [VTT](work-with-ai/numbers/your-home-base.en.vtt) |
 | 11 | [Questions Matter](work-with-ai/numbers/questions-matter.mp4) | 2:46 | [Transcript](transcripts/11.txt) · [VTT](work-with-ai/numbers/questions-matter.en.vtt) |
 | 12 | [Prompting Matters](work-with-ai/numbers/prompting-matters.mp4) | 3:03 | [Transcript](transcripts/12.txt) · [VTT](work-with-ai/numbers/prompting-matters.en.vtt) |
-| 13 | [Context Matters](work-with-ai/numbers/context-matters.mp4) | 3:35 | [Transcript](transcripts/13.txt) · [VTT](work-with-ai/numbers/context-matters.en.vtt) |
-| 14 | [Evaluation Matters](work-with-ai/numbers/evaluation-matters.mp4) | 3:28 | [Transcript](transcripts/14.txt) · [VTT](work-with-ai/numbers/evaluation-matters.en.vtt) |
+| 13 | [Context Matters](space-revisions/context-matters.mp4) | 3:35 | [Transcript](transcripts/13.txt) · [VTT](space-revisions/context-matters.en.vtt) |
+| 14 | [Evaluation Matters](space-revisions/evaluation-matters.mp4) | 3:28 | [Transcript](transcripts/14.txt) · [VTT](space-revisions/evaluation-matters.en.vtt) |
 | 15 | [Beyond the First Answer](work-with-ai/numbers/beyond-the-first-answer.mp4) | 3:21 | [Transcript](transcripts/15.txt) · [VTT](work-with-ai/numbers/beyond-the-first-answer.en.vtt) |
 | 16 | [Thinking & Research](work-with-ai/footer/thinking-and-research.mp4) | 2:22 | [Transcript](transcripts/16.txt) · [VTT](work-with-ai/footer/thinking-and-research.en.vtt) |
 
@@ -76,7 +78,7 @@ The opener, [How AI Learns](index.html?lesson=19&at=0), Tokens, [Transformer](in
 | 18 | [Probability & Prediction](understand-ai/footer/probability-and-prediction.mp4) | 2:21 | [Transcript](transcripts/18.txt) · [VTT](understand-ai/footer/probability-and-prediction.en.vtt) |
 | 19 | [How AI Learns](understand-ai/numbers/how-ai-learns.mp4) | 2:58 | [Transcript](transcripts/19.txt) · [VTT](understand-ai/numbers/how-ai-learns.en.vtt) |
 | 20 | [Tokens](understand-ai/numbers/tokens.mp4) | 2:50 | [Transcript](transcripts/20.txt) · [VTT](understand-ai/numbers/tokens.en.vtt) |
-| 21 | [Embeddings](understand-ai/footer/embeddings.mp4) | 3:03 | [Transcript](transcripts/21.txt) · [VTT](understand-ai/footer/embeddings.en.vtt) |
+| 21 | [Embeddings](space-revisions/embeddings.mp4) | 3:03 | [Transcript](transcripts/21.txt) · [VTT](space-revisions/embeddings.en.vtt) |
 | 22 | [Transformer](understand-ai/numbers/transformer.mp4) | 3:27 | [Transcript](transcripts/22.txt) · [VTT](understand-ai/numbers/transformer.en.vtt) |
 | 23 | [Layers](understand-ai/layout/layers.mp4) | 2:56 | [Transcript](transcripts/23.txt) · [VTT](understand-ai/layout/layers.en.vtt) |
 | 24 | [Vector Space](understand-ai/vector-cut/vector-space.mp4) | 2:09 | [Transcript](transcripts/24.txt) · [VTT](understand-ai/vector-cut/vector-space.en.vtt) |
@@ -85,34 +87,37 @@ The opener, [How AI Learns](index.html?lesson=19&at=0), Tokens, [Transformer](in
 
 ## Avoid Traps
 
-[View frames](avoid-traps-visuals.html) · [Section notes](avoid-traps/REVIEW.md)
+[Opener](index.html?lesson=27&at=0) shipped locally in `620123c5` and is queued for batch deployment. [Hallucination](index.html?lesson=28&at=0) shipped locally in `4321d0fd` and is queued for batch deployment. [Document Trap](index.html?lesson=30&at=0) shipped locally in `fba6262a` and is queued for batch deployment. [Trust Trap](index.html?lesson=31&at=0) shipped locally in `4affb9c0` and is queued for batch deployment. [Training Bias](index.html?lesson=29&at=0) shipped locally in `b6043eaf` and is queued for batch deployment. [Support Trap](index.html?lesson=33&at=0) shipped locally in `f209a409` and is queued for batch deployment. [Flattery Trap](index.html?lesson=32&at=0) shipped locally in `3e244db2` and is queued for batch deployment. Fake Trap has been retired. Review IDs are unchanged.
+
+[Flattery Trap conclusion](avoid-traps-updated-visuals.html#closing-32)
+
+[Review the seven Avoid Traps cuts](index.html?lesson=27&revision=traps&at=0) · [Compare course and review frames](avoid-traps-updated-visuals.html) · [Section notes](avoid-traps/updated/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 27 | [Avoid Traps](avoid-traps/avoid-traps-opener.mp4) | 1:57 | [Transcript](transcripts/27.txt) · [VTT](avoid-traps/avoid-traps-opener.en.vtt) |
-| 28 | [Hallucination](avoid-traps/hallucination.mp4) | 2:45 | [Transcript](transcripts/28.txt) · [VTT](avoid-traps/hallucination.en.vtt) |
-| 29 | [Training Bias](avoid-traps/training-bias.mp4) | 2:36 | [Transcript](transcripts/29.txt) · [VTT](avoid-traps/training-bias.en.vtt) |
-| 30 | [Document Trap](avoid-traps/document-trap.mp4) | 2:52 | [Transcript](transcripts/30.txt) · [VTT](avoid-traps/document-trap.en.vtt) |
-| 31 | [Trust Trap](avoid-traps/trust-trap.mp4) | 2:22 | [Transcript](transcripts/31.txt) · [VTT](avoid-traps/trust-trap.en.vtt) |
-| 32 | [Flattery Trap](avoid-traps/flattery-trap.mp4) | 3:49 | [Transcript](transcripts/32.txt) · [VTT](avoid-traps/flattery-trap.en.vtt) |
-| 33 | [Support Trap](avoid-traps/support-trap.mp4) | 3:25 | [Transcript](transcripts/33.txt) · [VTT](avoid-traps/support-trap.en.vtt) |
-| 34 | [Fake Trap](avoid-traps/fake-trap.mp4) | 3:18 | [Transcript](transcripts/34.txt) · [VTT](avoid-traps/fake-trap.en.vtt) |
+| 27 | [Avoid Traps](avoid-traps/updated/avoid-traps-opener.mp4) | 1:18 | [Transcript](transcripts/27.txt) · [VTT](avoid-traps/updated/avoid-traps-opener.en.vtt) |
+| 28 | [Hallucination](avoid-traps/updated/hallucination.mp4) | 2:44 | [Transcript](transcripts/28.txt) · [VTT](avoid-traps/updated/hallucination.en.vtt) |
+| 29 | [Training Bias](avoid-traps/updated/training-bias.mp4) | 2:13 | [Transcript](transcripts/29.txt) · [VTT](avoid-traps/updated/training-bias.en.vtt) |
+| 30 | [Document Trap](avoid-traps/updated/document-trap.mp4) | 2:28 | [Transcript](transcripts/30.txt) · [VTT](avoid-traps/updated/document-trap.en.vtt) |
+| 31 | [Trust Trap](avoid-traps/updated/trust-trap.mp4) | 2:18 | [Transcript](transcripts/31.txt) · [VTT](avoid-traps/updated/trust-trap.en.vtt) |
+| 32 | [Flattery Trap](avoid-traps/updated/flattery-trap.mp4) | 3:04 | [Transcript](transcripts/32.txt) · [VTT](avoid-traps/updated/flattery-trap.en.vtt) |
+| 33 | [Support Trap](avoid-traps/updated/support-trap.mp4) | 3:17 | [Transcript](transcripts/33.txt) · [VTT](avoid-traps/updated/support-trap.en.vtt) |
 
 ## Navigate the Future
 
-[View frames](navigate-the-future-visuals.html) · [Section notes](navigate-the-future/REVIEW.md)
+[Review all nine Navigate the Future cuts](index.html?lesson=35&revision=future&at=0) · [Compare earlier and revised frames](navigate-the-future-updated-visuals.html) · [Section notes](navigate-the-future/updated/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 35 | [Navigate the Future](navigate-the-future/navigate-the-future-opener.mp4) | 2:21 | [Transcript](transcripts/35.txt) · [VTT](navigate-the-future/navigate-the-future-opener.en.vtt) |
-| 36 | [Loudest Voices](navigate-the-future/loudest-voices.mp4) | 2:58 | [Transcript](transcripts/36.txt) · [VTT](navigate-the-future/loudest-voices.en.vtt) |
-| 37 | [Pace of Change](navigate-the-future/pace-of-change.mp4) | 3:40 | [Transcript](transcripts/37.txt) · [VTT](navigate-the-future/pace-of-change.en.vtt) |
-| 38 | [Big Downside](navigate-the-future/big-downside.mp4) | 4:16 | [Transcript](transcripts/38.txt) · [VTT](navigate-the-future/big-downside.en.vtt) |
-| 39 | [Big Upside](navigate-the-future/big-upside.mp4) | 3:18 | [Transcript](transcripts/39.txt) · [VTT](navigate-the-future/big-upside.en.vtt) |
-| 40 | [Where Will AI Land?](navigate-the-future/where-will-ai-land.mp4) | 3:54 | [Transcript](transcripts/40.txt) · [VTT](navigate-the-future/where-will-ai-land.en.vtt) |
-| 41 | [AI Agents](navigate-the-future/ai-agents.mp4) | 3:05 | [Transcript](transcripts/41.txt) · [VTT](navigate-the-future/ai-agents.en.vtt) |
-| 42 | [Work Changes](navigate-the-future/work-changes.mp4) | 4:17 | [Transcript](transcripts/42.txt) · [VTT](navigate-the-future/work-changes.en.vtt) |
-| 43 | [Where AI Lives](navigate-the-future/where-ai-lives.mp4) | 4:10 | [Transcript](transcripts/43.txt) · [VTT](navigate-the-future/where-ai-lives.en.vtt) |
+| 35 | [Navigate the Future](navigate-the-future/updated/voyage/navigate-the-future-opener.mp4) | 1:53 | [Transcript](transcripts/35.txt) · [VTT](navigate-the-future/updated/voyage/navigate-the-future-opener.en.vtt) |
+| 36 | [Loudest Voices](navigate-the-future/updated/headlines/loudest-voices.mp4) | 2:42 | [Transcript](transcripts/36.txt) · [VTT](navigate-the-future/updated/headlines/loudest-voices.en.vtt) |
+| 37 | [Pace of Change](navigate-the-future/updated/pace-of-change.mp4) | 3:46 | [Transcript](transcripts/37.txt) · [VTT](navigate-the-future/updated/pace-of-change.en.vtt) |
+| 38 | [Big Downside](navigate-the-future/updated/big-downside.mp4) | 4:09 | [Transcript](transcripts/38.txt) · [VTT](navigate-the-future/updated/big-downside.en.vtt) |
+| 39 | [Big Upside](navigate-the-future/updated/big-upside.mp4) | 3:09 | [Transcript](transcripts/39.txt) · [VTT](navigate-the-future/updated/big-upside.en.vtt) |
+| 40 | [Where Will AI Land?](navigate-the-future/updated/where-will-ai-land.mp4) | 3:35 | [Transcript](transcripts/40.txt) · [VTT](navigate-the-future/updated/where-will-ai-land.en.vtt) |
+| 41 | [AI Agents](navigate-the-future/updated/ai-agents.mp4) | 2:31 | [Transcript](transcripts/41.txt) · [VTT](navigate-the-future/updated/ai-agents.en.vtt) |
+| 42 | [Work Changes](navigate-the-future/updated/work-changes.mp4) | 3:58 | [Transcript](transcripts/42.txt) · [VTT](navigate-the-future/updated/work-changes.en.vtt) |
+| 43 | [Where AI Lives](navigate-the-future/updated/where-ai-lives.mp4) | 3:50 | [Transcript](transcripts/43.txt) · [VTT](navigate-the-future/updated/where-ai-lives.en.vtt) |
 
 ## Build Your Skills
 

@@ -57,7 +57,7 @@ def render_praise_cards(*, illustrated):
             panels = [source.crop((x + 8, 180, x + 302, 345)) for x in (75, 645, 1215)]
     else:
         panels = [Image.new('RGB', (485, 273), 'white') for _ in board.cards]
-    return render(board, art_panels=panels, preserve_art_colors=illustrated, numbers_above_cards=True)
+    return render(board, art_panels=panels, preserve_art_colors=illustrated)
 
 
 def save_praise_boards():
@@ -76,7 +76,8 @@ def save_response_board():
 
 
 def save_feedback_board():
-    image = render_three_moves(board_title='How to Get Better Feedback', first_move='Share Your Opinion Last')
+    # The lesson closes with the same takeaway immediately below the chart.
+    image = render_three_moves(board_title='How to Get Better Feedback', first_move='Share Your Opinion Last', show_takeaway=False)
     save_course_image(image, ROOT / 'course-assets/flattery-trap/flattery-trap-three-moves.jpg',
                       quality=95, subsampling=0, optimize=True)
 

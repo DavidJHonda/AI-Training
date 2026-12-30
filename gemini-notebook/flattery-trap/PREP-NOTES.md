@@ -1,11 +1,16 @@
-# Flattery Trap — current preparation
+# Flattery Trap · Narration
 
-Approved 2026-11-02: remove Engagement as a teaching topic; preserve the Flattery wording and five on-page exercise steps. The final lab step asks students to decide whether they would use a suggestion and point to the work behind their decision.
+The [spoken script](../../lessons/flattery-trap-video.md) matches the [current review cut](../../output/editorial-review/index.html?lesson=32&revision=26913ddca981&at=0). The longer [reading](../../lessons/flattery-trap.md) stays out of the recording notebook.
 
-Arc: distinguish praise from useful feedback → explain how agreeable behavior is reinforced → show the sycophancy failure and mitigation → teach three practical moves and a saved instruction → close with “AI can learn to tell you what you want to hear.” and “Steer it toward feedback you can use.”
+## Recordings and edit
 
-Upload the six files in upload/: narration Markdown, four teaching boards, and the dark-pill/yellow-note closing board. The Gatsby and praise-flow uploads use face-free variants; replace these with the canonical illustrated boards in post. Read the useful Gatsby reply with its quoted evidence. When reviewing the new recording, compare the spoken gag-product reply with the entire paragraph on the “ChatGPT’s Response” board, from “Honestly?” through “the potential to explode.” Keep the board visible throughout the reading. Preserve the spoken transition to reviewer ratings, the Praise Can Win step, and the rubric example.
+Takes 4–6 were recorded from the previous brief. Take 4 supplies the narration through the introduction to the three moves. From Move 1 onward, use the previous review recording. The question “Why does AI lean so heavily toward flattery?” leads straight to the reviewers comparing answers. Keep the same female Explainer voice throughout.
 
-Original merged rolls, prior candidates, and their build records retain their historical names as source provenance. The active lesson, assets, upload kit, and new review candidate use flattery-trap. No merged video is installed. See video-audit/flattery-trap-return-2026-11-02 for the return-to-standalone edit.
+For any future recording, use the six files in [upload](upload/) and the English Explainer settings in [PROMPT.txt](PROMPT.txt). Save new takes with the next unused suffix in [Prompts](../../Prompts/).
 
-2026-11-02 correction: original two-part Flattery close restored from the pre-merge canonical JPG. Both lines must be narrated. Gatsby and Sycophancy whole-card rings trace the measured card boundary, including each Gatsby illustration, with their inner stroke edges outside the card.
+## Timing
+
+- Hold the definition for one second before the Gatsby transition. Keep the draft visible while the complete responses appear separately. Underline the topic, missing position and thesis question in the useful response in sync with the narration. Keep the essay unmarked.
+- Allow one second after the thesis explanation, counting any silence already in the recording. Go to sycophancy and the gag gift, then explain why praise can win during training.
+- Follow “earned human approval” directly with “Here are three concrete ways to fight the Flattery Trap.” Save the rubric example for Move 3. Keep the numbered circles for the three moves only. Match the closing graphic to “Ask AI to improve the work rather than asking it to approve of you.” Keep the slim footer and silent outro.
+- Update captions, transcript and tracker timings after the new audio is selected. Leave the previous cut available for comparison.

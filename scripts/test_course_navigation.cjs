@@ -30,7 +30,7 @@ const engine = process.env.BROWSER === 'webkit' ? webkit : chromium;
      count++;
     }
    }
-   assert.equal(count,57);
+   assert.equal(count,56);
    console.log('PASS: '+count+' lessons and reading disclosures at '+name+' dimensions');
    await context.close();
   }

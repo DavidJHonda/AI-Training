@@ -443,7 +443,7 @@ def render_sycophancy_example(title="Sycophancy", label="ChatGPT’s Response") 
     return image
 
 
-def render_three_moves(board_title="Three Ways to Fight the Flattery Trap", first_move="Ask, Don’t Tell") -> Image.Image:
+def render_three_moves(board_title="Three Ways to Fight the Flattery Trap", first_move="Ask, Don’t Tell", *, show_takeaway=True) -> Image.Image:
     """Render a prompt-rewrite teaching table inside the Editorial Shell."""
     rows = (
         ("01", first_move, "“I think this plan is good. Thoughts?”",
@@ -490,7 +490,7 @@ def render_three_moves(board_title="Three Ways to Fight the Flattery Trap", firs
     tip_body_top = tip_top + 38
     content_bottom = tip_body_top + len(standing_lines) * 41 + 32
     footer_top = content_bottom + TAKEAWAY_GAP
-    height = footer_top + TAKEAWAY_HEIGHT + 40
+    height = (footer_top + TAKEAWAY_HEIGHT if show_takeaway else content_bottom) + 40
 
     image = Image.new("RGB", (WIDTH, height), WHITE)
     draw = ImageDraw.Draw(image)
@@ -521,9 +521,10 @@ def render_three_moves(board_title="Three Ways to Fight the Flattery Trap", firs
     draw.text((content_left, tip_top), "TIP: SAVE A STANDING INSTRUCTION", font=header_font, fill=TEAL)
     multiline(draw, (content_left, tip_body_top), standing_lines, weak_font, BODY, 41)
 
-    draw_takeaway_band(image, top=footer_top, left=40, right=1560,
-                       text="Ask AI to improve the work, not approve of you.",
-                       font=face("medium", TAKEAWAY_TEXT_SIZE))
+    if show_takeaway:
+        draw_takeaway_band(image, top=footer_top, left=40, right=1560,
+                           text="Ask AI to improve the work, not approve of you.",
+                           font=face("medium", TAKEAWAY_TEXT_SIZE))
     return image
 
 

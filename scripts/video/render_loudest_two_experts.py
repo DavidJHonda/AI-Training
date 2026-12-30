@@ -1,16 +1,29 @@
 #!/usr/bin/env python3
-"""Two experts, approved original quotations and artwork, standard evidence typography."""
+"""Two experts, question-led summaries and artwork, standard evidence typography."""
 import json, hashlib
 from pathlib import Path
 from PIL import Image, ImageDraw
 from render_navigate_editorial_review import (
-    VOICES, face, tracked_width, INNER_TITLE_TRACKING, wrap, WHITE, FRAME,
+    Voice, PURPLE, BLUE, face, tracked_width, INNER_TITLE_TRACKING, wrap, WHITE, FRAME,
     draw_board_title, CARDS_TOP, draw_shadow, CARD_RADIUS, mix_with_white,
     CARD_BORDER_OPACITY, accent_wash, cover, top_round_mask, draw_inner_title,
     multiline, BODY, save_course_image)
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT/'scripts/video/assets/loudest-two-experts'
 LAYOUT = ART/'layout.json'
+TITLE = 'Two Experts, Two Questions'
+VOICES = (
+    Voice('WHAT COULD GO RIGHT?', 'Dario Amodei', PURPLE,
+          'He helped build GPT-2 and GPT-3 at OpenAI, then co-founded Anthropic, the company behind Claude.',
+          ('He thinks powerful AI could help researchers make 50–100 years of progress in biology and medicine in just 5–10 years.',),
+          'He also warns that AI could give us enormous power before our governments and communities are ready to handle it.'),
+    Voice('WHAT COULD GO WRONG?', 'Geoffrey Hinton', BLUE,
+          'He shared the 2024 Nobel Prize in Physics for work on neural networks. He left Google to speak freely about AI risks.',
+          ('We give AI a goal. To reach it, the system may set other goals for itself. Hinton worries that some of those goals could surprise us.',),
+          'He also thinks AI could help doctors spot cancer earlier in medical scans. Catching it sooner could save lives.'),
+)
+HEADINGS = [('HIS PREDICTION', 'HIS WARNING'), ('HIS WARNING', 'HIS HOPE')]
+
 def render_two_experts() -> Image.Image:
     """Render the text-complete, vertically extended two-expert board."""
 
@@ -21,9 +34,9 @@ def render_two_experts() -> Image.Image:
     art_height = 339
     role_font = face("heavy", 20)
     name_font = face("bold", 40)
-    background_font = face("medium", 29)
+    background_font = face("medium", 34)
     section_font = face("heavy", 20)
-    quote_font = face("medium", 29)
+    quote_font = face("medium", 34)
     measure = ImageDraw.Draw(Image.new("RGB", (1, 1)))
 
     wrapped: list[tuple[list[str], list[list[str]], list[str]]] = []
@@ -43,8 +56,8 @@ def render_two_experts() -> Image.Image:
 
     role_height = 30
     name_height = 48
-    background_line = 41
-    quote_line = 41
+    background_line = 44
+    quote_line = 45
     section_height = 28
     text_height = (
         32
@@ -70,7 +83,7 @@ def render_two_experts() -> Image.Image:
     image = Image.new("RGB", (width, height), WHITE)
     draw = ImageDraw.Draw(image)
     draw.rounded_rectangle((0, 0, width - 1, height - 1), radius=22, fill=FRAME)
-    draw_board_title(draw, "Even the Experts Don’t Know")
+    draw_board_title(draw, TITLE)
 
     panels = [Image.open(ART / f"{i}.png").convert("RGB") for i in range(2)]
     layout = {"width": width, "height": height, "cards": []}
@@ -130,7 +143,7 @@ def render_two_experts() -> Image.Image:
 
         record["sections"].append([x+16, section_start, x+card_width-16, text_y-24])
         section_start = text_y-8
-        draw.text((text_x, text_y), "SAYS", font=section_font, fill=accent)
+        draw.text((text_x, text_y), HEADINGS[index][0], font=section_font, fill=accent)
         text_y += section_height + 12
         says_lines_drawn = 0
         for block_index, quote_lines in enumerate(says_blocks):
@@ -149,7 +162,7 @@ def render_two_experts() -> Image.Image:
 
         record["sections"].append([x+16, section_start, x+card_width-16, text_y-24])
         section_start = text_y-8
-        draw.text((text_x, text_y), "BUT ADMITS", font=section_font, fill=accent)
+        draw.text((text_x, text_y), HEADINGS[index][1], font=section_font, fill=accent)
         text_y += section_height + 12
         rule_bottom = text_y + len(admits_lines) * quote_line - 7
         draw.rounded_rectangle(
@@ -170,7 +183,12 @@ if __name__ == '__main__':
     output = ROOT/'course-assets/loudest-voices/loudest-voices-experts.jpg'
     save_course_image(image, output, quality=95, subsampling=0, optimize=True)
     p=ROOT/'course-assets/manifest.json';m=json.loads(p.read_text())
-    m['generated_assets']=[a for a in m.get('generated_assets',[]) if a['new']!=str(output.relative_to(ROOT))]
-    m['generated_assets'].append({'new':str(output.relative_to(ROOT)), 'sha256':hashlib.sha256(output.read_bytes()).hexdigest(), 'bytes':output.stat().st_size,'width':image.width,'height':image.height,'generator':'scripts/video/render_loudest_two_experts.py','purpose':'Two-expert evidence board; original Amodei and Hinton quotations retained.'})
-    p.write_text(json.dumps(m,indent=2,ensure_ascii=False)+'\n')
+    for records in m.values():
+        if isinstance(records, list):
+            for rec in records:
+                if isinstance(rec, dict) and rec.get("new") == str(output.relative_to(ROOT)):
+                    rec.update(sha256=hashlib.sha256(output.read_bytes()).hexdigest(), bytes=output.stat().st_size)
+                    if "generator" in rec:
+                        rec.update(width=image.width,height=image.height,purpose="Question-led summaries of the benefits and risks both experts discuss.")
+    p.write_text(json.dumps(m,indent=2,ensure_ascii=False)+"\n")
     print('Rendered', output, image.size)

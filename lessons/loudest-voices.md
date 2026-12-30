@@ -2,37 +2,37 @@
 
 # Loudest Voices
 
-There are almost as many opinions about AI as calculations in an LLM. OK. Just kidding. There aren’t two quadrillion opinions, although it feels that way. You see them on YouTube, TikTok, the news, your family, and friends. Who do you believe?
+Your phone lights up. One video says AI will take your job. The next says AI will create jobs that don’t even exist yet. Then someone in your family chat asks, “Is this true?”
 
-How about this? Let’s ask the people who make AI for a living.
+**Who do you believe?** Let’s hear from two people who helped build AI. Read their first predictions side by side. Then look at what else each of them says.
 
-Same field. Same evidence. Very different bets.
-
-### Board 1: Even the Experts Don’t Know
+### Board 1: Two Experts, Two Questions
 
 **Image file:** `loudest-voices-experts.jpg`
 
-![Even the Experts Don’t Know](loudest-voices-experts.jpg)
+![Two Experts, Two Questions](loudest-voices-experts.jpg)
 
 **Teaching content:**
 
-Even the experts don’t know.
+**What could go right?** Dario Amodei. He helped build GPT-2 and GPT-3 at OpenAI, then co-founded Anthropic, the company behind Claude. He thinks powerful AI could help researchers make 50–100 years of progress in biology and medicine in just 5–10 years.
 
-The Optimist is Dario Amodei. He built GPT-2 and GPT-3 at OpenAI, then founded Anthropic, the company behind Claude. He says: “AI-enabled biology and medicine will allow us to compress the progress that human biologists would have achieved over the next 50 to 100 years into 5 to 10 years.” But he admits: “Humanity is about to be handed almost unimaginable power, and it is deeply unclear whether our social, political, and technological systems possess the maturity to wield it.”
+**What could go wrong?** Geoffrey Hinton. He shared the 2024 Nobel Prize in Physics for work on neural networks. He left Google to speak freely about AI risks. We give AI a goal. To reach it, the system may set other goals for itself. Hinton worries that some of those goals could surprise us.
 
-The Worrier is Geoffrey Hinton. He won a Nobel Prize for his ideas that AI runs on. At 75, he left his job at Google so he could warn people about AI. He says: “We’re actually making new kinds of beings. They have goals. We give them goals, and from those goals they derive other goals. We don’t necessarily know what other goals they’ll derive.” But he admits: “If we can detect cancer much earlier thanks to AI, fewer people will die from it.”
+**What else did they say?**
 
-## THE TELL
+Amodei also warns that AI could give us enormous power before our governments and communities are ready to handle it.
 
-None of them has a simple, one-sided view.
+Hinton also thinks AI could help doctors spot cancer earlier in medical scans. Catching it sooner could save lives.
 
-The Optimist sees danger. The Worrier sees benefits. That’s the tell: the people who know AI best still don’t know where it’s going.
+What did you notice? Amodei thinks AI could speed up medical research. Hinton can picture it saving lives. And both worry about what could go wrong. **Neither knows exactly where AI will be in ten years.**
 
-Where AI will be in ten years is a bet.
+**Amodei’s essays** · [Medical progress](https://darioamodei.com/essay/machines-of-loving-grace) · [Readiness for powerful AI](https://darioamodei.com/essay/the-adolescence-of-technology)
+
+**Hinton’s remarks** · [Unexpected goals at Ai4](https://cms.iblnews.org/nobody-know-where-ai-will-be-in-ten-years-nobody-has-a-clue-godfather-of-ai-hinton-says/) · [Earlier detection at GITEX (8:55)](https://www.youtube.com/watch?v=M9ZNCkJJ0Sg&t=535s)
 
 ## IN YOUR HANDS
 
-Even the experts disagree about where AI is going. So what’s a person to do? We think it helps to ask one more question. What’s actually in your hands? That’s where to put your energy.
+So what’s in your hands? Imagine you’re making a poster for your school’s open mic night. You can’t predict what AI will do to design jobs. You can decide what to practice today.
 
 ### Board 2: What’s in Your Hands?
 
@@ -48,7 +48,9 @@ In your hands: build real depth in something you care about, stay curious and ke
 
 You don’t control every outcome. Your choices still matter.
 
-Keep informed about the left column. Put most of your energy into the right.
+You sketch the microphone yourself. You try a few colors with AI. A classmate points out that the time is hard to read, so you make it bigger. By Friday, your poster is up.
+
+Stay informed about what’s changing. Put most of your energy into what you can do.
 
 ### Close
 

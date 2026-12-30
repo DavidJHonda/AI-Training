@@ -118,5 +118,5 @@ if (process.argv[2]) {
     }
     assert.deepEqual(actual, expected, id + ': preserve teaching text, images, and activities');
   }
-  console.log('PASS: all 57 lesson pages preserve teaching text, images, and activity definitions compared with the pre-migration source.');
+  console.log('PASS: all 56 lesson pages preserve teaching text, images, and activity definitions compared with the pre-migration source.');
 }

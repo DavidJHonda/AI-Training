@@ -76,7 +76,7 @@ const lessons = {
         assert.deepEqual(await pairs.first().locator('h4').allTextContents(),['Out of Your Hands','In Your Hands']);
         assert.ok((await pairs.first().innerText()).includes('Build real depth in something you care about.'));
         assert.ok((await pairs.last().innerText()).includes('What the next headline predicts'));
-        const experts=await page.locator('[data-phone-reading-board="expertBets"] .phone-reading-mobile').innerText();for(const copy of ['Dario Amodei','Geoffrey Hinton','50-100 years into 5-10 years','But Admits','fewer people will die from it.'])assert.ok(experts.includes(copy));
+        const experts=await page.locator('[data-phone-reading-board="expertBets"] .phone-reading-mobile').innerText();for(const copy of ['Dario Amodei','Geoffrey Hinton','50–100 years','5–10 years','What could go right?','What could go wrong?','spot cancer earlier'])assert.ok(experts.toLowerCase().includes(copy.toLowerCase()));
         await page.getByRole('button',{name:'Which skill I practice',exact:true}).first().click();assert.ok(await page.getByText('You can choose a skill you care about',{exact:false}).first().isVisible());
       } else {
         assert.deepEqual(await page.locator('[data-phone-reading-board="itToCat"] .phone-reading-mobile h4').allTextContents(),['The Sentence','Start','Layer 1','Layer 2','Repeat','Result']);

@@ -12,8 +12,8 @@ const plain = value => JSON.parse(JSON.stringify(value));
 assert.deepEqual(plain(paths.full.groups), plain(groups));
 assert.deepEqual(plain(paths.full.sections), plain(sections));
 assert.deepEqual(plain(paths.full.requiredSections), plain(required));
-assert.equal(paths.full.sections.length, 57);
-assert.equal(paths.full.requiredSections.length, 54);
+assert.equal(paths.full.sections.length, 56);
+assert.equal(paths.full.requiredSections.length, 53);
 assert.equal(new Set(selected).size, selected.length, 'No duplicate Essential IDs');
 for (const id of selected) assert.ok(sections.some(section => section.id === id), 'Known lesson: ' + id);
 
@@ -22,13 +22,13 @@ assert.deepEqual(Array.from(paths.essentials.sections, section => section.label)
   'What Is AI?', 'AI is Different', 'What’s an LLM?', 'Does AI Think?', 'Does School Matter?', 'Learn with AI',
   'Where AI Works Best', 'Questions Matter', 'Prompting Matters', 'Context Matters', 'Evaluation Matters', 'Beyond the First Answer',
   'How AI Learns',
-  'Hallucination', 'Document Trap', 'Flattery Trap', 'Support Trap', 'Fake Trap',
+  'Hallucination', 'Document Trap', 'Flattery Trap', 'Support Trap',
   'Big Downside', 'Big Upside', 'AI Agents', 'Work Changes',
   'Critical Thinking', 'Honesty & Privacy',
   'Five Big Ideas'
 ]);
-assert.equal(paths.essentials.requiredSections.length, 26, '24 lessons plus introduction and finish');
-assert.deepEqual(Array.from(paths.essentials.groups, group => group.sections.length), [7, 6, 1, 5, 4, 2, 1]);
+assert.equal(paths.essentials.requiredSections.length, 25, '23 lessons plus introduction and finish');
+assert.deepEqual(Array.from(paths.essentials.groups, group => group.sections.length), [7, 6, 1, 4, 4, 2, 1]);
 assert.deepEqual(plain(paths.essentials.groups.flatMap(group => group.sections)), Array.from(paths.essentials.sections, section => section.id));
 for (const section of paths.essentials.sections) {
   assert.equal(section, sections.find(item => item.id === section.id), 'Both paths share metadata');

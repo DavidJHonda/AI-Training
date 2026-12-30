@@ -54,7 +54,6 @@ const ASSETS = {
   mindtrap: "course-assets/trust-trap/trust-trap-close.jpg",
   flattery: "course-assets/flattery-trap/flattery-trap-close.jpg",
   supporttrap: "course-assets/support-trap/support-trap-close.jpg",
-  faketrap: "course-assets/fake-trap/fake-trap-close.jpg",
   openerrealworld: "course-assets/navigate-the-future-opener/navigate-the-future-opener-close.jpg",
   whatpeoplesay: "course-assets/loudest-voices/loudest-voices-close.jpg",
   paceofchange: "course-assets/pace-of-change/pace-of-change-close.jpg",

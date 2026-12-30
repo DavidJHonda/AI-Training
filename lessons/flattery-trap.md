@@ -8,6 +8,8 @@ But there’s a downside. What if what you really need is honest criticism?
 
 **The Flattery Trap is treating AI’s approval as honest evaluation.**
 
+Let’s look at a concrete example.
+
 ### Board 1: Flattery Trap vs. Useful Feedback
 
 **Image file:** `flattery-trap-feedback-comparison-faceless.jpg`
@@ -32,37 +34,13 @@ You’ve named your topic, but your reader still needs to know what you think. Y
 
 Good feedback improves the work. Empty praise only improves the feeling.
 
-## Why This Happens
-
-After you’ve worked hard on an essay, “Great start!” usually feels better to hear than “What are you trying to say about the American Dream?” That’s human nature. Remember, people rate AI answers during training. Sometimes they give the more encouraging reply a higher rating, even when the criticism would help more. Those ratings influence how AI responds.
-
-One way AI learns from this feedback is called reinforcement learning from human feedback, or RLHF.
-
-### Board 2: How AI Learns to Praise
-
-**Image file:** `flattery-trap-cycle-of-praise-faceless.jpg`
-
-![How AI Learns to Praise](flattery-trap-cycle-of-praise-faceless.jpg)
-
-**Teaching content:**
-
-Here’s how the praise got baked in.
-
-First, people rank. Reviewers compare answers and choose the ones they prefer.
-
-That is where praise can win. Sometimes reviewers choose the answer that offers praise, even when the criticism would be more useful.
-
-Then the numbers move. Training pushes the model toward patterns that earned approval.
-
-The praise literally gets baked into the system.
-
 ## Sycophancy
 
 Sycophancy is excessive flattery or agreement. In April 2025, OpenAI released a ChatGPT update that took sycophancy to a new level.
 
 One user pitched ChatGPT a gag product called “poop-on-a-stick.” And yes, we changed the name to make it okay for the under-18 crowd. Here was ChatGPT’s response:
 
-### Board 3: ChatGPT’s Response
+### Board 2: ChatGPT’s Response
 
 **Image file:** `flattery-trap-sycophancy.jpg`
 
@@ -76,6 +54,32 @@ One user pitched ChatGPT a gag product called “poop-on-a-stick.” And yes, we
 
 OpenAI now tests ChatGPT for sycophancy. But you’ll still see it.
 
+## Why Does the Flattery Trap Happen?
+
+After you’ve worked hard on an essay, “Great start!” usually feels better to hear than “What are you trying to say about the American Dream?” That’s human nature. Remember, people rate AI answers during training. Sometimes they give the more encouraging reply a higher rating, even when the criticism would help more. Those ratings influence how AI responds.
+
+One way AI learns from this feedback is called reinforcement learning from human feedback, or RLHF.
+
+### Board 3: How AI Learns to Praise
+
+**Image file:** `flattery-trap-cycle-of-praise-faceless.jpg`
+
+![How AI Learns to Praise](flattery-trap-cycle-of-praise-faceless.jpg)
+
+**Teaching content:**
+
+Here’s how the praise got baked in.
+
+People rank. Reviewers compare answers and choose the ones they prefer.
+
+That is where praise can win. Sometimes reviewers choose the answer that offers praise, even when the criticism would be more useful.
+
+Then the numbers move. Training pushes the model toward patterns that earned approval.
+
+The praise literally gets baked into the system.
+
+Here are three moves to get around the Flattery Trap.
+
 ### Board 4: How to Get Better Feedback
 
 **Image file:** `flattery-trap-three-moves.jpg`
@@ -83,8 +87,6 @@ OpenAI now tests ChatGPT for sycophancy. But you’ll still see it.
 ![How to Get Better Feedback](flattery-trap-three-moves.jpg)
 
 **Teaching content:**
-
-Here’s how to get better feedback.
 
 The aim is not to make AI negative. Give it a clearer job and a standard beyond agreeing with you.
 
@@ -126,10 +128,8 @@ Provide your essay and the rubric. The rubric gives AI the criteria. Asking it t
 
 You can also save a standing instruction. If your app supports saved instructions, try: “Be direct with me. Lead with what needs work, point to specific evidence, and tell me when I’m wrong.”
 
-Ask AI to improve the work, not approve of you.
-
 ## Closing Message
 
-AI can learn to tell you what you want to hear.
+Ask AI to improve the work
 
-Steer it toward feedback you can use.
+rather than asking it to approve of you.

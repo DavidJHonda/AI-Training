@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8796';
 const lessons = {
-  flattery: ['flatteryFeedback', 'praiseTraining', 'sycophancyResponse', 'fightFlattery'],
+  flattery: ['flatteryFeedback', 'sycophancyResponse', 'praiseTraining', 'fightFlattery'],
   whatpeoplesay: ['expertBets', 'yourHands'],
   layers: ['horseReads', 'layersNumbers', 'itToCat']
 };
@@ -54,7 +54,13 @@ const lessons = {
       if (id === 'flattery') {
         assert.deepEqual(await page.locator('[data-phone-reading-board="fightFlattery"] .phone-reading-mobile .phone-reading-number').allTextContents(), ['01','02','03']);
         assert.deepEqual(await page.locator('[data-phone-reading-board="praiseTraining"] .phone-reading-mobile h4').allTextContents(), ['People Rank','Praise Can Win','Numbers Move']);
-        assert.deepEqual(await page.locator('[data-phone-reading-board="praiseTraining"] .phone-reading-mobile li > .phone-reading-number:first-child').allTextContents(), ['1','2','3']);
+        assert.equal(await page.locator('[data-phone-reading-board="praiseTraining"] .phone-reading-number').count(),0);
+        const flow=await page.locator('#main-content').innerText();
+        let prev=-1;
+        for (const phrase of ['Let’s look at a concrete example.', 'Great start!', 'Sycophancy is excessive', 'Why Does the Flattery Trap Happen?', 'How AI Learns to Praise', 'Here are three moves to get around the Flattery Trap.', 'Share Your Opinion Last']) {
+          const at=flow.toLowerCase().indexOf(phrase.toLowerCase(),prev+1);
+          assert.ok(at>prev, phrase); prev=at;
+        }
         const comparison=await page.locator('[data-phone-reading-board="flatteryFeedback"] .phone-reading-mobile').innerText();
         for (const copy of ['The American Dream is something that many people have thought about over the years.','That praise could fit almost any Gatsby essay.','Your next step is to write a thesis']) assert.ok(comparison.includes(copy));
         const board = page.locator('[data-phone-reading-board="flatteryFeedback"] .phone-reading-mobile');

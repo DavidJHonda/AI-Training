@@ -4,19 +4,17 @@
 
 ## The Skills You Keep
 
-AI tools will keep changing. The skills you build can stay with you.
+Think about your first bike. You probably outgrew it years ago. But did you outgrow your balance?
 
-Think about learning to ride a bike. You outgrew it and moved on to another bike. But you had learned a key skill: balance. That skill made you a better cyclist, and it carried over into other physical activities, such as skating or playing basketball. Whether you became a serious cyclist or just rode for fun, the skill stayed with you.
+That skill stayed with you. It helped you ride your next bike. It even helped when you tried ice skating.
 
-Nobody could give you balance.
+Nobody could give you balance. You had to build it.
 
-You had to build it.
+AI is going to keep getting better at what it does. So what should you get better at?
 
-This section is about skills you strengthen through practice: thinking carefully, working with others, finding new ideas, and staying curious.
+Thinking critically. Working with other people. Making good decisions. Finding creative solutions. And staying curious.
 
-You’ll use AI to practice, but these skills matter at school, at work, and in everyday life.
-
-Your choices, questions, and judgment matter even when everyone has the same tool.
+These are skills that will matter throughout your life, no matter how much AI changes.
 
 ### Board 1: Build Your Skills
 

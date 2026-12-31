@@ -23,7 +23,6 @@ const lessons={
     "avoid-traps-opener-section-map"
   ],
   "peopleskills": [
-    "people-skills-why-people-matter",
     "people-skills-matter-more",
     "people-skills-four-ways"
   ],
@@ -109,21 +108,23 @@ const lessons={
     await toggle.click();
    }
    await page.evaluate(async()=>{await document.fonts.ready;for(const image of document.images){image.loading='eager';await image.decode().catch(()=>{});}});
-   const selector=id==='prediction'?'.answer-lesson-board-mobile':'.phone-remaining-board';
-   const desktop=id==='prediction'?'.answer-lesson-board-desktop':'.phone-reading-board > .phone-reading-desktop img';
+   // People Skills uses one set of illustrated HTML cards at all widths.
+   const shared=id==='peopleskills';
+   const selector=shared?'.people-skills-board':id==='prediction'?'.answer-lesson-board-mobile':'.phone-remaining-board';
+   const desktop=shared?selector:id==='prediction'?'.answer-lesson-board-desktop':'.phone-reading-board > .phone-reading-desktop img';
    const count=id==='prediction'?2:lessons[id].length;
    if(id!=='prediction')assert.deepEqual(await page.locator('[data-phone-reading-board]').evaluateAll(ns=>ns.map(n=>n.dataset.phoneReadingBoard)),lessons[id]);
    for(const [width,height] of [[320,850],[390,850],[430,850],[760,850],[761,850],[844,390],[1024,1000],[1280,1000],[1440,1000]]) {
     await page.setViewportSize({width,height});await page.waitForTimeout(200);
     const mobile=width<=760||height<=500;
-    assert.equal(await page.locator(selector+':visible').count(),mobile?count:0,id+' '+width);
-    assert.equal(await page.locator(desktop+':visible').count(),mobile?0:count,id+' desktop branch '+width);
-    if (!mobile && id !== 'prediction') {
+    assert.equal(await page.locator(selector+':visible').count(),shared||mobile?count:0,id+' '+width);
+    if(!shared)assert.equal(await page.locator(desktop+':visible').count(),mobile?0:count,id+' desktop branch '+width);
+    if (!shared && !mobile && id !== 'prediction') {
       // The CSS breakpoint changes before React unmounts the phone artwork.
       await page.locator(selector+' svg').first().waitFor({state:'detached', timeout:3000});
       assert.equal(await page.locator(selector+' svg').count(),0,'Phone art stays unmounted on desktop');
     }
-    if(mobile){
+    if(mobile||shared){
      const data=await page.locator(selector).evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return {title:n.querySelector('h2,h3').textContent,level:n.querySelector('h2,h3').tagName.slice(1),text:n.innerText,x:r.x,width:r.width,tiny:[...n.querySelectorAll('p,li,h4,dt,dd,th,td,blockquote')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<(e.tagName==='H4'?19:16)&&!e.classList.contains('answer-board-prompt')).map(e=>e.textContent),overflow:[...n.querySelectorAll('*:not(.board-screen-reader-text)')].filter(e=>!(e instanceof SVGElement)&&!e.matches('.phone-remaining-sheet-scroll')&&e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)}}));
      const snapshot=await page.locator('#main-content').ariaSnapshot();
      for(const b of data){assert.deepEqual(b.tiny,[],id);assert.deepEqual(b.overflow,[],id);assert.ok(b.x>=0&&b.x+b.width<=width,id);assert.equal(snapshot.split('\n').filter(line=>line.includes('heading "'+b.title+'" [level='+b.level+']')).length,1,id+' heading announced once');}
@@ -133,6 +134,15 @@ const lessons={
    }
    await page.setViewportSize({width:390,height:850});await page.waitForTimeout(200);
    const board=stem=>page.locator('[data-phone-reading-board="'+stem+'"] .phone-reading-mobile');
+   if(shared){
+    const reading=page.locator('#peopleskills-reading');
+    const text=await reading.innerText();
+    assert.doesNotMatch(text, /Maya|history project|example doesn’t match|turn the question around|rushing this decision|could matter even more/i);
+    for(const phrase of ['being left out','own it and apologize','equally polished presentations','Did you get the job?', 'That opening was Sam’s idea.', 'What if we put up flyers, too?']) assert.ok(text.includes(phrase),phrase);
+    assert.deepEqual(await reading.locator('.phone-reading-stack').evaluateAll(grids=>grids.map(g=>g.children.length)),[3,4]);
+    assert.equal(await reading.locator('svg.phone-reading-art').count(),7);
+    assert.equal(await page.locator('#career-field-input').count(),1);
+   }
    if(id==='llms'){const desk=board('what-is-ai-ask-the-desk');assert.equal(await desk.locator('ol li').count(),0);assert.ok(!(await desk.innerText()).includes('10 History Project Ideas'));assert.deepEqual(await desk.locator('.phone-reading-copy > p').allTextContents(),['Give me 10 ideas for my history project.','Give me 10 ideas for my history project.']);}
    if(id==='aivscode') {
     const rules=board('ai-is-different-rules');assert.equal(await rules.locator('.phone-remaining-condition').count(),2);assert.deepEqual(await rules.locator('.phone-remaining-outcomes h4').allTextContents(),['THEN','ELSE']);assert.equal(await rules.locator('.phone-remaining-outcomes .phone-remaining-arrow').count(),0,'Alternative outcomes are not a sequential process');
@@ -163,7 +173,7 @@ const lessons={
    if(id==='whybother')assert.deepEqual(await board('does-school-matter-product-launch').locator('dt').allTextContents(),['Your Coworker','You','Your Coworker','You','Your Coworker','You']);
    if(id==='studying')assert.ok((await board('learn-with-ai-four-moves').innerText()).includes('Generate a 10-question quiz from these sources only. Don’t show the answers yet. Wait for mine, then grade me.'));
    if(id==='whatitdoesbest')for(const [stem,text] of [['where-ai-works-best-strengths-1','Turn a voice memo into a to-do list.'],['where-ai-works-best-strengths-2','Figure out why your science experiment gave unexpected results.']])assert.ok((await board(stem).innerText()).includes(text));
-   if(id.startsWith('opener')&&id!=='openerfinish')assert.equal(await page.locator('.phone-remaining-board > .phone-reading-stack > li').count(),3);
+   if(id.startsWith('opener')&&id!=='openerfinish')assert.equal(await page.locator('.phone-remaining-board > .phone-reading-stack > li').count(),id==='openerprotect'?2:3);
    if(id==='choosemodel')for(const text of ['only two people know how to edit video.','Texas A&M in College Station versus UT Austin?','undergraduate research opportunities, admissions requirements, and costs. Show your sources.'])assert.ok((await page.locator('#main-content').innerText()).includes(text));
    if(id==='wherestheline')for(const text of ['DraftKings put the technology into use and continued developing it.','DraftKings chose not to put this predictive technology into use.','DraftKings disputes targeting customers based on losses.'])assert.ok((await page.locator('#main-content').innerText()).includes(text));
    if(id==='openerfinish') {
@@ -181,12 +191,12 @@ const lessons={
    if(await field.count()){const old=await field.inputValue();await field.fill('Phone readability check');assert.equal(await field.inputValue(),'Phone readability check');await field.fill(old);}
    if(await toggle.count()){await toggle.click();assert.equal(await page.locator(selector+':visible').count(),0);await toggle.click();assert.equal(await page.locator(selector+':visible').count(),count);}
    const next=page.getByRole('button',{name:/Mark as complete|Next Lesson/}).last();assert.equal(await next.count(),1,id+' next lesson remains reachable');
-   await page.emulateMedia({media:'print'});assert.equal(await page.locator(selector+':visible').count(),0);assert.equal(await page.locator(desktop+':visible').count(),count);
+   await page.emulateMedia({media:'print'});assert.equal(await page.locator(selector+':visible').count(),shared?count:0);assert.equal(await page.locator(desktop+':visible').count(),count);
    await page.emulateMedia({media:'screen'});await next.click();await page.waitForFunction(id=>JSON.parse(localStorage.getItem('llm-explorer-progress')).activeSection!==id,id);assert.deepEqual(errors,[],id);await context.close();console.log('PASS',id,count,'boards');
   }
   // A short fine-pointer desktop window must keep the desktop representation.
   const ctx=await browser.newContext({viewport:{width:844,height:390},hasTouch:false});await ctx.route(/script\.google|script\.googleusercontent|\.mp4/,r=>r.abort());await ctx.addInitScript(()=>{localStorage.clear();localStorage.setItem('llm-user-name','Phone Review');localStorage.setItem('llm-explorer-progress',JSON.stringify({activeSection:'prediction',visited:['prediction'],completed:[]}));});const p=await ctx.newPage();await p.goto(base+'/index.html',{waitUntil:'networkidle'});await p.locator('.lesson-reading-toggle').click();assert.equal(await p.locator('.answer-lesson-board-desktop:visible').count(),2);await ctx.close();
   if(process.env.PHONE_REMAINING_OUTPUT){fs.mkdirSync(process.env.PHONE_REMAINING_OUTPUT,{recursive:true});fs.writeFileSync(path.join(process.env.PHONE_REMAINING_OUTPUT,'phone-checks.json'),JSON.stringify(records,null,2));}
-  console.log('PASS: 47 adapted boards, two reference boards, 22 pages, phone widths, coarse landscape, breakpoints, visible accessible representations, exact examples and relationships, reading toggles, input fields, navigation and print.');
+  console.log('PASS: '+Object.values(lessons).flat().length+' adapted boards, two reference boards, '+(Object.keys(lessons).length+1)+' pages, phone widths, coarse landscape, breakpoints, visible accessible representations, exact examples and relationships, reading toggles, input fields, navigation and print.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

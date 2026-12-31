@@ -1,5 +1,7 @@
 # Be Smarter Than the Tool · Video review
 
+[December 30 publication checks](../../video-audit/batch-release-2026-12-30/RELEASE.md) · Nine videos and nine caption files verified.
+
 [Review the six screen space edits](space-revisions-visuals.html) · [Start with AI is Different](index.html?lesson=3&revision=space&at=11). All six videos from `996ee3c8` are live. Their video and English caption files match the approved copies. [Publication checks](space-revisions/README.md#publication-checks)
 
 [December 26 publication checks](../../video-audit/batch-release-2026-12-26/RELEASE.md) · 24 videos and 24 English caption files verified.
@@ -87,7 +89,7 @@ The opener, [How AI Learns](index.html?lesson=19&at=0), Tokens, [Transformer](in
 
 ## Avoid Traps
 
-[Two-question opener](index.html?lesson=27&revision=55ff895cd6ae&at=52.7) shipped locally in `94336a12` and is queued for batch deployment. [Hallucination](index.html?lesson=28&at=0) shipped locally in `4321d0fd` and is queued for batch deployment. [Document Trap](index.html?lesson=30&at=0) shipped locally in `fba6262a` and is queued for batch deployment. [Trust Trap](index.html?lesson=31&at=0) shipped locally in `4affb9c0` and is queued for batch deployment. [Training Bias](index.html?lesson=29&at=0) shipped locally in `b6043eaf` and is queued for batch deployment. [Support Trap](index.html?lesson=33&at=0) shipped locally in `f209a409` and is queued for batch deployment. [Flattery Trap](index.html?lesson=32&at=0) shipped locally in `3e244db2` and is queued for batch deployment. Fake Trap has been retired. Review IDs are unchanged.
+[Two-question opener](index.html?lesson=27&revision=55ff895cd6ae&at=52.7) went live in batch `6f368416`. [Hallucination](index.html?lesson=28&at=0) shipped locally in `4321d0fd` and is queued for batch deployment. [Document Trap](index.html?lesson=30&at=0) shipped locally in `fba6262a` and is queued for batch deployment. [Trust Trap](index.html?lesson=31&at=0) shipped locally in `4affb9c0` and is queued for batch deployment. [Training Bias](index.html?lesson=29&at=0) shipped locally in `b6043eaf` and is queued for batch deployment. [Support Trap](index.html?lesson=33&at=0) shipped locally in `f209a409` and is queued for batch deployment. [Flattery Trap](index.html?lesson=32&at=0) shipped locally in `3e244db2` and is queued for batch deployment. Fake Trap has been retired. Review IDs are unchanged.
 
 [Flattery Trap conclusion](avoid-traps-updated-visuals.html#closing-32)
 
@@ -105,7 +107,7 @@ The opener, [How AI Learns](index.html?lesson=19&at=0), Tokens, [Transformer](in
 
 ## Navigate the Future
 
-[Opener](index.html?lesson=35&at=0) shipped locally in `98e04bbd` and is queued for batch deployment. [Loudest Voices](index.html?lesson=36&at=0) shipped locally in `a11750bd` and queued for batch deployment. [Pace of Change](index.html?lesson=37&at=0) shipped locally in `b3077327` and queued for batch deployment. [Big Downside](index.html?lesson=38&at=0) shipped locally in `aa446b39` and queued for batch deployment. [Big Upside](index.html?lesson=39&at=0) shipped locally in `7ef6e2cf` and queued for batch deployment. [AI Agents](index.html?lesson=41&at=0) shipped locally in `07bdb745` and queued for batch deployment. [Where Will AI Land?](index.html?lesson=40&at=0) shipped locally in `52bc13e5` and queued for batch deployment. [Work Changes](index.html?lesson=42&at=0) shipped locally in `1a08d27c` and queued for batch deployment. One lesson remains in review.
+[Opener](index.html?lesson=35&at=0) went live in batch `6f368416`. [Loudest Voices](index.html?lesson=36&at=0) went live in batch `6f368416`. [Pace of Change](index.html?lesson=37&at=0) went live in batch `6f368416`. [Big Downside](index.html?lesson=38&at=0) went live in batch `6f368416`. [Big Upside](index.html?lesson=39&at=0) went live in batch `6f368416`. [AI Agents](index.html?lesson=41&at=0) went live in batch `6f368416`. [Where Will AI Land?](index.html?lesson=40&at=0) went live in batch `6f368416`. [Work Changes](index.html?lesson=42&at=0) went live in batch `6f368416`. One lesson remains in review.
 
 [Review Where AI Lives](index.html?lesson=43&revision=future&at=0) · [Compare earlier and revised frames](navigate-the-future-updated-visuals.html) · [Section notes](navigate-the-future/updated/REVIEW.md)
 

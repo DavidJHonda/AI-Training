@@ -1,6 +1,6 @@
 # Navigate the Future · Review copies
 
-Opener shipped locally in `98e04bbd` and queued for batch deployment. Loudest Voices shipped locally in `a11750bd` and queued for batch deployment. Pace of Change shipped locally in `b3077327` and queued for batch deployment. Big Downside shipped locally in `aa446b39` and queued for batch deployment. Big Upside shipped locally in `7ef6e2cf` and queued for batch deployment. AI Agents shipped locally in `07bdb745` and queued for batch deployment. Where Will AI Land? shipped locally in `52bc13e5` and queued for batch deployment. Work Changes shipped locally in `1a08d27c` and queued for batch deployment. [Continue with Where AI Lives](../../index.html?lesson=43&at=0).
+Opener went live in batch `6f368416`. Loudest Voices went live in batch `6f368416`. Pace of Change went live in batch `6f368416`. Big Downside went live in batch `6f368416`. Big Upside went live in batch `6f368416`. AI Agents went live in batch `6f368416`. Where Will AI Land? went live in batch `6f368416`. Work Changes went live in batch `6f368416`. [Continue with Where AI Lives](../../index.html?lesson=43&at=0).
 
 [Start with the opener](../../index.html?lesson=35&revision=future&at=0) · [Compare scenes](../../navigate-the-future-updated-visuals.html)
 

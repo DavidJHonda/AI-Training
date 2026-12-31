@@ -18,13 +18,11 @@ AI is the same. It has its rip currents, and recognizing them is the real skill.
 
 **Teaching content:**
 
-Three questions this section will help you answer.
+Two questions this section will help you answer.
 
 Why can AI sound so sure and still be wrong?
 
 When might I be trusting AI too much?
-
-If AI can create convincing fakes, what should I check before trusting what I see or hear?
 
 ## Closing Message
 

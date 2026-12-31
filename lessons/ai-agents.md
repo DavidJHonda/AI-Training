@@ -2,11 +2,13 @@
 
 # AI Agents
 
-An AI agent is a computer program that doesn’t just answer questions like a regular ChatGPT or Claude. It can actually take action to finish a job for you.
+You can ask AI how to fix a problem. Or, you can ask it to fix the problem for you.
 
-Some agents are built into apps you already use. For example, we used the built-in coding agents in ChatGPT and Claude to build this course. We don’t know how to write code, so we described what we wanted in plain English. The agents found the right file, changed the code, and tested the layout. Then we reviewed the lesson closely to make sure the change worked as intended and the lesson was easy for students to follow.
+That’s what an AI agent does. You give it a goal, and it can plan the steps and use the tools you allow to get the job done.
 
-Writing code is just one example. Across many kinds of work, AI agents are taking on tasks that people used to do themselves.
+Some agents are built into apps you already use. We used the coding agents in ChatGPT and Claude to build this course. We don’t know how to write code, so we described what we wanted in plain English. The agents found the right file, changed the code, and tested the layout. Then we tried it ourselves. Could a student open the transcript on a phone and still see the video?
+
+Writing code is just one example.
 
 ### Board 1: Agents Today
 
@@ -25,8 +27,6 @@ Research. People used to visit competitors’ websites one by one to compare pri
 Customer Service. People used to answer the phone and respond to customers in online chats. Now an agent can do both. When someone asks, “Where’s my package?” the agent can look up the order, check the tracking, and give them an update.
 
 Office Work. People used to copy sales figures into a spreadsheet and make slides for the weekly meeting. Now an agent updates the numbers and prepares the slides for the team.
-
-Agents can take a lot of busywork off people’s hands. But that raises a question many people are asking. If agents can do much of the work that makes up a job, what happens to the people doing that job today?
 
 So how does an agent actually do the work?
 
@@ -51,6 +51,20 @@ Four, check. Look at the result. Done, or not?
 Not done? Go again. The loop returns to the plan.
 
 The agent can finish, retry, or ask for help. You set the goal and judge the result.
+
+## How to Work With an Agent
+
+Say you tell an agent, “Find me the best deal on basketball shoes.”
+
+It finds a pair for $90. Shipping adds another $20. Would you want the agent to spend $110 without asking you?
+
+Give the agent one request with three parts.
+
+1. **Goal** — “Find the best deal on these basketball shoes in a size 11.”
+2. **Boundaries** — “Compare three reputable stores and keep the total under $100, including shipping.”
+3. **Approval** — “Show me your recommendation and wait for my approval before buying anything.”
+
+The agent compares prices. You decide whether to buy.
 
 ## Closing Message
 

@@ -11,19 +11,19 @@ def register():
  raw=s.split('cuts}=',1)[1].splitlines()[0][:-1]
  payload=json.loads(raw)
  entry=payload['films'][35]
- assert entry['i']==36 and entry['layoutVersion'] in (meta['sha256'][:12],m['sha256'][:12])
+ assert entry['i']==36 and entry['layoutVersion'] in ('758fdb1664cf',meta['sha256'][:12],m['sha256'][:12])
  previous=str(source.relative_to(E))
  now=str(movie.relative_to(E))
  if entry['src']==previous:
   (w/'previous-entry.json').write_text(json.dumps(entry))
   entry['beforeHeadlines']={k:entry[k] for k in ('src','length','layoutVersion','reviewKey','editLog','jumps','timeline','revised')}
  assert entry['beforeHeadlines']['src']==previous
- msg="What could go right? What could go wrong? Hear Amodei and Hinton on both questions, then follow a student from conflicting headlines to a finished open mic poster."
- jumps=[[0,'The feed'],[20.63,'What could go right?'],[29.41,'Medical progress'],[40.89,'What could go wrong?'],[57.52,'Unexpected goals'],[65.57,'What else did they say?'],[81.11,'Earlier detection'],[86.15,'Common ground'],[98.26,'In your hands'],[105.29,'Open mic'],[150.31,'Closing']]
+ msg='Follow opposing headlines into two expert predictions. See what both people have in common, then watch the open mic poster take shape from sketch to bulletin board. The narration is unchanged.'
+ jumps=[[0,'Conflicting headlines'],[20.63,'What could go right?'],[29.41,'Medical progress'],[40.89,'What could go wrong?'],[57.3,'Unexpected goals'],[65.57,'Amodei’s concern'],[81.11,'Hinton’s hope'],[86.15,'Common ground'],[98.26,'In your hands'],[105.29,'Open mic'],[112.5,'Sketch'],[122,'Color options'],[132.78,'Peer feedback'],[146.4,'Finished poster'],[150.31,'Closing']]
  length=clock(round(m['seconds']))
  key=m['sha256'][:12]
  entry.update(expertSources=json.loads((D/'sources.json').read_text()),src=now,installedReview=previous,oldLength='2:51',length=length,layoutVersion=key,
-  previousReviewKey='futureStyleDone',reviewKey='headlines36Done',revised=msg,jumps=jumps,proofTimes=[9,27,39.8,50,64,76,85,94,116,140,149,156],poster=pic(movie,3,784),pic=pic(movie,148,384),snapshotTime=148,
+  previousReviewKey='headlines36Done',reviewKey='print36Done',revised=msg,jumps=jumps,proofTimes=[9,27,39.8,50,64,76,85,94,116,124,135,140,149,156],poster=pic(movie,3,784),pic=pic(movie,148,384),snapshotTime=148,
   vtt=webvtt.read_text(),captionLines=[[0,m['seconds'],1]],timeline=[],
   editLog=[[t,o,desc,d,previous] for t,o,desc,d in [
     (20.63,20.63,"New opening question",1.9),(29.41,33.21,"Removed label",1.23),
@@ -49,9 +49,10 @@ def register():
  comp=doc[:start]+'\n'.join(section)+doc[stop:]
  info=E/'Review-cuts.md';md=info.read_text()
  md,n=re.subn(r'^\| 36 \| .*$',f"| 36 | [Loudest Voices]({now}) | {length} | [Transcript](transcripts/36.txt) · [VTT]({webvtt.relative_to(E)}) |",md,flags=re.M);assert n==1
- total=sum(int(d['length'].split(':')[0])*60+int(d['length'].split(':')[1]) for d in payload['films'])
- cnt=sum(d['vtt'].count('-->') for d in payload['films'])
- md=re.sub('All 53 videos · .*',f'All 53 videos · {total//3600} hours {round(total%3600/60)} minutes · {cnt:,} English cues',md)
+ active=[x for x in payload['films'] if not x.get('retired')]
+ total=sum(int(d['length'].split(':')[0])*60+int(d['length'].split(':')[1]) for d in active)
+ cnt=sum(d['vtt'].count('-->') for d in active)
+ md=re.sub(r'All [0-9]+ videos · .*',f'All {len(active)} videos · {total//3600} hours {round(total%3600/60)} minutes · {cnt:,} English cues',md)
  notes=B/'REVIEW.md';intro=notes.read_text()
  duration=clock(round(m['seconds']+json.loads((B/'voyage/manifest.json').read_text())['seconds']+sum(x['seconds'] for x in json.loads((B/'manifest.json').read_text())[2:])))
  intro=re.sub('The nine review cuts now run [0-9:]+',f'The nine review cuts now run {duration}',intro)

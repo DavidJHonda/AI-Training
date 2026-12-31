@@ -72,9 +72,11 @@ Here’s the risk: **AI can make you productive before it makes you knowledgeabl
 
 You might be asked to investigate a problem and recommend what to do before you understand the field well enough to judge AI’s suggestions.
 
-What can you do? Use some of the time AI saves to build your own understanding. In our example, read a sample of the reviews and write down what you notice before looking at AI’s summary. Then compare: what did you miss, and what did AI miss?
+So how do you build that knowledge?
 
-What can you do today? Learn. And learn more. And you’re in the best place in the world to do it: school.
+**1. Learn on the job.** Use some of the time AI saves you to learn. Read a few customer reviews yourself. How long did the cable last? What did customers expect? The more you understand what matters to them, the better you can judge which fix to recommend.
+
+**2. Learn before the job.** You can start building that judgment in school. When you use evidence to support an argument in English or check a claim against data in science, you’re practicing skills you’ll need to evaluate AI’s suggestions at work.
 
 ## Closing Message
 

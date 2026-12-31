@@ -5,7 +5,7 @@ check.src=lambda i:source
 check.out=lambda i:movie
 check.master=lambda i:full
 check.vtt=lambda i:webvtt
-edges=[(.25,'opening'),(6.1,'street'),(7.25,'street-settled'),(16,'shutters'),(17.33,'rain'),(21.23,'both'),(23,'paper'),(24.2,'paper-settled'),(27.1,'desk'),(27.9,'unroll'),(31.1,'chart'),(36.43,'ink'),(41.53,'serpent'),(48.03,'storm'),(48.9,'storm-settled'),(52.705,'cut'),(52.8,'calm'),(54.35,'calm-settled'),(60.66,'sea'),(61.56,'sea-settled'),(68.3,'fog'),(71.67,'coast'),(73.23,'survey'),(74.27,'chart-settled'),(80.7,'island'),(82.2,'takeaway'),(86.572,'cut'),(86.7,'questions'),(104.13,'close'),(106.3,'line2'),(3296/30,'outro')]
+edges=[(t,'scene') for t in [.25,1.6,2.42,6.7,15.95,16.33,21.15,22.25,25,27.8,35.1,36.5,37.6,42.8,48,52.9,55,56.35,58.2,66.5,73.7,78.8,82.48,84.55,87.5,91.905,92,109.44,111.62,115.2]]
 if __name__=='__main__':
  check.check(35)
  m=json.loads((w/'report.json').read_text())
@@ -15,13 +15,13 @@ if __name__=='__main__':
  m['guardFrames']=[a['frame'] for a in audit['boundaries']]
  m['flags']=[a for a in audit['boundaries'] if not a['pass']]
  print('flags',m['flags'])
- m.update(priorSeconds=meta['seconds'],scenePlan=edges,art={p.name:sha(p) for p in D.glob('*.png')})
+ m.update(priorSeconds=meta['seconds'],scenePlan=edges,art={'voyage.h':sha(D/'voyage.h')})
  (D/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
  data=sp.run([ff,'-hide_banner','-i',movie,'-vn','-af','silencedetect=n=-40dB:d=0.1','-f','null','-'],capture_output=True,check=True).stderr.decode()
- print([(float(a),float(b)) for a,b in re.findall(r'silence_start: ([\d.]+).*?silence_end: ([\d.]+)',data,re.S) if any(float(a)<=u<=float(b) for u in [.1,52.705,86.572,110])])
+ print([(float(a),float(b)) for a,b in re.findall(r'silence_start: ([\d.]+).*?silence_end: ([\d.]+)',data,re.S) if any(float(a)<=u<=float(b) for u in [.1,52.705,91.905,115.2])])
  for clip in [movie,full]:
-  a=audio(clip);print(clip.name,len(a)/48000,'outro peak',abs(a[3296*1600:]).max())
-  assert abs(a[3296*1600:]).max()<.0001
+  a=audio(clip);print(clip.name,len(a)/48000,'outro peak',abs(a[3456*1600:]).max())
+  assert abs(a[3456*1600:]).max()<.0001
  # compact audit strips for each inspected edit
  montage=Image.new('RGB',(6*178,len(edges)*92),'#fff')
  for j,(t,k) in enumerate(edges):

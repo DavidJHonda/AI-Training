@@ -10,12 +10,16 @@ recordings. The [shared workflow](README.md) defines each production method.
 
 ## The one question
 
-For the five section openers (David, 2026-11-11), judge the analogy, all three
+For the five section openers (David, 2026-11-11), judge the analogy, all current
 guiding questions spoken once in order, and the existing closing lines. Leave
 the guiding questions unanswered for later lessons. Showing an uploaded board
 is optional; its absence does not fail the roll or require an insert. Immediately
-before the questions, use the shared spoken introduction: “This section will help you answer three specific questions.”
-(David, 2026-11-11 follow-up). Standard lesson videos keep their existing rules.
+before the questions, introduce the current count for that section.
+
+- In Avoid Traps, say “This section will help you answer two specific questions.”
+- In the other four openers, say “This section will help you answer three specific questions.”
+
+Standard lesson videos keep their existing rules.
 
 **Does the narration teach the current lesson accurately, clearly, and
 completely?** A student who watches instead of reading must lose no essential

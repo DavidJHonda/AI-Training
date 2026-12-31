@@ -110,7 +110,6 @@ BOARDS = (
         rows=(
             Row("Why can AI sound so sure and still be wrong?"),
             Row("When might I be trusting AI too much?"),
-            Row("If AI can create convincing fakes, what should I check before trusting what I see or hear?"),
         ),
         page_output="course-assets/avoid-traps-opener/avoid-traps-opener-section-map.jpg",
         prep_output="course-assets/avoid-traps-opener/opener-avoid-2-map.jpg",
@@ -169,8 +168,8 @@ def multiline(draw, x: int, y: int, lines: list[str], font, fill: str) -> None:
 
 
 def render_questions(board: MapBoard) -> Image.Image:
-    """Three tinted question cards inside the opener's white content sheet."""
-    assert len(board.rows) == 3
+    """Tinted question cards inside the opener's white content sheet."""
+    assert len(board.rows) in (2, 3)
     font = face("bold", 40)
     measure = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     card_left, card_right = SHEET_LEFT + 48, SHEET_RIGHT - 48
@@ -197,7 +196,7 @@ def render_questions(board: MapBoard) -> Image.Image:
                 lines = clauses
         prepared.append(lines)
 
-    # Equal cards keep the three questions visually parallel; the longest sets
+    # Equal cards keep the questions visually parallel; the longest sets
     # their shared height instead of forcing its text to a smaller size.
     row_height = max(160, max(len(lines) for lines in prepared) * 54 + 52)
     card_top, card_gap = SHEET_TOP + 102, 20
@@ -208,7 +207,8 @@ def render_questions(board: MapBoard) -> Image.Image:
     draw.rounded_rectangle((0, 0, WIDTH - 1, height - 1), radius=22, fill=FRAME)
     draw_tracked(draw, (TITLE_LEFT, 31), board.title, face("bold", 56), INK, BOARD_TITLE_TRACKING)
     draw.rounded_rectangle((SHEET_LEFT, SHEET_TOP, SHEET_RIGHT, sheet_bottom), radius=20, fill=WHITE)
-    draw.text((card_left, SHEET_TOP + 38), QUESTION_INTRO, font=face("medium", 26), fill=BODY)
+    intro = "Two questions this section will help you answer." if len(board.rows) == 2 else QUESTION_INTRO
+    draw.text((card_left, SHEET_TOP + 38), intro, font=face("medium", 26), fill=BODY)
 
     tints = ("#eeebfb", "#e8eefc", "#e4f2f1")
     text_colors = (ACCENTS[0], ACCENTS[1], "#17766f")

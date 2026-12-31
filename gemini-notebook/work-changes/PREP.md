@@ -75,9 +75,9 @@ as the new narration plan.
 - Automate and augment both use examples from the assignment; the ownership point
   remains clear.
 - The lost training opportunity is explained through learning about customers.
-- The productivity-before-knowledge risk leads to the concrete response: read a
-  sample, note observations before AI’s summary, then compare.
-- What can you do today leads to learning and school. Both closing ideas are taught,
+- The productivity risk leads to learning on the job. Read customer reviews
+  yourself to build the judgment you need to recommend a fix.
+- Connect school today to working with AI tomorrow. Teach both closing ideas
   in order, with no lab instructions or narration afterward.
 
 The full beat spine is in `scripts/video/kits/NAVIGATE-THE-FUTURE-VIDEO-KITS.md`.

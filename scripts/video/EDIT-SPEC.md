@@ -68,6 +68,19 @@ from that lesson’s own published project.
 
 ### Brand and visual variety
 
+- **Keep the course's visual identity while varying the storytelling.**
+  Vary the setting, composition, visual metaphor and action. Keep the
+  expressive type, textured color, illustrated objects, contrast and
+  purposeful motion of *What's an LLM?*. For a more mature treatment,
+  refine the drawing, proportions and details within that style. A real
+  portrait or historical photograph can help when identity matters.
+  Get approval before adopting a photographic or cinematic style for
+  an entire lesson.
+- **Before a full rebuild**, compare three proposed frames (including an
+  ordinary teaching moment) beside approved course scenes at phone size.
+  Hide the branding on both. If they no longer look like the same course,
+  revise the design before rendering. Check the same spoken passage in
+  the earlier cut for clear explanations or effective motion to preserve.
 - **Keep the course recognizable.** Use the [slim navy footer](#slim-course-footer),
   typography, core color palette, conversational narration, music-free
   soundtrack and standard silent URL outro. See §§7 and 9 for the outro
@@ -261,6 +274,19 @@ for comparison. In the next example, trace each “it” back to “cat” or
 
 ### Visual storytelling
 
+**Show real-world examples unfolding.** When the narrator describes an
+action, let students see who does what and what changes as a result.
+In *Big Upside*, show the phone finding a line on a menu and reading it
+aloud. A card labeled “Menu” leaves that work to the narration. Use type
+for definitions, distinctions, questions and conclusions. Keep essential
+spoken explanations and captions accessible.
+
+During review, mute each demonstration. Can you follow what happened
+from the pictures alone? If only the words change, revise the action.
+Then restore sound and check the timing. When sound is part of the
+example, give it a visible counterpart, such as a highlight on the exact
+line being read and a waveform that moves with the voice.
+
 Pick the simplest treatment that makes the idea stick. A single image,
 an animated question or a well-timed reveal may be enough. These are
 options, with no required sequence or quota of examples.
@@ -351,7 +377,7 @@ board appearance is optional. Uploads support accurate narration; they do not
 require an on-screen insert or a board walk. Keep useful illustrated scenes
 instead when they serve the opener. If a course board is used in the finished
 edit, use its current canonical asset and apply the relevant treatment below.
-The three guiding questions and existing closing lines remain spoken requirements.
+The current guiding questions and existing closing lines remain spoken requirements.
 
 Wherever the roll shows a lesson board, the candidate shows the exact current
 JPG asset from `course-assets/<lesson>/` as referenced by `index.html`, never

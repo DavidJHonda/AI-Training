@@ -17,10 +17,13 @@ Do not change the live lesson or finished video merely to prepare a source bundl
 **Section opener exception (David, 2026-11-11):** Work With AI, Understand AI,
 Avoid Traps, Navigate the Future, and Build Your Skills still upload their boards
 as wording references, but showing those boards in the video is optional.
-Require all three guiding questions to be spoken exactly once, without answering
+Require all current guiding questions to be spoken exactly once, without answering
 them in the opener. Preserve the analogy and exact closing lines. Immediately
-before the questions, require the same spoken introduction in all five openers:
-“This section will help you answer three specific questions.” (David, 2026-11-11 follow-up).
+before the questions, introduce the current count for that section.
+
+- In Avoid Traps, say “This section will help you answer two specific questions.”
+- In the other four openers, say “This section will help you answer three specific questions.”
+
 Do not require board shots or full roadmap explanations to satisfy the
 standard-lesson rules below.
 
@@ -104,7 +107,7 @@ and registry entry for a full narration reroll. Where's the Line? is an example 
      Introduce the idea directly. Mention the board only when it helps
      students locate evidence. Include the full source material in Markdown
      even when illustrative list items can be read silently. In the five openers,
-     use only the shared introduction above before the three questions.
+     use only the shared introduction above before the questions.
      Retire the older roadmap introduction and row-by-row walkthrough.
    - A banner line goes in the Markdown like every other board point, but into the
      prompt's verbatim list only when it reads as speech. A fragment such as "Repeat with

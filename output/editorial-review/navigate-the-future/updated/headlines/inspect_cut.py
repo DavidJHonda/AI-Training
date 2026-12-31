@@ -6,7 +6,7 @@ check.out=lambda i:movie
 check.master=lambda i:full
 check.vtt=lambda i:webvtt
 markers=json.loads((w/'edit.json').read_text())['markers']
-edges=sorted([(v,k) for k,v in markers.items() if v>0]+[(x,'scene') for x in [1.12,6.26,10.65,15.36,32,37.48,52.38,57.52,59.35,61.29,74.12,112.43,117.82,121.35,125.23,128.39,132.62,137.6,142.47,145.48,146.55,153.41]])
+edges=sorted([(v,k) for k,v in markers.items() if v>0]+[(x,'scene') for x in [.75,3.7,7.2,10.58,15.43,32.3,37.55,52.38,57.3,59.02,61.45,74,82.57,100.67,109.1,112.5,117.8,122,125.37,128.37,132.78,137.38,138.61,142.52,146.39,153.41]])
 if __name__=='__main__':
  check.check(36)
  m=json.loads((w/'report.json').read_text())
@@ -16,7 +16,7 @@ if __name__=='__main__':
  m['guardFrames']=[a['frame'] for a in audit['boundaries']]
  m['flags']=[a for a in audit['boundaries'] if not a['pass']]
  print('flags',m['flags'])
- m.update(priorSeconds=meta['seconds'],scenePlan=edges,art={p.name:sha(p) for p in list(D.glob('*.png'))+list(D.glob('*.jpg'))})
+ m.update(priorSeconds=meta['seconds'],scenePlan=edges,art={p.name:sha(p) for p in [D/'headlines.h']+list(D.glob('*.jpg'))})
  (D/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
  data=sp.run([ff,'-hide_banner','-i',movie,'-vn','-af','silencedetect=n=-40dB:d=0.1','-f','null','-'],capture_output=True,check=True).stderr.decode()
  print([(float(a),float(b)) for a,b in re.findall(r'silence_start: ([\d.]+).*?silence_end: ([\d.]+)',data,re.S) if any(float(a)<=u<=float(b) for u in markers.values())])

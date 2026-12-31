@@ -335,9 +335,9 @@ automatic medical decisions, approved antibiotic treatment, or guaranteed warnin
 
 1. Open with the definition and how the authors used coding agents to build the course. Show the agents editing and testing, then the authors reviewing the lesson.
 2. Show **Agents Today** with Coding, Research, Customer Service, and Office Work in card order. For Customer Service, include phone calls, online chat, and the package-tracking example.
-3. Move to a drawn scene for the busywork paragraph. Leave the question about workers open.
+3. Go straight from the weekly slides to the question about how an agent does the work. Save the jobs discussion for Work Changes.
 4. Show **How an Agent Works** with Goal, Plan, Act, Check and the return to Plan. Speak the footer exactly, including the options to finish, retry, or ask for help.
-5. Cut directly to the closing board for the two closing lines. The basketball exercise and discussion are on-page activities.
+5. Use the basketball shoes to teach how to set a goal, give boundaries and require approval. Read the three parts as one request. End on the closing board with the two closing lines. The highlight reel exercise and discussion are on-page activities.
 
 All three JPGs are the current course images. Save the raw roll as `Prompts/ai-agents-reroll.mp4`, using the next unused numbered name if needed.
 

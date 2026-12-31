@@ -70,7 +70,7 @@ def prepare_audio():
  sp.run([ff,'-v','error','-y','-f','f32le','-ar','48000','-ac','2','-i',w/'audio.raw','-ac','1','-ar','24000',w/'listen.wav'],check=True)
  return n
 def compile_film():
- for png in list(D.glob('*.png'))+list(D.glob('*.jpg')):
+ for png in D.glob('*.jpg'):
   dest=w/png.name
   if dest.is_symlink():assert dest.resolve()==png
   else:shutil.copyfile(png,dest)
@@ -83,7 +83,7 @@ def compile_film():
  shared=(B/'scenes.h').read_text()
  code+=shared[shared.index('void thoughtLines'):shared.index('void scene()')]
  code+='\n#include "headlines.h"\n'
- code+=(O/'render.h').read_text().replace('push(0,80);','push(0,720);').replace('1280,80),bar','1280,56),bar').replace('j=w*(h/9);j<w*h','j=0;j<w*(h*664/720)').replace('((r>>24)+(r>>16&255)-255)*.013','(int((r>>24)+(r>>16&255))-255)*.024')
+ code+=(O/'render.h').read_text().replace('push(0,80);','push(0,720);').replace('1280,80),bar','1280,56),bar').replace('j=w*(h/9);j<w*h','j=0;j<w*(h*664/720)').replace('((r>>24)+(r>>16&255)-255)*.013','(int((r>>24)+(r>>16&255))-255)*.046')
  (w/'film.cpp').write_text(code)
  sp.run(['clang++','-O3','-std=c++17','-ffast-math',*['-I'+str(x) for x in [w,D,S,O,V]],'-framework','CoreText','-framework','CoreGraphics','-framework','CoreFoundation','film.cpp','-o','draw'],cwd=w,check=True)
 def preview():

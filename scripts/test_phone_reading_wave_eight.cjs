@@ -6,7 +6,7 @@ const path = require('node:path');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8796';
 const lessons = {
   agents: ['agentsUses','agentsLoop'],
-  integrity: ['integritySchool','integrityAllowed','integritySharing','integrityPhoto']
+  integrity: ['integritySchool']
 };
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -30,6 +30,15 @@ const lessons = {
       for (const [width, height] of [[320, 850], [390, 850], [430, 850], [760, 850], [761, 850], [844, 390], [1024, 1000], [1280, 1000], [1440, 1000]]) {
         await page.setViewportSize({ width, height });
         await page.waitForTimeout(250);
+        if (id === 'integrity') {
+          for (const selector of ['.honesty-essay','.honesty-responsibilities','.privacy-questions','.privacy-scene','.privacy-portal','.privacy-stub','.privacy-phone','.privacy-case']) {
+            const fit = await page.locator(selector).evaluateAll(items => items.length > 0 && items.every(el => {
+              const r = el.getBoundingClientRect();
+              return r.width > 0 && r.left >= 0 && r.right <= innerWidth+1 && el.scrollWidth <= el.clientWidth + 1;
+            }));
+            assert.ok(fit, selector+' fits at '+width);
+          }
+        }
         const mobile = width <= 760 || height <= 500;
         assert.equal(await page.locator('.phone-reading-mobile:visible').count(), mobile ? kinds.length : 0);
         assert.equal(await page.locator('.phone-reading-desktop img:visible').count(), mobile ? 0 : kinds.length);
@@ -75,15 +84,42 @@ const lessons = {
         await reportLimit.click();
         assert.ok(await page.getByText(/Tell your human what happened so they can decide when to try again/).isVisible());
       } else {
-        assert.deepEqual(await page.locator('[data-phone-reading-board="integritySchool"] h4').allTextContents(),['Acceptable','Follow the Rules','Unacceptable']);
-        const school=await page.locator('[data-phone-reading-board="integritySchool"] .phone-reading-mobile').innerText();for(const phrase of ['work you understand and created.','Check the policy and disclose your use.','when the assignment prohibits it.'])assert.ok(school.includes(phrase));
-        assert.deepEqual(await page.locator('[data-phone-reading-board="integrityAllowed"] h4').allTextContents(),['1Understand It','2Show Your Process','3Explain AI’s Role']);
-        const sharing=await page.locator('[data-phone-reading-board="integritySharing"] .phone-reading-mobile').innerText();for(const phrase of ['Keep it general whenever possible.','Include only what the answer truly needs.','other people’s private information.'])assert.ok(sharing.includes(phrase));
-        const photo=page.locator('[data-phone-reading-board="integrityPhoto"] .phone-reading-mobile');assert.deepEqual(await photo.locator('.phone-eight-photo-key li').allTextContents(),['YOUR NAME','YOUR SCHOOL AND CLASS','YOUR LOCKER COMBINATION','A PRESCRIPTION MEDICATION','YOUR HOME ADDRESS','A PRIVATE NOTIFICATION']);
-        assert.deepEqual(await photo.locator('ol.phone-eight-photo-key li').evaluateAll(items=>items.map(item=>item.dataset.number)),['1','2','3','4','5','6'],'Let the ordered list supply the spoken numbering');
-        assert.deepEqual(await photo.locator('.phone-eight-pin').allTextContents(),['1','2','3','4','5','6']);assert.ok(await photo.locator('.phone-eight-pin').evaluateAll(ns=>ns.every(n=>parseFloat(getComputedStyle(n).fontSize)>=16)));
-        const tree=await photo.ariaSnapshot();assert.equal(tree.includes('Photographed homework with six numbered privacy exposures.'),true);assert.equal(tree.split('YOUR LOCKER COMBINATION').length-1,1);
-        const chunks=page.locator('button.redact-chunk');assert.ok(await chunks.count()>10);for(let i=await chunks.count()-1;i>=0;i--)await chunks.nth(i).click();assert.ok((await page.locator('#main-content').innerText()).includes('Privacy becomes a habit.'));assert.equal(await page.getByText('Better Version',{exact:true}).count(),4);
+        assert.deepEqual(await page.locator('[data-phone-reading-board="integritySchool"] h4').allTextContents(),['Follow the Rules','Acceptable','Unacceptable']);
+        const school=await page.locator('[data-phone-reading-board="integritySchool"] .phone-reading-mobile').innerText();for(const phrase of ['Check your teacher’s instructions.', 'Disclose your use.', 'When permitted, use AI to learn, practice, get feedback, or improve your own work.','when the assignment prohibits it.'])assert.ok(school.includes(phrase));
+        assert.match(await page.locator('.honesty-essay').innerText(),/first student I taught to swim/);
+        assert.equal(await page.locator('.honesty-responsibilities h3').innerText(),'When AI Help Is Allowed');
+        assert.equal(await page.locator('.honesty-responsibilities svg:visible').count(),2);
+        assert.deepEqual(await page.locator('.honesty-responsibilities h4').allTextContents(),['Understand your work','Keep a record']);
+        assert.match(await page.locator('.honesty-responsibilities').innerText(), /what you did and where AI helped/);
+        const questions=await page.locator('.privacy-questions').innerText();
+        for(const prompt of ['What does AI actually need?', 'Who am I sharing it with?', 'What could happen if this got out?'])assert.ok(questions.includes(prompt));
+        assert.ok(await page.getByText('Before uploading a screenshot, photo or document, check what else you’re sending. You might be sharing more than you realize.', {exact:true}).isVisible());
+        assert.equal(await page.getByRole('heading',{name:/What else are you sending/i}).count(),0);
+        const cases=page.locator('.privacy-case');
+        assert.equal(await cases.count(),3);
+        assert.match(questions,/college financial aid application/);
+        assert.match(questions,/82%.*85%.*20%/);
+        assert.doesNotMatch(questions,/acceleration/);
+        assert.equal(await page.getByText('Already shared something private?', {exact:true}).count(),0);
+        assert.equal(await cases.locator('.privacy-scene').count(),3);
+        assert.match(await cases.nth(1).innerText(),/Federal withholding/);
+        assert.match(await cases.last().innerText(),/Please keep this between us/);
+        assert.match(await cases.first().innerText(),/Student ID 04821/);
+        for(const [i,answer] of [1,2,0].entries()){
+          const buttons=cases.nth(i).getByRole('button');
+          assert.equal(await buttons.count(),3);
+          for (const label of await buttons.allTextContents()) {
+            assert.match(label,/\byou(?:r)?\b/i);
+            assert.doesNotMatch(label,/\b(?:I|my|me)\b/i);
+          }
+          for (const choice of [(answer+1)%3,(answer+2)%3,answer]) {
+            await buttons.nth(choice).click();
+            assert.equal(await buttons.nth(choice).getAttribute('aria-pressed'),'true');
+            const feedback=await cases.nth(i).getByRole('status').textContent();
+            assert.match(feedback,choice===answer?/correct/i:/not quite/i);
+          }
+          assert.equal(await page.getByText('One last check before you send.').count(),i===2?1:0);
+        }
       }
       await page.emulateMedia({ media: 'print' });
       assert.equal(await page.locator('.phone-reading-mobile:visible').count(), 0);
@@ -92,6 +128,6 @@ const lessons = {
       await context.close();
     }
     if (process.env.PHONE_WAVE_OUTPUT) { fs.mkdirSync(process.env.PHONE_WAVE_OUTPUT, { recursive: true }); fs.writeFileSync(path.join(process.env.PHONE_WAVE_OUTPUT, 'phone-checks.json'), JSON.stringify(records, null, 2)); }
-    console.log('PASS: six boards; phone, landscape, breakpoints, readable HTML, complete comparisons, exact qualifications, agent return to Plan and focus, six photo-marker relationships, accessible representations, all lesson activities, print and no runtime errors');
+    console.log('PASS: three illustration boards and two responsibilities; phone, landscape, breakpoints, readable HTML, complete comparisons, exact qualifications, agent return to Plan and focus, privacy reminder and all nine sharing choices, accessible representations, all lesson activities, print and no runtime errors');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

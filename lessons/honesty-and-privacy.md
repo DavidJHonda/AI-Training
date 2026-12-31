@@ -2,39 +2,45 @@
 
 # Honesty & Privacy
 
-You send a friend a draft of your college essay and ask for feedback. Instead, they copy your opening into their own essay and claim they wrote it. Obviously, your friend wasn’t honest. They put their name on work they didn’t create.
+You send a friend a draft of your college essay and ask for feedback. Here’s how your essay begins.
+
+> The first student I taught to swim refused to get in the water. So for twenty minutes, we just sat together at the edge of the pool.
+
+Your friend copies that opening into their own essay and claims they wrote it. They put their name on work they didn’t create.
 
 AI does not change the honesty question. If your name goes on the work, be truthful about what you created, how AI helped, and whether you followed the rules.
 
 ## HONESTY
 
-AI is an incredibly powerful tool for learning. But there’s a difference between using AI to learn and using AI to skip learning. The line isn’t always obvious, so let’s make it clear.
+So, how should you use AI in school?
 
-### Board 1: Using AI in School
+### Using AI in School
 
-**Image file:** `honesty-and-privacy-school.jpg`
+**Image file:** `honesty-and-privacy-school-rules.jpg`
 
-![Using AI in School](../course-assets/honesty-and-privacy/honesty-and-privacy-school.jpg)
-
-**Teaching content:**
-
-Acceptable: use AI to learn, practice, get feedback, or improve work you understand and created.
-
-Follow the rules: AI help may be allowed in one class and prohibited in another. Check the policy and disclose your use.
-
-Unacceptable: submit AI-generated work as your own, or use AI when the assignment prohibits it.
-
-When it’s okay to use AI in class, there are a few smart guidelines to follow.
-
-### Board 2: When AI Help Is Allowed
-
-**Image file:** `honesty-and-privacy-best-practices.jpg`
-
-![When AI Help Is Allowed](../course-assets/honesty-and-privacy/honesty-and-privacy-best-practices.jpg)
+![Using AI in School](../course-assets/honesty-and-privacy/honesty-and-privacy-school-rules.jpg)
 
 **Teaching content:**
 
-There are three steps. Step 1, understand it: explain the ideas and choices yourself. Step 2, show your process: keep drafts, sources, and AI conversations. Step 3, explain AI’s role: clearly say what you did and how AI helped.
+Follow the Rules: Check your teacher’s instructions. AI may be allowed in one class and prohibited in another. Disclose your use.
+
+Acceptable: When permitted, use AI to learn, practice, get feedback, or improve your own work.
+
+Unacceptable: Submit AI-generated work as your own or use AI when the assignment prohibits it.
+
+If your teacher allows AI feedback, you can ask for suggestions and revise the essay yourself. That’s **using AI to learn**. Having AI write the essay and submitting it as your own is **using AI to skip learning**.
+
+Even when your teacher allows AI, you’re still responsible for the work.
+
+### When AI Help Is Allowed
+
+#### Understand your work
+
+Make sure you understand the work well enough to explain the ideas and choices yourself.
+
+#### Keep a record
+
+Save your drafts, sources, and AI conversations so you can explain what you did and where AI helped.
 
 If your name is on the work, you own how it was made.
 
@@ -42,60 +48,26 @@ Honesty is about what you claim. Privacy is about what you reveal. Both require 
 
 ## PRIVACY
 
-You start a new chat and ask ChatGPT, “Help me improve my percentage.” You probably know that AI can’t help much because you didn’t share enough information. Do you want to improve your free throw percentage, your grade in physics, or what?
+You ask ChatGPT, “Help me improve my percentage.” Your free throw percentage? Your grade in physics? The answer depends on what you mean.
 
-Giving AI useful context can improve its answer. But this makes privacy difficult. The rule of thumb: give AI only the information it needs to help.
+Let’s say it’s physics. It’s quicker to send a screenshot of your grades than to type everything out. But that one tap could also send your name, student ID and grades in every other class.
 
-### Board 3: How Much Should You Share?
+A little context can make AI much more helpful. Before you send it, ask yourself, **“Is the help worth what I’m sharing?”**
 
-**Image file:** `honesty-and-privacy-privacy.jpg`
+### Three questions before you send
 
-![How much should you share?](../course-assets/honesty-and-privacy/honesty-and-privacy-privacy.jpg)
+1. **What does AI actually need?** To figure out what score you need on your physics final, AI needs three things. Your current grade (82%), your goal (85%) and how much the final counts (20%). You can leave out your name, student ID and other grades.
 
-**Teaching content:**
+2. **Who am I sharing it with?** You might enter your Social Security number on an official college financial aid application. But if you’re asking AI to explain a question on that application, just share the question.
 
-Usually fine: your interests, goals, preferences, and broad details about the situation.
+3. **What could happen if this got out?** Someone with access to your account could read your chats. What if they saw a private message a friend had trusted you with?
 
-Only when needed: health, medication, family situations, grades, income, expenses, or debt. Keep it general whenever possible. Include only what the answer truly needs.
+**Even the companies that build AI recommend keeping sensitive information out of your conversations.** That includes passwords, sign-in codes, account numbers and identification numbers. Be especially careful with other people’s private information.
 
-Keep out: passwords, security codes, account numbers, identification numbers, home addresses, and other people’s private information.
-
-It’s not just about what you type in a prompt. The same judgment applies to images, screenshots, PDFs, audio, and video.
-
-Picture this. You snap a quick photo of your math homework so AI can help with one of the problems. But, look at the photo. It includes personal information that AI doesn’t need to help you with the homework.
-
-### Board 4: Share Only What AI Needs
-
-**Image file:** `honesty-and-privacy-share-only.jpg`
-
-![Share Only What AI Needs](../course-assets/honesty-and-privacy/honesty-and-privacy-share-only.jpg)
-
-**Teaching content:**
-
-A photo of a math worksheet also reveals the student’s name, school and class, locker combination, prescription medication, home address, and a private phone notification.
-
-You meant to share the homework. The whole photo became the prompt.
-
-Before uploading, crop the photo to the problem and remove any identifying details that remain. Check the edited image before you send it. Or type the problem instead.
-
-## WHY THIS MATTERS
-
-An AI chat may feel private, but it is still a record sent to an outside system. It may stay in your account, be read by people at the AI company, be handed over if the law requires it, or be seen by someone who gets into your device or account.
-
-## IF YOU ALREADY SHARED IT
-
-Delete the chat from your history. That removes it from the app’s visible history, so someone using your device or account can’t see it. But a copy may remain in the AI company’s systems for a period of time. Each app has its own policy for deleting chat records.
-
-If you shared a password or security code, deleting the chat isn’t enough. Go change any passwords or security codes you shared with AI.
-
-### Board 5: Close
-
-**Image file:** `honesty-and-privacy-close.jpg`
-
-![Close board](../course-assets/honesty-and-privacy/honesty-and-privacy-close.jpg)
+Before uploading a screenshot, photo or document, check what else you’re sending. You might be sharing more than you realize.
 
 ## Closing Message
 
-Own what you submit. Guard what you type.
+Own what you submit. Check what you share.
 
-Two AI habits. They travel well.
+Is the help worth what you’re sharing?

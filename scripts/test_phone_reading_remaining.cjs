@@ -108,8 +108,8 @@ const lessons={
     await toggle.click();
    }
    await page.evaluate(async()=>{await document.fonts.ready;for(const image of document.images){image.loading='eager';await image.decode().catch(()=>{});}});
-   // People Skills uses one set of illustrated HTML cards at all widths.
-   const shared=id==='peopleskills';
+   // These lessons use one set of illustrated HTML cards at all widths.
+   const shared=id==='peopleskills'||id==='makeyourmove';
    const selector=shared?'.people-skills-board':id==='prediction'?'.answer-lesson-board-mobile':'.phone-remaining-board';
    const desktop=shared?selector:id==='prediction'?'.answer-lesson-board-desktop':'.phone-reading-board > .phone-reading-desktop img';
    const count=id==='prediction'?2:lessons[id].length;
@@ -134,7 +134,20 @@ const lessons={
    }
    await page.setViewportSize({width:390,height:850});await page.waitForTimeout(200);
    const board=stem=>page.locator('[data-phone-reading-board="'+stem+'"] .phone-reading-mobile');
-   if(shared){
+   if(id==='makeyourmove'){
+    const reading=page.locator('#makeyourmove-reading');
+    const text=await reading.innerText();
+    assert.doesNotMatch(text,/basketball team|joining a league|four students|both bands/i);
+    for(const phrase of ['What would I like to try next?', 'physical therapist', 'door hits the desk', 'annual food drive', 'Luke and Nate', 'this week'])assert.ok(text.includes(phrase),phrase);
+    const cards=reading.locator('[data-phone-reading-board="whats-next-actions"]');
+    assert.deepEqual(await cards.locator('.phone-reading-number').allTextContents(),['1','2','3','4']);
+    assert.deepEqual((await cards.locator('.move-tip').allTextContents()).slice(2),['But he raises his hand.', 'You’re taking it right now.']);
+    const moves=['Learn from people in the field','Build real depth','Step into responsibility','Make something real'];
+    assert.deepEqual(await cards.locator('h4').evaluateAll(ns=>ns.map(n=>n.lastChild.textContent)),moves);
+    assert.deepEqual(await page.locator('.career-move-selector button').allTextContents(),moves);
+    assert.equal(await reading.locator('svg.phone-reading-art').count(),7);
+   }
+   if(id==='peopleskills'){
     const reading=page.locator('#peopleskills-reading');
     const text=await reading.innerText();
     assert.doesNotMatch(text, /Maya|history project|example doesn’t match|turn the question around|rushing this decision|could matter even more/i);

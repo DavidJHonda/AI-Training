@@ -2,51 +2,65 @@
 
 # What’s Next?
 
-Imagine you started a basketball team with friends. You learned the fundamentals, practiced regularly, and became better players. Then someone asks, “What’s next? Are we joining a league? Are we actually going to play?”
+**“What do you want to be when you grow up?”**
 
-That is where you are now with AI. You have learned the fundamentals and built important skills. Now it is time to decide what you will do with them.
+Ever wish people would quit asking you that?
 
-## AI AND YOUR FUTURE CAREER
+And now there’s another question. **Will that job even exist by the time you’re ready for it?**
 
-If you’re thinking about how AI might change careers, you’re not alone. But remember: jobs are made up of many different tasks, and AI will not affect every task in the same way.
+Nobody knows exactly how AI will change every career. But consider this.
 
-### Board 1: How AI Might Change Careers
+## Where Your Judgment Matters
 
-**Image file:** `whats-next-careers.jpg`
+**Teacher**
 
-![How AI Might Change Careers](../course-assets/whats-next/whats-next-careers.jpg)
+AI can help plan a lesson. When half the class looks confused, the teacher decides whether to try a different example or give students more time to practice.
 
-**Teaching content:**
+**Electrician**
 
-Teacher. AI may help draft lessons, create practice activities, and help review student work. People still own knowing the student, building motivation, adapting in the moment, and creating a classroom community.
+AI can help search a manual for possible causes. The electrician checks what’s actually happening on site and decides how to do the work safely.
 
-Electrician. AI may help read manuals, suggest possible causes, and help plan the work. People still own working safely in the real world, diagnosing what is actually happening, and adapting on site.
+**Graphic Designer**
 
-Graphic designer. AI may help generate drafts, variations, and possible directions quickly. People still own choosing the purpose, understanding the audience, applying taste, and directing the final result.
+AI can suggest twenty poster designs. The designer knows who needs to see the poster and decides which one will make them stop and look.
 
-You’ve practiced working with people, using judgment, solving problems, and staying curious. Now choose somewhere to put those skills to work.
+AI will change how people do their jobs. But human knowledge, experience, and judgment will still matter.
 
-## FOUR MOVES TO MAKE
+And those are things you can start developing right now.
 
-You do not need to choose your entire future today. These four moves work whether you already have a career in mind or are still exploring.
+You don’t have to decide what you want to do for the rest of your life. Start with a smaller question.
 
-### Board 2: Moves to Make
+**“What would I like to try next?”**
 
-**Image file:** `whats-next-actions.jpg`
+## Four Moves You Can Make
 
-![Moves to Make](../course-assets/whats-next/whats-next-actions.jpg)
+### 1. Learn from people in the field
 
-**Teaching content:**
+Maya’s interested in medicine. She shadows a physical therapist and asks, “What’s the hardest part of your job?” The answer surprises her. “Keeping someone motivated when they can’t see how much progress they’ve made.”
 
-Learn from people in the field: talk with someone in the field. Ask what a normal week looks like, what is changing, and what students usually misunderstand.
+**Ask someone in a field you’re curious about what a typical week looks like and what’s changing.**
 
-Build real depth: choose something worth learning seriously. Take the class, do the reps, find feedback, and learn enough to catch what AI misses.
+### 2. Build real depth
 
-Make something real: use AI to build a project, run an event, start a small business, conduct research, or solve a problem. Keep the finished work as proof.
+Ben’s interested in architecture. He’s spent weeks learning to draw rooms to scale in design software. When he tries a bedroom layout AI suggested, he spots a problem. The door hits the desk. He moves the desk and tests the door again.
 
-Step into responsibility: join a club, volunteer, organize something, help lead a team, or become responsible for a result that matters to other people.
+**Pick a skill worth practicing. Get feedback and try again until you can catch things AI misses.**
 
-### Board 3: Close
+### 3. Step into responsibility
+
+Luis has volunteered at his community’s annual food drive for the past two years. This year, the organizer asks if anyone would be willing to take the lead. Luis has never organized anything like this before.
+
+**But he raises his hand.**
+
+### 4. Make something real
+
+Luke and Nate wanted to learn about AI. But they couldn’t find a course that explained it in a way that made sense to high school students. So they decided to build one.
+
+**You’re taking it right now.**
+
+## SO, WHAT’S YOUR MOVE?
+
+You don’t have to figure out your entire future today. Just choose one thing you can do this week to get started.
 
 **Image file:** `whats-next-close.jpg`
 

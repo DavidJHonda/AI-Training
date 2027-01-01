@@ -4,6 +4,10 @@ Last updated: November 5, 2026
 
 Status: landing page and course entry flow implemented for release. The lesson source remains in `index.html`; production URLs are served through `vercel.json` rewrites.
 
+## Deferred ideas
+
+Revisit the [landing page ideas for newsletter visitors](newsletter-ideas.md) after more course video work. These are proposals for discussion.
+
 ## Current implementation
 
 - `/` serves `index.html`, matching Vercel's filesystem precedence. An early visitor check redirects recognized returning learners (a saved `llm-user-name`) to `/course` and new visitors or browsers with unavailable storage to `/landing.html`. It uses history replacement, preserves query strings and fragments, and leaves print/review URLs alone. The local server follows the same entry path.

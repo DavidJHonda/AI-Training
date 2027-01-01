@@ -1,10 +1,10 @@
 # Navigate the Future · Review copies
 
-Opener went live in batch `6f368416`. Loudest Voices went live in batch `6f368416`. Pace of Change went live in batch `6f368416`. Big Downside went live in batch `6f368416`. Big Upside went live in batch `6f368416`. AI Agents went live in batch `6f368416`. Where Will AI Land? went live in batch `6f368416`. Work Changes went live in batch `6f368416`. [Continue with Where AI Lives](../../index.html?lesson=43&at=0).
+Opener went live in batch `6f368416`. Loudest Voices went live in batch `6f368416`. Pace of Change went live in batch `6f368416`. Big Downside went live in batch `6f368416`. Big Upside went live in batch `6f368416`. AI Agents went live in batch `6f368416`. Where Will AI Land? went live in batch `6f368416`. Work Changes went live in batch `6f368416`. [Where AI Lives](../../index.html?lesson=43&at=0) shipped locally in `0cb1c803` and queued for batch deployment.
 
 [Start with the opener](../../index.html?lesson=35&revision=future&at=0) · [Compare scenes](../../navigate-the-future-updated-visuals.html)
 
-The nine review cuts now run 28:18. Earlier drafts and course copies remain available.
+The nine review cuts now run 27:54. Earlier drafts and course copies remain available.
 
 **[Navigate the Future](../../index.html?lesson=35&revision=19f8a3d10cc1&at=0)** · 1:59
 
@@ -54,9 +54,11 @@ At 1:30, reviews sort into folders under Automate while a balance weighs a refun
 
 [Previous review · 3:44](assignment/work-changes.mp4) · [Edit notes](knowledge/REVIEW.md) · [Compare scenes](../../navigate-the-future-updated-visuals.html#lesson-42)
 
-**[Where AI Lives](../../index.html?lesson=43&revision=future&at=0)** · 3:50
+**[Where AI Lives](../../index.html?lesson=43&revision=7f694829bec9&at=0)** · 3:27
 
-Follow the spreadsheet from storage to a question about March. The train ticket is part of the sample budget. Calculation counts are framed as a rough example. The focus shifts from the chip to the building, then to four effects on neighbors. Extra title strips and spoken directions are gone.
+Look for the $38 train ticket before AI answers. Follow the growing calculation count from one token to a conversation, then pull back from a GPU to a full server hall. Four scenes show what changes for neighbors. The example rate stays on screen during the calculation count. There’s an extra second after “a small city” before the neighborhood question. You’ll hear the Berkeley Lab attribution without a second label on screen.
+
+[Previous review · 3:50](where-ai-lives.mp4) · [Edit notes](neighborhood/REVIEW.md) · [Compare scenes](../../navigate-the-future-updated-visuals.html#lesson-43)
 
 ## Production notes
 

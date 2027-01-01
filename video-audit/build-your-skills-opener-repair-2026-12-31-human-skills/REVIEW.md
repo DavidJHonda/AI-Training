@@ -1,0 +1,13 @@
+# Build Your Skills · Human skills opener
+
+[Review the full cut](http://127.0.0.1:18974/output/editorial-review/index.html?lesson=44&revision=cd763d057cf2&at=0) · [Pickup text](PICKUP.txt) · [Prior review](../balance/build-your-skills-opener.mp4)
+
+Build Your Skills opener shipped locally in `90085804` and is queued for batch deployment. The 59.87-second review cut has 1,796 frames and 24 English cues. SHA-256 cd763d057cf20f87a47fa807de3aa18a971baecd80b0d7bc3a9c36d1141119fb. See manifest.json for exact times, hashes and scene cuts. To rebuild, run cut.py prepare compile render verify and then register.py using the video environment. skills.py alone renders only the silent intermediate animation.
+
+## Narration and teaching
+
+- 0:00–0:16.60. TAUGHT. The bike and skate show the skill of balance carrying over. Retained the earlier cut from output/editorial-review/build-your-skills/balance/build-your-skills-opener.mp4 with SHA-256 efae1bd611af69c9d8c58e79fe9740dd99fd92e3ef60c20c15f4c78480867aaa.
+- 0:16.60–0:37.00. TAUGHT. The question “So what should you get better at?” leads into thinking critically, working with other people, making good decisions, finding creative solutions and staying curious. Removed the essay and AI practice example. The wording matches the current reading. Kept the first 20.40 seconds of Prompts/Build-Skills-Opener-Narration.wav with SHA-256 14bdb27ca64f4514c5361b44fbfc0894f7481f6ca632ffb6019f106d0ed7c570. The file contains two reads. The first emphasizes “you,” separates the five phrases clearly and finishes naturally. Kept the natural timing, filtered low frequencies and matched level. The second read at 20.61–39.46 seconds was transcribed and sampled only.
+- 0:37.00–0:59.87. MET. Returned to the earlier cut at its 0:49.70. The three guiding questions are introduced and asked once in order without answers. The closing lines match the lesson, followed by the silent URL outro.
+
+Listened through the complete new passage and both joins at 0:14.85–0:40.78 in the final review export. Clean joins. Slight change to a brighter voice at the question introduction. Reused the full prior listening record for unchanged audio, confirmed by waveform comparison. The rest of this encode was not replayed by ear. Both exports passed caption, timing and decode checks with no flags across 32 transition checks. Timed visual samples and Chrome checks at 390 and 1366 pixels confirmed all 12 jumps, 24 caption cues, transcript seeking, preserved notes, preview links and ending. The local course played from start to end on desktop and phone with captions turned on. The installed lesson, Git commit and built output match both approved files.

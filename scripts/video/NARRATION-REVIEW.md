@@ -6,7 +6,10 @@ grader and every numeric rubric. There are no scores, dimensions, or totals.
 Review for a high-school student who may watch instead of reading. Apply the
 same teaching standard to original animations, edited NotebookLM recordings
 and mixed productions. References to multiple rolls apply only when comparing
-recordings. The [shared workflow](README.md) defines each production method.
+recordings. For new videos and substantial revisions, check the complete
+[Google AI Studio recording](EDIT-SPEC.md#google-ai-studio-narration)
+against the approved script. Flag local issues for same-voice pickups.
+The [shared workflow](README.md) defines each production method.
 
 ## The one question
 

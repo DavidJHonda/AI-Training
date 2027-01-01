@@ -1,0 +1,9 @@
+# Where’s the Line? · opening revision 8f4a2acd9ec2
+
+Tracker 47 · 3:09. Review only. The installed course stays unchanged.
+
+Previous narrated source output/editorial-review/build-your-skills/line/decision/wheres-the-line.mp4 (50bbeb7fcddf5b9e965a3f622973f85439b45c889ec405fff501c1aea84a90f3). Verified its captions, audio and 30 fps animation clock against the decision edit. The latest recording in Prompts is wheres-the-line-3.wav (d3ab0bfe9d46d5838feef03bc00a1060850097d16251fcfc2f9a948a79fe4ccd). No matching WMV was present. The local word transcript in tmp/skills-review/47/opening/words.json matched all 124 words in decision/OPENING.txt. The opening uses the complete recording from 0 to 48.42 seconds, starting at 0.20 with original pace. Relayout timing and source hashes are recorded in finish_opening.py and manifest.json.
+
+Replacement covers the first 45.133 seconds of the prior version, including both last-2 inserts. The previous narration and animation resume at 48.833 and are identical from there through the lesson close before encoding. All 41 later cues move by 3.7 seconds. The reflective pause remains 2.01 seconds. Encoded loudness measured −16.7 LUFS in the new opening and −16.6 in the next 38 seconds. Heard opening 0–2.45 and 46.25–51.60 on the mix and 13.65–17.55 in the encoded video. There is an audible change of narrator as betting history starts. Full uninterrupted listening is pending before release.
+
+Both web and master exports decoded with 5,678 frames, 57 matching cues and 24 clean transition checks. Desktop and mobile tracker tests passed at 1366 and 390 px, including all 23 jump points, transcript navigation, retained personal notes and revised scene links. Sampled frames in tmp/skills-review/47/opening/player.jpg. Output output/editorial-review/build-your-skills/line/opening/wheres-the-line.mp4 (8f4a2acd9ec2152e7e327af522f10dff3ae5add014bc33d58658607468d5770d).

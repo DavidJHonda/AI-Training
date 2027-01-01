@@ -1,14 +1,14 @@
 # Curiosity video preparation
 
-Updated November 4, 2026. Curiosity v3 is approved and installed locally at `course-assets/curiosity/curiosity.mp4`, pending batch deployment. Its release record is `video-audit/curiosity-build-2026-11-04-v3/release.json`. All lesson sources, boards, prep files, raw rolls, and edited candidates now use `curiosity`. Older rolls retain their version numbers and original media; the filename migration ledger records their previous names. The preparation directions below remain available for a future reroll.
+For the current animation use the [complete Google AI Studio script](../../scripts/video/kits/curiosity-narration.txt)
+and [scene plan](../../scripts/video/kits/BUILD-YOUR-SKILLS-VIDEO-KITS.md#curiosity-curiosity).
+The following notes apply only to an alternate NotebookLM generation.
 
 ## Lesson arc
 
-A familiar basketball play stops working, prompting curiosity; the same habit supports learning throughout life, and four practical benefits lead into four ways to stay curious as AI changes.
-
-1. The basketball captain's play worked all season until another team learned to stop it.
-2. Say “Before you find a better play, you need to be curious.” **before** the three questions about opponents, openings, and watching the play again.
-3. Curiosity reaches beyond basketball. Taking an interest, asking questions, and exploring possibilities supports lifelong learning. There is always more to discover.
+1. Isaac Newton’s question about a falling apple leads to gravity and the Moon’s orbit. See the [Royal Society account](https://www.royalsociety.org/blog/2012/02/newtons-apple-tree/).
+2. George de Mestral examined burrs and saw hooks that inspired Velcro. See the [National Inventors Hall of Fame account](https://www.invent.org/blog/inventors/walk-in-the-woods-velcro).
+3. Define curiosity and connect the examples to four everyday benefits.
 4. **Why Be Curious:** teach It’s Your Armor, It Kills Boredom, It Helps You Grow, and Learn as You Live, with every question and instruction from the current board.
 5. **As AI Changes:** models, tools, and ways of working keep appearing. You do not need to chase every feature; pay attention to changes that could matter to you.
 6. **Be AI Curious:** teach Use AI Regularly, Check What Changed, Follow One Reliable Source, and Compare with Others, with all examples and qualifiers.
@@ -18,11 +18,7 @@ The first board explains why curiosity matters throughout life. The second appli
 
 ## Current wording and source handling
 
-Authority: `BeCuriousSection` and `CLOSE_BOARDS.becurious` in `index.html`, plus the three current canonical JPGs. `lessons/curiosity.md` is the narration source. It preserves the revised opening order, “Curiosity reaches far beyond basketball,” “try to change what you think,” the shortened benefit copy, current board titles, merged AI transition, and new close.
-
-The narration source ends at the closing message. The Follow Your Curiosity lab, including its new Open ChatGPT first step, remains in the live page and is deliberately excluded from the upload text. No page copy or interaction changes are part of this preparation. Do not restore the deleted assignment sentence, the simple-habits transition, the Be Flexible board, any flexibility teaching, or “Stay curious.” as the closing message.
-
-Four short quotations are required verbatim in the prompt and occur as standalone lines in the source, allowing for Markdown emphasis. The remaining teaching should retain the source's language, full meaning, questions, and qualifiers. “Why be curious?” and “Be AI curious.” are brief spoken versions of the board titles. The basketball and other curiosity questions model inquiry; they are not quizzes. Preserve them without inventing answers or asking the viewer to pause. This follows the approved lesson instead of the general preparation guide's immediate-answer convention.
+Check the current reading in `BeCuriousSection` and the exact close in `CLOSE_BOARDS.becurious` in `index.html`. Use `lessons/curiosity.md` for the alternate upload. Keep the Follow Your Curiosity lab on the page. The prompt requires the definition and both closing lines verbatim.
 
 Do not imply that curious people are immune to manipulation, that students must choose a career now, or that keeping up with AI requires constant monitoring or many sources.
 
@@ -59,4 +55,4 @@ Rebuild and check the bundle with:
 .video-venv/bin/python3 scripts/video/sync_gemini_notebook.py --lesson curiosity --check
 ```
 
-The prompt contains 478 words and the four required blocks. Verify the four verbatim lines, complete eight-card teaching, upload filenames and dimensions, source hashes, and exclusion of the lab before generation. Sync verifies the assembled bundle; it does not certify narration from a video that has not yet been generated.
+Verify the three verbatim lines, complete eight-card teaching, upload filenames and dimensions, source hashes, and exclusion of the lab before generation. Sync verifies the assembled bundle; it does not certify narration from a video that has not yet been generated.

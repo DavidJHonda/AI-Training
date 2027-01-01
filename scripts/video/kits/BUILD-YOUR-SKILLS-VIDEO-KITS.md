@@ -119,18 +119,7 @@ Kit built 2026-09-21 on the 2026-09-20 recipe (the Fake Trap template): prompt c
 
 ### people-skills
 
-**Reroll prep refreshed 2026-10-26.** The installed v8 already teaches the Maya scenario. The current review identifies missing constructive-challenge guidance and its worked example, an omitted Maya credit question, and the former section order. The new roll must follow the approved sequence: Maya and Your Next Move → the bridge and People Skills Will Matter More → “You can build these skills starting today.” and all four practices → the short Maya credit question → both closing lines. Teach all three AI-future reasons fully. Preserve the distinction that Maya’s idea deserves a hearing even if unused. Read the challenge example and the short credit question exactly. Do not restore the deleted opening lines or repeat section kickers as spoken titles. The two face-bearing boards still use same-size text-only upload variants; canonical illustrated versions are post-only. Keep the approved learner question unanswered; pauses are decided in editing. See `gemini-notebook/people-skills/PREP-NOTES.md` and `video-audit/people-skills-current-review-2026-10-26/REVIEW.md`. Preparation does not replace the installed video.
-
-- Markdown: `lessons/people-skills.md`
-- Prompt: `gemini-notebook/people-skills/PROMPT.txt`
-- Upload checklist: `gemini-notebook/people-skills/README.txt`
-- Registry entry: `people-skills`
-- Save the next roll as `Prompts/people-skills-reroll.mp4` (or the next unused numbered name).
-- Boards in lesson order:
-  - `gemini-notebook/people-skills/assets/people-skills-next-move-faceless.jpg` — upload; replace with canonical `people-skills-why-people-matter.jpg` during editing (visible faces)
-  - `people-skills-matter-more.jpg` — three-card board after the Maya-to-AI bridge and before “You can build these skills starting today.”; upload
-  - `gemini-notebook/people-skills/assets/people-skills-four-ways-faceless.jpg` — upload; replace with canonical `people-skills-four-ways.jpg` during editing (visible faces)
-  - `people-skills-close.jpg` — upload
+Use the [current recording kit](../../../gemini-notebook/people-skills/PREP-NOTES.md) for the Google AI Studio recording. The [spoken script](../../../lessons/people-skills.md) starts with someone you enjoy spending time with. The apology leads to three reasons and four ways to practice, ending with the flyer question, a one-second pause and the closing sentence. Use only the spoken script in Google AI Studio. The alternate NotebookLM upload checklist applies only to that workflow.
 
 ### creative-thinking
 
@@ -150,7 +139,23 @@ Kit built 2026-09-21 on the 2026-09-20 recipe (the Fake Trap template): prompt c
 
 ### curiosity (Curiosity)
 
-Curiosity v3 is approved and installed locally, pending batch deployment. Source, asset, roll, candidate, and build-record filenames now use `curiosity`. See `video-audit/curiosity-build-2026-11-04-v3/release.json`. The preparation directions below support future rerolls.
+Use the [complete spoken script](curiosity-narration.txt) for one
+[Google AI Studio recording](../EDIT-SPEC.md#google-ai-studio-narration).
+Open with Newton’s falling apple and George de Mestral’s burrs. Show
+the apple’s path and the Moon’s orbit, then magnify the hooks that catch
+on fabric loops. Keep the definition, four benefits, gym comparison,
+theater question and both six-month questions. Show the upload button,
+the TikTok about a video tool and the friend’s app in turn. Give the
+student’s three questions room to land before the closing reminder.
+After each gym introduction, pause the narration for three bounces.
+Use the same three impacts and timing in both gyms, with a longer echo
+in the empty gym and a shorter one in the full gym. Let the last echo
+fade before “Hear the difference?” On “So you ask AI,” show the student
+sending the full carpet question in the same chat.
+Leave the full list of AI habits in the reading and the lab on the page.
+
+**Earlier NotebookLM workflow** (November 2026). The following files
+apply only if a NotebookLM reroll is requested.
 
 - Markdown: `lessons/curiosity.md`, narration only
 - Prompt: `gemini-notebook/curiosity/PROMPT.txt`
@@ -166,14 +171,20 @@ Curiosity v3 is approved and installed locally, pending batch deployment. Source
 
 ### whats-next
 
-- Markdown: `lessons/whats-next.md`
-- Prompt: **retired; fresh prep required**
-- Upload checklist: **retired; fresh prep required**
-- Canonical folder: `course-assets/whats-next/`
-- Boards in lesson order:
-  - `whats-next-careers.jpg` — post-production only; reserve narration (retained people illustrations)
-  - `whats-next-actions.jpg` — upload
-  - `whats-next-close.jpg` — upload
+Use the [complete Google AI Studio narration](whats-next-narration.txt) for one recording.
+Open with both career questions, including whether the job will still exist.
+Give the teacher, electrician and graphic designer one decision each. Connect
+those decisions to the knowledge, experience and judgment students can start
+developing now. The shift to “What would I like to try next?” leads to four
+independent choices. Keep each circular number with its heading. Show the moment
+Maya hears the therapist’s answer, Ben checks the door swing in his floor plan
+and Luis raises his hand to lead the food drive. For the fourth move, show Luke
+and Nate searching for a course and building one. Reveal the course logo on
+“You’re taking it right now.” Hold for two seconds of silence in the edit.
+Go straight to “So, what’s your move?” without a recap. Leave the
+Career Explorer instructions on the page. Match the two closing lines exactly,
+then use the silent course outro. The league analogy, typed project form and
+earlier career board instructions belong to previous versions.
 
 ## Teaching and scene directions
 
@@ -181,16 +192,16 @@ Curiosity v3 is approved and installed locally, pending batch deployment. Source
 - Know the App: teach model, thinking, and research with the availability qualification “depending on the app and your subscription” and the default-first guidance “You won’t need to change them every time.” Distinguish which LLM is used from how much time AI spends on the task. Leave the details about steps, weighing options, and checking to the Thinking board. Explain that regular chat can look things up too, while Research supports a fuller investigation across sources. Keep the TRY IT outside narration. Do not add age rules, invented product controls, or a fourth choice.
 - Next Level Moves: introduce Think, Learn, Start, Iterate and explicitly reconnect each example to its move. Summer business = Think; profit = Learn; college = Start; early/later business plan = Iterate. Read both sides of each dialogue without inventing additional turns. Quoted questions may remain unanswered where the example ends. Speak all profit amounts: $300 sales, $120 labor, $30 gas/supplies, $150 total costs, $150 profit, and Sales minus Costs equals Profit. The Markdown and JPG already contained the numbers; the missing amounts in the prompt are restored.
 - Honesty & Privacy: retain all honesty categories, three process steps, sharing tiers, six photo details, and recovery advice. After the photo, explicitly teach cropping/removing identifiers and checking the image before upload, or typing the problem instead. Preserve that a deleted chat may remain in company systems and that exposed credentials must be changed. Board 2 is omitted from upload but taught in a continuous span and inserted in editing.
-- People Skills: reroll from the 2026-10-26 approved lesson revision. The installed v8 already has Maya; new narration is needed for the constructive-challenge explanation/example and current application question. Follow the updated order and complete teaching in the current prep bundle; see the October 26 review.
+- People Skills — use the full narration reroll above. Keep the career lab on the page.
 - Creative Thinking: the advantage is what a student brings when polished answers are widely available; do not claim that everyone using the same AI gets similar answers. Keep the definition, Jobs example, four professions, four habits, and closing lines.
-- Curiosity (revised 2026-11-04; v3 installed locally): Begin with the basketball setup, “Before you find a better play, you need to be curious.”, and then the three curiosity questions. Explain curiosity throughout life, then teach the four benefits on Why Be Curious, the short As AI Changes bridge, and the four habits on Be AI Curious. The flexibility section and board are removed. Close with “Curiosity keeps you growing.” and “Keep asking questions. Keep learning as you live.” Keep the Follow Your Curiosity lab outside narration. Use the current Markdown and canonical boards, with photographic students in Dallas Stars jerseys.
-- What’s Next? (retitled 2026-11-04; content updated 2026-10-23): keep only teacher, electrician, and graphic designer, in that order, on one career board. Reserve one continuous span for that board. Replace the full four-skills recap with the current short prose bridge, then teach all four actions. Preserve “You do not need to choose your entire future today” and “AI may help.” The page leads directly from the actions into the Make One Move lab, with the close after the lab; keep the interactive lab outside narration. V12 (3:01) is approved and installed locally at `course-assets/whats-next/whats-next.mp4`, with the actions board shown during its introduction. Queued for batch deployment. See `video-audit/whats-next-actions-intro-v12-2026-10-23/REVIEW.md`. Fresh generation prep remains required if rerolling.
+- Curiosity uses the [current narration and scene plan](#curiosity-curiosity).
+- What’s Next? uses the [four student stories and current recording script](#whats-next).
 
 ## Prep versus lesson page
 
 This is a prep-only update. `index.html`, JPGs, and videos are unchanged. The Creative Thinking page still contains the older similar-answers generalization; use the corrected Markdown for narration. The explicit Think/Learn/Start/Iterate bridges and the pre-upload photo action are narration additions to clarify existing teaching. The opener takeaway now matches the current JPG. Do not restore superseded prep wording from older prompts or source bundles.
 
-## Production handoff
+## Historical NotebookLM production handoff
 
 Follow `scripts/video/PREPARATION.md`, `scripts/video/README.md`, `scripts/video/EDIT-SPEC.md`, and `scripts/video/NARRATION-REVIEW.md`.
 

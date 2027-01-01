@@ -1,0 +1,5 @@
+# People Skills · Timing change only
+
+Source output/editorial-review/build-your-skills/people/voice/people-skills.mp4 (4f1fb4d9eb61fb3fac4a00ae8ff3a0821af3a13927d2783e4ad143b337316a71). Local draft output/editorial-review/build-your-skills/people/pause/people-skills.mp4 (c38d743e795f42c44520e12aae1be3b138a161c4a2aea296d0b7033b36641764). The separate editorial proposal to open with the importance of people skills in life and remove the project story is under discussion. No page or course changes.
+
+Removed silent source 24.16–26.186. The encoded response delay measures 1.000 s. Heard 21.9–27.7 in the revised export. Both sides are clear. Preserved the wording and later pickup, shifted the captions, transcript, and review links. Full decode of both versions passed with 4,217 frames and 34 cues. All five guard strips reviewed. The adjacent cuts at 1639–1649 match the known continuous slide motion at 1700–1710 before the 61-frame trim. The rest of the audio was previously heard on the narrated source and was not reauditioned in this timing draft. Full installed playback remains for an approved release.

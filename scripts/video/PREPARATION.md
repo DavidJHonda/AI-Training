@@ -1,6 +1,8 @@
 # NotebookLM generation materials
 
-Use this guide for a new NotebookLM generation or reroll. The [shared video
+For new productions and substantial revisions, start with
+[Google AI Studio narration](EDIT-SPEC.md#google-ai-studio-narration).
+Use this guide for a requested NotebookLM generation or reroll. The [shared video
 workflow](README.md) covers original animation, repairs and installation.
 The instructions here apply to the raw source. The editor adds approved
 branding and the silent outro in post-production. The final spoken words are

@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honesty &amp; Privacy · Visual preview</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:16px;max-width:1056px;background:#f6f6fa;color:#151830;font:17px/1.45 system-ui}
+h1{font-size:clamp(22px,3vw,32px);margin:0}p{margin:4px 0 12px}video{background:#171733;display:block;margin:auto;width:100%;max-height:62vh;border-radius:14px}aside{min-height:3.4em;font-weight:550;text-align:center;padding:10px 0;font-size:clamp(16px,2vw,21px);max-width:66ch;margin:auto}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,a{color:#075548;font:inherit;font-weight:600}button{border:1px solid #86b5a8;background:#e5f5ef;cursor:pointer;border-radius:8px;padding:8px 11px}
+</style>
+<h1>Honesty &amp; Privacy</h1><p>Visual preview · The original voice ends at 1:45. Read the proposed narration below the video from there.</p>
+<video controls playsinline><track kind="subtitles" srclang="en" label="English" src="visual-preview.en.vtt" default></video>
+<aside>Loading preview…</aside>
+<nav><button data-at="0">Start</button><button data-at="100.93">Voice transition</button><button data-at="122.1">1 · What AI needs</button><button data-at="142.4">2 · Who gets it</button><button data-at="157.2">3 · What could happen</button><button data-at="184.4">Upload &amp; close</button><a href="PICKUP.txt">Pickup text</a></nav>
+<script>
+const v=document.querySelector('video'), line=document.querySelector('aside'),track=v.querySelector('track').track;
+function show(){line.textContent=Array.from(track.activeCues||[],c=>c.text.replaceAll('\n',' ')).join(' ')}
+track.mode='hidden';track.oncuechange=show;
+v.onloadedmetadata=()=>{track.mode='hidden';v.currentTime=101.08};
+v.onseeked=show;
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{v.currentTime=+b.dataset.at;v.play()};
+fetch('visual-preview.mp4').then(r=>{if(!r.ok)throw Error();return r.blob()}).then(blob=>{v.src=URL.createObjectURL(blob)}).catch(()=>{line.textContent='Please reload the preview.'})
+</script></html>

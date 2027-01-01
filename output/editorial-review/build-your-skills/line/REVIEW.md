@@ -1,0 +1,9 @@
+## Where’s the Line? · narrated review · 3:25
+
+The two-second pause supersedes the initial four-second suggestion. This is the new tracker cut, awaiting David’s review. The installed lesson remains unchanged.
+
+- Review source output/editorial-review/build-your-skills/wheres-the-line.mp4 (dabee6fd227ba3791058c203c95ebb44a5767ce7d634d6f831c37b6fd6c85cbd), VTT 183ed7150b3b5ec16785f947a635c6ba7ec23081088471ac15b70cd42d738b69. Clean voice output/build-your-skills-animated/wheres-the-line/voice.wav (f68e7a7c5f5ef76da07ab97d32aaae4e8044284ea98d03347bc30b9bcc6dd010).
+- New recording Prompts/wheres-the-line-narration.wav (aca97a5e54faa66a75e2847fedc40dc41c20cd29a2b70ec98678c6c02ab01ab9). Local word timing in tmp/skills-review/47/words.json matches PICKUP.txt. Used 0.00–5.62 at 0:07 and 5.80–63.57 at 2:13.37, with level matching and no time stretch. The studio pickup has a slightly different inflection. Check the handoffs by ear during review.
+- Dropped the old bridge from 21.07–29.90. Illustrated consequences from 0:38 and betting patterns from 0:43. Contrast the two uses before asking the question. Measured 2.00 seconds from the end of the question to the report. The company response follows at 2:02. The new game at 2:22 carries through all four moves. Original ending at 3:12.
+- Output output/editorial-review/build-your-skills/line/wheres-the-line.mp4 (2ceeb089401310d1060d5c80954f3b26ec257163eee7c6962f0777c96917b46f). Both sizes passed frame and embedded caption checks, with 57 English cues, 25 transition checks and no flags. Tested the tracker at 390 and 1366 px, including all 19 jumps, transcript seeking, comparison links and preserved personal notes.
+- Heard the mix around 5.8–8.7, 11.4–14.25, 132–135.55 and 190–193.5, and the encoded bridge at 18.75–22.15 and pause at 84.96–89.61. Full uninterrupted listen and release review remain pending. No new independent fact check.

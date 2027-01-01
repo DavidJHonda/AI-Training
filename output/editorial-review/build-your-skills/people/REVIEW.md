@@ -1,0 +1,16 @@
+# People Skills · Project table review cut
+
+Full animated refresh, local tracker 48. No course install or deployment. Keep the story and the new staging. The pending spoken answer and a final normal-speed watch and listen remain before shipping.
+
+## Source and timing
+
+- output/editorial-review/build-your-skills/people-skills.mp4 · 88f55c68ffbd3752f1f49d0f20c79b8ac144a02e2df8388581401d674dcbed9a · 2:31 tracker, caption hash bdf53a5409343e329aead6779c02aad22e6577d94093b55919cfa1128271128a.
+- output/build-your-skills-animated/people-skills/voice.wav · 98e94474964613e7346db94a04576e7c3c59c0e794fdb43024f1a5c58b21622a. Restored the tracker holds on this lossless source, checked against the tracker audio, then applied the three edits. The original final-draft folder returns. Art and timing sources are in output/editorial-review/build-your-skills/people/people.h and group.py. Original installed video remains unchanged.
+- output/editorial-review/build-your-skills/people/people-skills.mp4 · 0b7022383376cb9ec346db59d112899ae45256f3209d7bf4f799c6fe3ad2cc46 · 142.60 s. VTT d3663677c699c2bd280b45d841a7565ec3d8e012afc60bcbdd3a08d9ea5afbb3. Master 3515173a4f96bdff966c8a11552c8d5de75bdee0b721f4242672c24874955d24.
+- Source 24.40–25.90 removed. First question leaves 3.02 seconds in the export. Removed 42.400–48.167, from “By giving her the floor again” through “improve their work.” The next sentence starts after 0.42 seconds and preserves the distinction between listening and agreeing. Removed 131.20–132.70 of the second wait. Speech ends at 123.29, answer reveal at 126.17, close resumes at 130.19. Until the pickup arrives this is a 6.90-second audio gap including Jordan’s 3.6-second on-screen response. Replace the on-screen cue with the spoken pickup and check the mix and timing in context.
+
+## Teaching and checks
+
+Maya withdraws a letter, gets a chance to finish, and points out the source requirement. The invitation matters regardless of the group's decision. At 0:45 compare polished projects, then judge the different responses to Maya. Three numbered reasons lead to a fresh set of four practice moves at 1:20. A specific thank-you about finding the letter leaves the second practice question open. The letter replaces the summary at 2:00. Jordan gives credit at 2:06, bringing the choice back to the person who interrupted. The closing words stay intact, followed by the single silent course card.
+
+The tracker version passes the teaching review with the approved spoken addition outstanding. No new music or course boards. Both encodes decoded to 4,278 frames each with 34 matching English cues. Correlation 0.999985. Examined all 50 transition strips and the flagged interval at frames 1700–1710. The detector found adjacent high-difference frames. The detailed sequence shows continuous movement of both presentations and the two alternative interactions with no stray frame. Checked the desktop and phone tracker player, transcript, caption track, 19 links, final card, comparison frames, and retention of test notes in isolated sessions. Heard the encoded edits at 21.95–29.75, 36.90–45.50 and 121.84–131.60. Clean cut and no unwanted speech in the response slot. Remaining audio outside these excerpts and full continuous playback await the narrated version.

@@ -12,7 +12,7 @@ not by itself change the rules for the next.
 
 | Work requested | Starting point | What stays in scope |
 |---|---|---|
-| Original animation | [Animation standard](EDIT-SPEC.md#1a-original-animated-lessons) and [production recipe](TECHNICAL-RECIPES.md#animated-lesson-production) | Plan the spoken beats and what moves on screen. A NotebookLM generation is optional. |
+| Original animation or substantial revision | [Google AI Studio narration](EDIT-SPEC.md#google-ai-studio-narration) and [production recipe](TECHNICAL-RECIPES.md#animated-lesson-production) | Approve the full script, record one voice throughout, then time the animation to the recording. |
 | NotebookLM lesson or hybrid edit | [Preparation](PREPARATION.md) for a new roll, then [Narration Review](NARRATION-REVIEW.md) | Choose the strongest teaching and visuals independently. Apply board rules to actual boards and animation rules to original scenes. |
 | Narrow repair or board retrofit | [Scope](EDIT-SPEC.md#1-scope-full-production-or-narrow-repair) and [retrofit playbook](RETROFIT-PLAYBOOK.md) | Preserve everything outside the approved fix, including the existing ending. |
 | Install an approved export | [Local shipping](#local-shipping-and-batch-deployment-owner-rule-2026-09-29) | Verify and install that exact movie and its matching captions. Skip generation and editing. |
@@ -142,7 +142,8 @@ individual lessons. Choose the demonstration before fine-tuning narration,
 transitions and timing. Reuse decisions already made and keep narrow repairs
 within their agreed scope.
 
-For each lesson, name the moment students should remember. Before approving
+For each lesson, use the [five creative review questions](EDIT-SPEC.md#five-questions-for-every-video)
+to choose the approach and name the moment students should remember. Before approving
 a section, compare the videos using the
 [section contact sheet](EDIT-SPEC.md#visual-variety-across-a-section).
 Use [the frame audit tool](frames.py) to sample each candidate, then group
@@ -156,7 +157,10 @@ so you can revisit any scene with its narration.
    JPGs, and a self-contained prompt. Complete the
    [lesson-arc pass](PREPARATION.md#prepare-the-lesson-arc): progression,
    essential bridges, diagram relationships, and distinct overview/detail roles.
-   For original animation, plan visuals and narration directly from the lesson.
+   For new videos and substantial revisions, follow the
+   [Google AI Studio workflow](EDIT-SPEC.md#google-ai-studio-narration).
+   Draft the entire narration from the lesson and agreed changes. Keep
+   scene directions and sound cues separate from the spoken script.
    Follow the [scene design guidelines](EDIT-SPEC.md#brand-and-visual-variety).
    Name the image, question or action students should remember. If the scene
    uses a board or interface, identify what students need to inspect there.
@@ -176,8 +180,8 @@ so you can revisit any scene with its narration.
    Good narration with repairable visuals is useful. Compare multiple rolls by
    teaching point, preserving the best explanations, examples, conclusions, and
    the connections that make them a coherent lesson.
-   For a missing or misspoken line, check existing donors or a targeted
-   recording under [Edit Spec §9](EDIT-SPEC.md#9-narration-changes-and-targeted-repairs).
+   For a missing or misspoken line, follow the
+   [pickup and repair rules](EDIT-SPEC.md#editing-existing-audio) for that production.
    Verify the words and audition the joins.
 4. **Plan the edit.** Record source/output spans, current board paths, source hashes,
    and intended replacements. Present proposed narration cuts/grafts with exact
@@ -197,6 +201,8 @@ so you can revisit any scene with its narration.
    pristine sources in one assembly where available; do not stack lossy repairs.
    If only a finished video survives, disclose that source limitation.
 6. **Verify and report.** Check the actual encoded candidate, not just the plan.
+   Revisit the [five creative review questions](EDIT-SPEC.md#five-questions-for-every-video)
+   and give a Keep, Refresh or Reconsider recommendation before owner review.
    Report completed work, remaining defects, and unperformed checks. A narrow
    repair can be ready for review without being ready to ship.
 7. **Ship locally when authorized.** Approval to build is not approval to ship.

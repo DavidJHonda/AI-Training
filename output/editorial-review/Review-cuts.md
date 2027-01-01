@@ -36,7 +36,7 @@ The new cuts keep the existing lesson voices. The menu reader and the school rad
 
 The tracker keeps existing review choices in the same browser. Export your notes before moving to another browser or clearing site data.
 
-All 52 videos · 2 hours 29 minutes · 2,474 English cues
+All 52 videos · 2 hours 26 minutes · 2,539 English cues
 
 Checks cover playback, caption timing, the transcript controls, selected audio edits and visual comparisons. A continuous editorial watch-through remains.
 
@@ -107,9 +107,9 @@ The opener, [How AI Learns](index.html?lesson=19&at=0), Tokens, [Transformer](in
 
 ## Navigate the Future
 
-[Opener](index.html?lesson=35&at=0) went live in batch `6f368416`. [Loudest Voices](index.html?lesson=36&at=0) went live in batch `6f368416`. [Pace of Change](index.html?lesson=37&at=0) went live in batch `6f368416`. [Big Downside](index.html?lesson=38&at=0) went live in batch `6f368416`. [Big Upside](index.html?lesson=39&at=0) went live in batch `6f368416`. [AI Agents](index.html?lesson=41&at=0) went live in batch `6f368416`. [Where Will AI Land?](index.html?lesson=40&at=0) went live in batch `6f368416`. [Work Changes](index.html?lesson=42&at=0) went live in batch `6f368416`. One lesson remains in review.
+[Opener](index.html?lesson=35&at=0) went live in batch `6f368416`. [Loudest Voices](index.html?lesson=36&at=0) went live in batch `6f368416`. [Pace of Change](index.html?lesson=37&at=0) went live in batch `6f368416`. [Big Downside](index.html?lesson=38&at=0) went live in batch `6f368416`. [Big Upside](index.html?lesson=39&at=0) went live in batch `6f368416`. [AI Agents](index.html?lesson=41&at=0) went live in batch `6f368416`. [Where Will AI Land?](index.html?lesson=40&at=0) went live in batch `6f368416`. [Work Changes](index.html?lesson=42&at=0) went live in batch `6f368416`. [Where AI Lives](index.html?lesson=43&at=0) shipped locally in `0cb1c803` and queued for batch deployment.
 
-[Review Where AI Lives](index.html?lesson=43&revision=future&at=0) · [Compare earlier and revised frames](navigate-the-future-updated-visuals.html) · [Section notes](navigate-the-future/updated/REVIEW.md)
+[Play Where AI Lives](index.html?lesson=43&revision=7f694829bec9&at=0) · [Compare earlier and revised frames](navigate-the-future-updated-visuals.html) · [Section notes](navigate-the-future/updated/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
@@ -121,22 +121,24 @@ The opener, [How AI Learns](index.html?lesson=19&at=0), Tokens, [Transformer](in
 | 40 | [Where Will AI Land?](navigate-the-future/updated/surprise/where-will-ai-land.mp4) | 3:20 | [Transcript](transcripts/40.txt) · [VTT](navigate-the-future/updated/surprise/where-will-ai-land.en.vtt) |
 | 41 | [AI Agents](navigate-the-future/updated/agents/delegation/ai-agents.mp4) | 2:51 | [Transcript](transcripts/41.txt) · [VTT](navigate-the-future/updated/agents/delegation/ai-agents.en.vtt) |
 | 42 | [Work Changes](navigate-the-future/updated/knowledge/work-changes.mp4) | 3:14 | [Transcript](transcripts/42.txt) · [VTT](navigate-the-future/updated/knowledge/work-changes.en.vtt) |
-| 43 | [Where AI Lives](navigate-the-future/updated/where-ai-lives.mp4) | 3:50 | [Transcript](transcripts/43.txt) · [VTT](navigate-the-future/updated/where-ai-lives.en.vtt) |
+| 43 | [Where AI Lives](navigate-the-future/updated/neighborhood/where-ai-lives.mp4) | 3:27 | [Transcript](transcripts/43.txt) · [VTT](navigate-the-future/updated/neighborhood/where-ai-lives.en.vtt) |
 
 ## Build Your Skills
+
+Build Your Skills opener shipped locally in `90085804` and is queued for batch deployment. Critical Thinking shipped locally in `4ee4e029` and is queued for batch deployment. Honesty & Privacy shipped locally in `947da2e8` and is queued for batch deployment. Where’s the Line? shipped locally in `ed0f41a9` and is queued for batch deployment. People Skills shipped locally in `71ceaae3` and is queued for batch deployment. Creative Thinking shipped locally in `2912bfee` and is queued for batch deployment. Curiosity shipped locally in `0ac1bdeb` and is queued for batch deployment. What’s Next? shipped locally in `29300e81` and is queued for batch deployment.
 
 [View frames](build-your-skills-visuals.html) · [Section notes](build-your-skills/REVIEW.md)
 
 | # | Video | Length | Text |
 |---|---|---|---|
-| 44 | [Build Your Skills](build-your-skills/build-your-skills-opener.mp4) | 1:25 | [Transcript](transcripts/44.txt) · [VTT](build-your-skills/build-your-skills-opener.en.vtt) |
-| 45 | [Critical Thinking](build-your-skills/critical-thinking.mp4) | 3:17 | [Transcript](transcripts/45.txt) · [VTT](build-your-skills/critical-thinking.en.vtt) |
-| 46 | [Honesty & Privacy](build-your-skills/honesty-and-privacy.mp4) | 3:47 | [Transcript](transcripts/46.txt) · [VTT](build-your-skills/honesty-and-privacy.en.vtt) |
-| 47 | [Where’s the Line?](build-your-skills/wheres-the-line.mp4) | 3:26 | [Transcript](transcripts/47.txt) · [VTT](build-your-skills/wheres-the-line.en.vtt) |
-| 48 | [People Skills](build-your-skills/people-skills.mp4) | 2:31 | [Transcript](transcripts/48.txt) · [VTT](build-your-skills/people-skills.en.vtt) |
-| 49 | [Creative Thinking](build-your-skills/creative-thinking.mp4) | 3:06 | [Transcript](transcripts/49.txt) · [VTT](build-your-skills/creative-thinking.en.vtt) |
-| 50 | [Curiosity](build-your-skills/curiosity.mp4) | 3:04 | [Transcript](transcripts/50.txt) · [VTT](build-your-skills/curiosity.en.vtt) |
-| 51 | [What’s Next?](build-your-skills/whats-next.mp4) | 3:07 | [Transcript](transcripts/51.txt) · [VTT](build-your-skills/whats-next.en.vtt) |
+| 44 | [Build Your Skills](build-your-skills/skills/build-your-skills-opener.mp4) | 1:00 | [Transcript](transcripts/44.txt) · [VTT](build-your-skills/skills/build-your-skills-opener.en.vtt) |
+| 45 | [Critical Thinking](build-your-skills/claim/critical-thinking.mp4) | 3:08 | [Transcript](transcripts/45.txt) · [VTT](build-your-skills/claim/critical-thinking.en.vtt) |
+| 46 | [Honesty & Privacy](build-your-skills/privacy/rules/honesty-and-privacy.mp4) | 2:55 | [Transcript](transcripts/46.txt) · [VTT](build-your-skills/privacy/rules/honesty-and-privacy.en.vtt) |
+| 47 | [Where’s the Line?](build-your-skills/line/pace/wheres-the-line.mp4) | 3:06 | [Transcript](transcripts/47.txt) · [VTT](build-your-skills/line/pace/wheres-the-line.en.vtt) |
+| 48 | [People Skills](build-your-skills/people/direct-close/people-skills.mp4) | 2:35 | [Transcript](transcripts/48.txt) · [VTT](build-your-skills/people/direct-close/people-skills.en.vtt) |
+| 49 | [Creative Thinking](build-your-skills/creative/airplane/creative-thinking.mp4) | 2:32 | [Transcript](transcripts/49.txt) · [VTT](build-your-skills/creative/airplane/creative-thinking.en.vtt) |
+| 50 | [Curiosity](build-your-skills/curious/carts/curiosity.mp4) | 2:49 | [Transcript](transcripts/50.txt) · [VTT](build-your-skills/curious/carts/curiosity.en.vtt) |
+| 51 | [What’s Next?](build-your-skills/next/whats-next.mp4) | 2:23 | [Transcript](transcripts/51.txt) · [VTT](build-your-skills/next/whats-next.en.vtt) |
 
 ## Companions
 

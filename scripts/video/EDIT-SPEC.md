@@ -33,6 +33,36 @@ them and must not label it ready to ship. All standard videos must satisfy the
 whole-file ship checklist before local shipping. Passing that checklist is separate
 from the owner's authorization to ship locally or publish a batch.
 
+### Five questions for every video
+
+Use these questions when planning a lesson and again before handing the
+video to David for review. Apply them to earlier videos during a course
+review as well. Compare the lesson with the strongest recent work, even
+when the current cut already meets the technical standards.
+
+1. **Is the central teaching point unmistakable?** Say in one sentence
+   what a student should understand afterward. Check that the example
+   and the ending both make that point.
+2. **Are we demonstrating ideas wherever possible?** Identify an action
+   students can watch and the consequence they can see. Keep words where
+   students need to study a definition, prompt or exact comparison.
+3. **Would a high school student find this interesting to watch?** Point
+   to a question, decision or surprise that gives students a reason to
+   keep watching. Flag stretches where only the labels change.
+4. **Could we teach the same material more effectively in less time?**
+   Identify what a cut would save and what a student might lose. Preserve
+   essential reasoning, useful practice and time to read.
+5. **Knowing what we know today, would we make this video the same way?**
+   Name the strongest alternative you considered and explain what would
+   improve for the student. Keep the current approach when it works best.
+
+Record the creative recommendation with specific moments to preserve or
+change. **Keep** means the video meets today's expectations. **Refresh**
+means targeted changes would help. **Reconsider** means a different
+teaching approach or story would materially improve the lesson. Keep this
+recommendation separate from the narration verdict. For a narrow repair,
+flag broader ideas for discussion and stay within the approved scope.
+
 ## 1a. Original animated lessons
 
 The approved *What’s an LLM?* cut sets the animation style. Use the original
@@ -732,6 +762,32 @@ the canonical boards; they do not replace or restate them as newly designed boar
 
 ## 9. Narration changes and targeted repairs
 
+### Google AI Studio narration
+
+Use **Google AI Studio for the entire narration** of new videos and
+substantial revisions, including the opening, transitions and closing.
+A change to the teaching sequence or a rewrite across several sections
+counts as substantial. Do not re-record approved videos just to standardize voices.
+
+1. Start with the current lesson and agreed edits. Write the full script
+   and get David’s approval before recording. Include essential definitions,
+   questions and the exact spoken close. Use the five review questions above.
+2. Give David one copy-ready block of spoken words. Keep production notes,
+   timestamps, sound effects and the silent outro outside the block. David
+   records one continuous take with his established Google AI Studio voice
+   and settings. Keep those settings unchanged unless he requests a change.
+3. Save the take and matching script. Check the recording against the
+   approved words and listen for delivery issues. Time the animation,
+   reveals, thinking pauses, sound effects and captions to the actual take.
+   Keep effective existing artwork and retime it as needed.
+4. For later wording changes, record only the affected passage with the
+   same voice and settings. Include a neighboring sentence when it improves
+   the join. Audition the result in context and refresh captions and transcript.
+
+Use the NotebookLM preparation and roll comparison procedures for existing
+NotebookLM projects or when David requests that workflow. A narrow repair
+keeps the approved voice and follows the rules below.
+
 ### Conversational narration
 
 Write and edit as a teacher talking to one capable high school student.
@@ -792,19 +848,18 @@ sparse and tied to an action, such as a countdown, typing or a tap. The
 narration should remain clear throughout. The outro is silent. A visual-only
 repair preserves the approved audio, including any existing score.
 
-For new narration or an authorized correction, use the best suitable existing
-take, a fresh recording or a targeted synthetic line. Try an existing complete
-donor first when available. The revised definitions in *What’s an LLM?* used
-a locally generated Kokoro insert with existing NotebookLM narration. That
-example establishes an option for precise corrections. It does not require a
-particular voice, voice change or full reroll.
+For a [Google AI Studio production](#google-ai-studio-narration), use a
+matching pickup when an edit needs new speech. For a narrow repair to an
+older production, a complete line from a matching take can work. Check
+the voice, surrounding words and delivery before using it. Get David’s
+agreement before introducing a different narrator.
 
 Record the source, exact wording, timing and purpose of changes. Match pace,
 level and tone. Audition each join in context and check the full encoded mix.
 Update the graphics, answer timing and captions wherever the new line affects
 them. Reuse approval for the same work.
 
-**Best-of grafts (owner rule 2026-09-14).** When the review's best-of plan
+**Best-of grafts for NotebookLM edits (owner rule 2026-09-14).** When the review's best-of plan
 names a beat that the alternate roll teaches better, the candidate carries that
 beat as an audio graft from the alternate roll, by default under the course board
 that beat belongs to: the board leg is sized to the grafted audio and its rings

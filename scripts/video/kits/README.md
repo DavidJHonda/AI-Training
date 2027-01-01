@@ -5,7 +5,9 @@ They retain scene directions, source decisions, and review history still referen
 by the preparation registry and production tools. Dates and shipping claims describe
 the recorded work; they do not certify the current lesson or video.
 
-Follow [PREPARATION.md](../PREPARATION.md) for current preparation rules. Each
+Start with [Google AI Studio narration](../EDIT-SPEC.md#google-ai-studio-narration)
+for new productions and substantial revisions. Follow
+[PREPARATION.md](../PREPARATION.md) for NotebookLM uploads. Each
 registered lesson owns its prompt and upload variants in `gemini-notebook/<slug>/`.
 Its generated README and the registry define the current upload bundle. Older kit
 entries can contain superseded teaching, board names, or generation methods. Legacy

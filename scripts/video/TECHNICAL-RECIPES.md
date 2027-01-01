@@ -17,7 +17,9 @@ Use [Edit Spec §1a](EDIT-SPEC.md#1a-original-animated-lessons) and the installe
 *What’s an LLM?* as the visual reference. The following procedure starts at
 the repository root. Use a separate project per lesson and version outputs.
 
-1. Map the current reading, definitions and takeaway to the script. Identify
+1. Follow the [Google AI Studio narration workflow](EDIT-SPEC.md#google-ai-studio-narration)
+   for new videos and substantial revisions. Map the current reading,
+   definitions and takeaway to the script. Identify
    connected points and assign [numbered headings](#numbered-headings). Record
    voice sources and word timings. Use the approved narration and sparse cues
    without a music bed. Keep a clean mix so changing one phrase does not

@@ -2,15 +2,17 @@
 
 # Curiosity
 
-Imagine you are captain of your school’s basketball team. Your team has a play that worked all season. Then another team learns how to stop it.
+How many people had watched an apple fall from a tree before Isaac Newton wondered why it always fell toward the ground?
 
-Before you find a better play, you need to **be curious**.
+Newton went on to explain how the same force that pulls an apple toward Earth also keeps the Moon in orbit.
 
-What are they doing differently? Where is there an opening? What could you learn by watching the play again?
+And how many people had pulled burrs off their clothes or their dog before an engineer named George de Mestral wondered why they stuck?
 
-Curiosity reaches far beyond basketball. Taking an interest, asking questions, and exploring possibilities helps you keep learning throughout your life.
+Under a microscope, he saw tiny hooks on the burrs. They caught on loops in the fabric. That discovery inspired him to invent Velcro.
 
-There is always more to discover.
+**Curiosity** is the desire to learn more or explore something new.
+
+You don’t have to change the world to benefit from it. Here are four ways curiosity helps you.
 
 ### Board 1: Why Be Curious
 
@@ -40,7 +42,13 @@ It’s okay if you don’t have your life figured out today. Stay curious. Try n
 
 ## AS AI CHANGES
 
-AI changes quickly. New models, tools, and ways of working keep appearing. You do not need to chase every new feature. Stay curious about changes that could matter to you.
+What can AI do today that it couldn’t do six months ago? And what will AI do six months from now?
+
+Maybe you notice an upload button you’ve never tried. Or you see a TikTok about an amazing new video tool in ChatGPT. Or a friend shows you a really cool app they built with AI.
+
+That’s when your curiosity kicks in. *How did they do that? Could I do that? What else can AI do that I don’t know about?*
+
+You don’t have to chase every update. Just stay curious about what might be useful to you.
 
 ### Board 2: Be AI Curious
 

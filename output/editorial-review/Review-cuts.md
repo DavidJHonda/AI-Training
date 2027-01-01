@@ -1,5 +1,7 @@
 # Be Smarter Than the Tool · Video review
 
+[January 1 publication checks](../../video-audit/batch-release-2027-01-01/RELEASE.md) · Nine videos and nine caption files verified.
+
 [December 30 publication checks](../../video-audit/batch-release-2026-12-30/RELEASE.md) · Nine videos and nine caption files verified.
 
 [Review the six screen space edits](space-revisions-visuals.html) · [Start with AI is Different](index.html?lesson=3&revision=space&at=11). All six videos from `996ee3c8` are live. Their video and English caption files match the approved copies. [Publication checks](space-revisions/README.md#publication-checks)
@@ -107,7 +109,7 @@ The opener, [How AI Learns](index.html?lesson=19&at=0), Tokens, [Transformer](in
 
 ## Navigate the Future
 
-[Opener](index.html?lesson=35&at=0) went live in batch `6f368416`. [Loudest Voices](index.html?lesson=36&at=0) went live in batch `6f368416`. [Pace of Change](index.html?lesson=37&at=0) went live in batch `6f368416`. [Big Downside](index.html?lesson=38&at=0) went live in batch `6f368416`. [Big Upside](index.html?lesson=39&at=0) went live in batch `6f368416`. [AI Agents](index.html?lesson=41&at=0) went live in batch `6f368416`. [Where Will AI Land?](index.html?lesson=40&at=0) went live in batch `6f368416`. [Work Changes](index.html?lesson=42&at=0) went live in batch `6f368416`. [Where AI Lives](index.html?lesson=43&at=0) shipped locally in `0cb1c803` and queued for batch deployment.
+[Opener](index.html?lesson=35&at=0) went live in batch `6f368416`. [Loudest Voices](index.html?lesson=36&at=0) went live in batch `6f368416`. [Pace of Change](index.html?lesson=37&at=0) went live in batch `6f368416`. [Big Downside](index.html?lesson=38&at=0) went live in batch `6f368416`. [Big Upside](index.html?lesson=39&at=0) went live in batch `6f368416`. [AI Agents](index.html?lesson=41&at=0) went live in batch `6f368416`. [Where Will AI Land?](index.html?lesson=40&at=0) went live in batch `6f368416`. [Work Changes](index.html?lesson=42&at=0) went live in batch `6f368416`. [Where AI Lives](index.html?lesson=43&at=0) went live in batch `c32f53cc`.
 
 [Play Where AI Lives](index.html?lesson=43&revision=7f694829bec9&at=0) · [Compare earlier and revised frames](navigate-the-future-updated-visuals.html) · [Section notes](navigate-the-future/updated/REVIEW.md)
 
@@ -125,7 +127,7 @@ The opener, [How AI Learns](index.html?lesson=19&at=0), Tokens, [Transformer](in
 
 ## Build Your Skills
 
-Build Your Skills opener shipped locally in `90085804` and is queued for batch deployment. Critical Thinking shipped locally in `4ee4e029` and is queued for batch deployment. Honesty & Privacy shipped locally in `947da2e8` and is queued for batch deployment. Where’s the Line? shipped locally in `ed0f41a9` and is queued for batch deployment. People Skills shipped locally in `71ceaae3` and is queued for batch deployment. Creative Thinking shipped locally in `2912bfee` and is queued for batch deployment. Curiosity shipped locally in `0ac1bdeb` and is queued for batch deployment. What’s Next? shipped locally in `29300e81` and is queued for batch deployment.
+Build Your Skills opener went live in batch `c32f53cc`. Critical Thinking went live in batch `c32f53cc`. Honesty & Privacy went live in batch `c32f53cc`. Where’s the Line? went live in batch `c32f53cc`. People Skills went live in batch `c32f53cc`. Creative Thinking went live in batch `c32f53cc`. Curiosity went live in batch `c32f53cc`. What’s Next? went live in batch `c32f53cc`.
 
 [View frames](build-your-skills-visuals.html) · [Section notes](build-your-skills/REVIEW.md)
 
